@@ -35,6 +35,16 @@ Nêu tiêu chí **trước** khi đọc số, ví dụ (điều chỉnh theo đ�
 
 Báo bằng số cụ thể kèm lệnh/tệp nguồn. Ghi giới hạn (chung máy, thời lượng ngắn hơn soak thực tế).
 
+## 3b. Thời gian phục hồi sau đột biến (Spike)
+
+```
+python scripts/recovery_time.py run.jtl --exclude-prefix S0 --baseline 60 120 --spike-start 120 --spike-end 180 --window 10 --md recovery.md
+```
+
+- Baseline = cửa sổ tải nền ổn định trước đỉnh. Ngưỡng phục hồi mặc định: p95 ≤ max(2× p95_base, p95_base + 10 ms), error ≤ err_base + 1 điểm %; cần 3 cửa sổ 10 s liên tiếp đạt.
+- Báo: p95 trong đỉnh, thời điểm bắt đầu suy giảm, recovery time (hoặc "không phục hồi trong thời gian quan sát"), bảng theo cửa sổ.
+- Closed model: request dở của VU đỉnh vẫn hoàn tất sau khi đỉnh kết thúc — tính trên mọi mẫu workflow, ghi rõ.
+
 ## 4. Review phân tích của AI
 
 Bảng:
