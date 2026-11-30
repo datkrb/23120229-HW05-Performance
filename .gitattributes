@@ -1,0 +1,5 @@
+# Giữ nguyên byte dữ liệu thô của run (JMeter ghi CRLF trên Windows) — không chuẩn hóa dòng
+*.jtl -text
+results/**/*.csv -text
+results/**/*.log -text
+results/**/html-report/** -text
