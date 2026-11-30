@@ -6,7 +6,9 @@ Dùng:
          [--window 10] [--consecutive 3] [--p95-factor 2] [--p95-margin-ms 10] [--err-margin-pp 1]
          [--exclude-prefix S0 ...] [--md out.md] [--json out.json]
 
-Thời gian (giây) tính từ mẫu đầu tiên còn lại sau khi loại tiền tố (thường là mẫu workflow đầu tiên).
+Thời gian (giây) tính từ mẫu đầu tiên còn lại sau khi loại tiền tố (thường là mẫu workflow đầu tiên) — trục này lệch
+khỏi đồng hồ cấu hình của Thread Group (delay tính từ lúc test bắt đầu, mẫu đầu đến sau một think-time). Nên dùng
+--peak-thread-prefix "<tên TG đỉnh>" để lấy đầu/cuối đỉnh từ chính dữ liệu thay vì giá trị cấu hình.
 Định nghĩa:
   p95_base, err_base  = trên mọi mẫu trong [baseline_start, baseline_end)
   p95_ok  = max(p95_factor × p95_base, p95_base + p95_margin_ms);  err_ok = err_base + err_margin_pp
@@ -43,8 +45,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("jtl")
     ap.add_argument("--baseline", nargs=2, type=float, required=True, metavar=("START", "END"))
-    ap.add_argument("--spike-end", type=float, required=True)
+    ap.add_argument("--spike-end", type=float, help="giây; bắt buộc nếu không dùng --peak-thread-prefix")
     ap.add_argument("--spike-start", type=float)
+    ap.add_argument("--peak-thread-prefix", help="lấy đầu/cuối đỉnh từ dữ liệu: mẫu đầu tiên / kết thúc mẫu cuối của thread có tên bắt đầu bằng chuỗi này")
     ap.add_argument("--window", type=int, default=10)
     ap.add_argument("--consecutive", type=int, default=3)
     ap.add_argument("--p95-factor", type=float, default=2.0)
@@ -63,6 +66,18 @@ def main(argv=None):
         print(e, file=sys.stderr)
         return 2
     t0 = min(int(r["timeStamp"]) for r in rows)
+    peak_src = "tham số"
+    if a.peak_thread_prefix:
+        pk = [r for r in rows if r.get("threadName", "").startswith(a.peak_thread_prefix)]
+        if not pk:
+            print(f"error: không có mẫu của thread '{a.peak_thread_prefix}'", file=sys.stderr)
+            return 2
+        a.spike_start = round((min(int(r["timeStamp"]) for r in pk) - t0) / 1000, 1)
+        a.spike_end = round((max(int(r["timeStamp"]) + int(r["elapsed"]) for r in pk) - t0) / 1000, 1)
+        peak_src = f"dữ liệu thread '{a.peak_thread_prefix}'"
+    if a.spike_end is None:
+        print("error: cần --spike-end hoặc --peak-thread-prefix", file=sys.stderr)
+        return 2
     b0, b1 = a.baseline
     base = [r for r in rows if b0 * 1000 <= int(r["timeStamp"]) - t0 < b1 * 1000]
     if not base:
@@ -93,14 +108,14 @@ def main(argv=None):
         spike_p95 = pct(sorted(sp), 95)
     res = OrderedDict(source=a.jtl, exclude_prefix=a.exclude_prefix, window_s=a.window, baseline_s=[b0, b1],
                       baseline_n=len(base), p95_base_ms=p95_base, err_base_pct=err_base,
-                      p95_ok_ms=p95_ok, err_ok_pct=err_ok, spike_start_s=a.spike_start, spike_end_s=a.spike_end,
+                      p95_ok_ms=p95_ok, err_ok_pct=err_ok, spike_start_s=a.spike_start, spike_end_s=a.spike_end, spike_source=peak_src,
                       spike_p95_ms=spike_p95, degradation_onset_s=onset, consecutive=a.consecutive,
-                      recovered_at_s=t_rec, recovery_time_s=(t_rec - a.spike_end) if t_rec is not None else None)
+                      recovered_at_s=t_rec, recovery_time_s=round(t_rec - a.spike_end, 1) if t_rec is not None else None)
     lines = [f"Nguồn `{a.jtl}`; loại {a.exclude_prefix or 'không'}; cửa sổ {a.window} s; percentile nearest-rank; t tính từ mẫu đầu tiên còn lại.", "",
              f"- Baseline [{b0:g}, {b1:g}) s: n={len(base)}, p95={p95_base} ms, error={err_base}%",
              f"- Ngưỡng phục hồi: p95 ≤ {p95_ok:g} ms (max({a.p95_factor:g}×p95_base, p95_base+{a.p95_margin_ms:g})), error ≤ {err_ok:g}%; cần {a.consecutive} cửa sổ liên tiếp",
-             f"- Đỉnh: [{a.spike_start}, {a.spike_end:g}) s; p95 trong đỉnh = {spike_p95} ms; bắt đầu suy giảm = {onset}",
-             f"- **Recovery time = {res['recovery_time_s']} s** (phục hồi tại t = {t_rec})" if t_rec is not None
+             f"- Đỉnh (theo {peak_src}): [{a.spike_start}, {a.spike_end:g}) s; p95 trong đỉnh = {spike_p95} ms; bắt đầu suy giảm = {onset}",
+             f"- **Recovery time = {res['recovery_time_s']} s** (phục hồi tại t = {t_rec}; độ phân giải = cửa sổ {a.window} s)" if t_rec is not None
              else "- **Recovery time = không phục hồi trong thời gian quan sát**", "",
              "| t_start_s | n | p95 | err% | req/s | đạt ngưỡng |", "|---|---|---|---|---|---|"]
     lines += [f"| {t} | {w['n']} | {w['p95']} | {w['err_pct']} | {w['rps']} | {'✓' if ok(w) else '✗'} |" for t, w in wins.items()]
