@@ -19,7 +19,8 @@ Cập nhật: 2026-11-30 ~17:20 (+07:00), sau P01. Hỗ trợ tiếp tục công
 | Bước | Trạng thái | Ghi chú |
 |---|---|---|
 | P00 intake + setup | completed, A đã chấp nhận | manifest, slide-notes, git local, JMeter 5.6.3, SUT up + probe API, lockout đo thật, hardware report, smoke 1 VU |
-| P01 Agent Skill | completed (chờ A đối soát) | skill `api-performance-testing-jmeter` (nguồn `_tools/skills/`, bản nộp `HW05/skills/`); 4 script + template `.jmx` kiểm chạy thật, kể cả âm tính: `_tools/HW05/work/p01-skill-check/RESULTS.md` |
+| P01 Agent Skill | completed, A đã chấp nhận | skill `api-performance-testing-jmeter` (nguồn `_tools/skills/`, bản nộp `HW05/skills/`); 4 script + template `.jmx` kiểm chạy thật, kể cả âm tính: `_tools/HW05/work/p01-skill-check/RESULTS.md` |
+| P02a Load: workflow + CSV (AI draft) | completed (chờ A/SV duyệt) | bản AI đầu `ai-draft/load/P02a-workflow-data.md`; bản làm việc `design/workflow.md`; `data/users.csv` 300, `search_keywords.csv` 18, `orders.csv` 40 (sinh bởi `_tools/HW05/gen_load_data.py`); chưa có `.jmx` |
 
 ## Hạ tầng
 
@@ -68,7 +69,8 @@ Cập nhật: 2026-11-30 ~17:20 (+07:00), sau P01. Hỗ trợ tiếp tục công
 
 ## Việc của sinh viên (tích lũy)
 
-- Xác nhận workflow với nhóm (không trùng).
+- ~~Xác nhận workflow với nhóm~~ — đã xác nhận (theo A, P02a).
+- Duyệt các đề xuất AI ở P02a (pool 300, login mỗi vòng, ~22% từ khóa không kết quả, reset bằng restart mỗi run).
 - Quyết định đăng bug lockout lên `datkrb/SUT_Issue` (chưa đăng).
 - Video demo skill trên một nhóm endpoint trọn vẹn (đề §7) — giọng/quay của SV.
 - Repo public + push; video ≥ 6 phút giọng thật (tool + resource monitor cùng khung); video demo skill; YouTube; điểm tự đánh giá; review & ký.
