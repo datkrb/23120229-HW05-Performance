@@ -21,7 +21,8 @@ Cập nhật: 2026-11-30 ~17:20 (+07:00), sau P01. Hỗ trợ tiếp tục công
 | P00 intake + setup | completed, A đã chấp nhận | manifest, slide-notes, git local, JMeter 5.6.3, SUT up + probe API, lockout đo thật, hardware report, smoke 1 VU |
 | P01 Agent Skill | completed, A đã chấp nhận | skill `api-performance-testing-jmeter` (nguồn `_tools/skills/`, bản nộp `HW05/skills/`); 4 script + template `.jmx` kiểm chạy thật, kể cả âm tính: `_tools/HW05/work/p01-skill-check/RESULTS.md` |
 | P02a Load: workflow + CSV (AI draft) | completed, A chấp nhận làm bản AI đầu (SV chưa duyệt) | bản AI đầu `ai-draft/load/P02a-workflow-data.md`; bản làm việc `design/workflow.md`; `data/users.csv` 300, `search_keywords.csv` 18, `orders.csv` 40 (sinh bởi `_tools/HW05/gen_load_data.py`); chưa có `.jmx` |
-| P02b Load: tham số (AI draft) | completed (chờ A/SV duyệt) | calibration thật 25→300 VU (0 lỗi SUT, p95 8→11 ms, chưa gãy); đề xuất Load 100 VU, ramp 120 s, hold 300 s, think uniform 1–3 s; Stress ~400 VU (giảm think), Spike 100→500; pool `users.csv` = 600. `ai-draft/load/P02b-parameters.md`, `design/load-parameters.md`, `evidence/calibration/` |
+| P02b Load: tham số (AI draft) | completed, A chấp nhận làm bản AI đầu (SV chưa duyệt) | calibration thật 25→300 VU (0 lỗi SUT, p95 8→11 ms, chưa gãy); đề xuất Load 100 VU, ramp 120 s, hold 300 s, think uniform 1–3 s; Stress ~400 VU (giảm think), Spike 100→500; pool `users.csv` = 600. `ai-draft/load/P02b-parameters.md`, `design/load-parameters.md`, `evidence/calibration/` |
+| P02c Load: assertion + listener + `.jmx` (AI draft) | completed (chờ A/SV duyệt) | `plans/23120229_Load_20261130.jmx` (bản AI đầu `ai-draft/load/*.ai-draft.jmx`, commit 0e4dce7; sửa sau dry-run c425919: Groovy/Java 24). Listener: Load=Aggregate, Stress=Summary, Spike=VRT chỉ lỗi. Dry-run dương 0 lỗi, âm bắt lỗi: `evidence/dryrun/p02c-dryrun.md`. Chưa chạy run Load chính thức |
 
 ## Hạ tầng
 
@@ -61,6 +62,9 @@ Cập nhật: 2026-11-30 ~17:20 (+07:00), sau P01. Hỗ trợ tiếp tục công
 - `scripts/p95_regression.py base.jtl cand.jtl [--threshold-pct 20 --min-abs-ms 5 --min-samples 20]` — exit 1 khi regression.
 - `scripts/monitor_process.ps1 -Port 3000 -IntervalSec 1 -DurationSec N -Out x.csv` — CPU/WS/Private/handles/threads của backend.
 - `scripts/capture_window.ps1` — chụp riêng một cửa sổ.
+- `_tools/HW05/plan_builder.py load <out.jmx>` — lắp plan (workflow + assertion + listener dùng chung; P03 thêm stress/spike).
+- `_tools/HW05/reset_sut.ps1 -Log <file>` — reset SUT có ghi bước (UTF-8 có BOM; không pipe output `start.ps1`).
+- **Lưu ý Groovy trên Java 24:** JSR223 Groovy (JMeter 5.6.3) không biên dịch được script phân giải lớp JDK như `JsonSlurper`, `catch (Exception)` → `Unsupported class file major version 68`; lỗi ở PostProcessor làm chết thread. Chỉ dùng thao tác chuỗi/`vars`/phương thức GDK.
 - `_tools/HW05/jtl_stats.py`, `_tools/HW05/capture_window.ps1` (P00) đã xóa; ghi chú ở `_tools/HW05/README.md`. Còn lại ở `_tools/HW05/`: `probe_api.py`, `probe_lockout.py`.
 
 ## Hardware

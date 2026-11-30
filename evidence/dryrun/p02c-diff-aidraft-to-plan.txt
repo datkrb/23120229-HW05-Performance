@@ -1,0 +1,41 @@
+300a301,311
+> <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="A valid JSON">
+> <stringProp name="JSON_PATH">$</stringProp>
+> <stringProp name="EXPECTED_VALUE">
+> </stringProp>
+> <boolProp name="JSONVALIDATION">false</boolProp>
+> <boolProp name="EXPECT_NULL">false</boolProp>
+> <boolProp name="INVERT">false</boolProp>
+> <boolProp name="ISREGEX">false</boolProp>
+> </JSONPathAssertion>
+> <hashTree>
+> </hashTree>
+308,313c319,323
+< <stringProp name="script">def body = prev.getResponseDataAsString()
+< def data
+< try { data = new groovy.json.JsonSlurper().parseText(body) } catch (Exception ex) {
+<   AssertionResult.setFailure(true); AssertionResult.setFailureMessage('search: response is not JSON'); return
+< }
+< if (!(data instanceof List)) { AssertionResult.setFailure(true); AssertionResult.setFailureMessage('search: response is not a JSON array'); return }
+---
+> <stringProp name="script">// P02c fix sau dry-run: không dùng groovy.json.JsonSlurper (Groovy kèm JMeter 5.6.3 không đọc được class Java 24:
+> // "Unsupported class file major version 68"). Chỉ dùng thao tác chuỗi; tính hợp lệ JSON do JSON Assertion "A valid JSON" kiểm.
+> def b = prev.getResponseDataAsString().trim()
+> if (!b.startsWith('[') || !b.endsWith(']')) { AssertionResult.setFailure(true); AssertionResult.setFailureMessage('search: response is not a JSON array'); return }
+> def empty = (b.replace(' ', '').replace('\n', '').replace('\r', '') == '[]')
+315,316c325,326
+< if (expectHit &amp;&amp; data.isEmpty()) { AssertionResult.setFailure(true); AssertionResult.setFailureMessage('search: expected results for keyword [' + vars.get('keyword') + '] but got []') }
+< if (!expectHit &amp;&amp; !data.isEmpty()) { AssertionResult.setFailure(true); AssertionResult.setFailureMessage('search: expected [] for keyword [' + vars.get('keyword') + '] but got ' + data.size() + ' item(s)') }</stringProp>
+---
+> if (expectHit &amp;&amp; empty) { AssertionResult.setFailure(true); AssertionResult.setFailureMessage('search: expected results for keyword [' + vars.get('keyword') + '] but got []') }
+> if (!expectHit &amp;&amp; !empty) { AssertionResult.setFailure(true); AssertionResult.setFailureMessage('search: expected [] for keyword [' + vars.get('keyword') + '] but got a non-empty array') }</stringProp>
+399,401c409,413
+< <stringProp name="script">// price có thể là chuỗi ở id chẵn (rủi ro D4) -&gt; ép kiểu; nếu không parse được thì để total = 0 để checkout lộ lỗi
+< try { vars.put('total', String.valueOf(Long.parseLong(vars.get('pprice')) * Integer.parseInt(vars.get('quantity')))) }
+< catch (Exception ex) { vars.put('total', '0') }</stringProp>
+---
+> <stringProp name="script">// price có thể là chuỗi ở id chẵn (rủi ro D4) -&gt; ép kiểu; không phải số thì total = 0.
+> // P02c fix sau dry-run: bỏ try/catch(Exception) — Groovy kèm JMeter 5.6.3 trên Java 24 không biên dịch được
+> // ("Unsupported class file major version 68") và lỗi này làm chết thread. Dùng String.isLong() của Groovy.
+> def p = vars.get('pprice'); def q = vars.get('quantity')
+> vars.put('total', (p != null &amp;&amp; p.isLong() &amp;&amp; q != null &amp;&amp; q.isInteger()) ? String.valueOf(p.toLong() * q.toInteger()) : '0')</stringProp>
