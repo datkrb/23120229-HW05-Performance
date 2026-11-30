@@ -1,20 +1,19 @@
 # Stress / Spike — AI sai/thiếu gì
 
-Tổng hợp do AI (Claude Code, chat B thực hiện, claude-opus-5-5), **chỉ ghi lỗi có thật** trong lịch sử chỉnh sửa (`design/stress.md`, sau này `design/spike.md`) và evidence. AI tự rà soát, không phải human review; sinh viên đối chiếu, bổ sung, chịu trách nhiệm. Lỗi của thiết kế Load ở `review/load-ai-findings.md` (F1–F11). Phân loại nguyên nhân như tệp Load: prompt / giới hạn model / đặc tính endpoint-môi trường.
+Tổng hợp do AI (Claude Code, chat B thực hiện, claude-opus-5-5), **chỉ ghi lỗi có thật** trong lịch sử chỉnh sửa (`design/stress.md`, `design/spike.md`) và evidence. AI tự rà soát, không phải human review; sinh viên đối chiếu, bổ sung, chịu trách nhiệm. Lỗi của thiết kế Load ở `review/load-ai-findings.md` (F1–F11). Phân loại nguyên nhân: prompt / giới hạn model / đặc tính endpoint-môi trường.
 
 ## Stress (P03a, 2026-11-30)
 
-**Không phát hiện lỗi ở các bản AI đầu P03a** qua dry-run thu nhỏ (`evidence/dryrun/p03a-dryrun.md`): plan chạy 0 lỗi, lịch bậc đúng, neg-login cho 401→403 như thiết kế, hai kiểm tra âm bị bắt. Plan nộp = bản AI đầu (không có sửa sau dry-run). AI không dựng lỗi để có mục.
+**Không phát hiện lỗi ở các bản AI đầu P03a** qua dry-run thu nhỏ (`evidence/dryrun/p03a-dryrun.md`): plan chạy 0 lỗi, lịch bậc đúng, neg-login cho 401→403 như thiết kế, hai kiểm tra âm bị bắt. Plan nộp = bản AI đầu. Lỗi G2 dưới đây (quy trình reset) thuộc thiết kế P03a-2 nhưng chỉ lộ ra ở dry-run Spike.
 
-Ghi chú minh bạch (không tính là lỗi của bản AI đầu đã lưu):
+Ghi chú minh bạch (không tính là lỗi của bản AI đầu đã lưu): trong lúc soạn, trước khi lưu `.ai-draft.jmx` Stress, AI đã thêm "Ignore Status" cho assertion neg-login; không có bằng chứng chạy cho phiên bản thiếu tùy chọn này.
 
-- Trong lúc soạn (trước khi lưu bản AI đầu `.ai-draft.jmx`), AI nhận ra JMeter mặc định đánh dấu mẫu 4xx là lỗi nên đã thêm tùy chọn "Ignore Status" cho assertion của neg-login ngay trong bản đầu. Không có bằng chứng chạy cho phiên bản thiếu tùy chọn này.
-- Những điểm **chưa kiểm** (có thể thành lỗi khi chạy thật, cần theo dõi ở run Stress chính thức): năng lực ~470 req/s là ngoại suy (P02b); laptop chưa chạy ở 400 VU với think 200–500 ms; JVM JMeter chưa được giám sát đúng (F3 của Load chưa sửa); Summary Report/dashboard gộp `S0`/`N` vào TOTAL (cùng loại F11 Load).
+## Spike (P03b, 2026-11-30)
 
 | # | Bước | Bản AI đầu nói/làm gì | Vấn đề | Bằng chứng | Đã sửa ở đâu / chưa | Nguyên nhân |
 |---|---|---|---|---|---|---|
-| — | P03a | (chưa có lỗi được xác nhận) | | | | |
+| G1 | P03b-1 §4 | Định nghĩa recovery dùng mốc cấu hình: đỉnh [SPIKE_START, SPIKE_START + SPIKE_HOLD) trên trục t tính từ mẫu workflow đầu; script `recovery_time.py` bản đầu chỉ nhận `--spike-start/--spike-end` | Trục t của `.jtl` lệch đồng hồ cấu hình Thread Group khoảng một think-time (mẫu workflow đầu đến sau timer) → đỉnh dry-run bắt đầu ở 38.4 s khi cấu hình 40 s; dùng mốc cấu hình làm lệch cửa sổ baseline/recovery 1–3 s (lớn hơn ở run thật với think nền 1–3 s) | `evidence/dryrun/p03b-check-steps.txt` (TG đỉnh 38.4 → 67.9 s) | Sửa: `recovery_time.py --peak-thread-prefix` lấy đầu/cuối đỉnh từ dữ liệu (skill fdc7e4b, bản nộp `skills/` đồng bộ); `design/spike.md` lịch sử. Kết quả cũ (R1 giả lập) không đổi | Giới hạn model (giả định trục thời gian của `.jtl` trùng thời gian cấu hình) |
+| G2 | P03a-2 §5 bước 3, P03b-2 bước reset (2) | Quy trình reset sau run: "login đúng 1 user neg → **403** (vẫn khóa)" | Khóa ~180 s tính từ lần sai #2 đầu tiên và **không gia hạn** khi tiếp tục sai lúc đang khóa (P00); kiểm muộn hơn 180 s → 200. Dry-run Spike kiểm lúc 19:31:12, khóa đặt ~19:27:2x → 200 | `evidence/dryrun/p03b-reset-after.txt` dòng 3 và 6 | Sửa trong `design/spike.md` và `design/stress.md` (lịch sử): kiểm trong ~180 s hoặc dùng 403 trong `.jtl`; bước reset giữ nguyên | Đặc tính endpoint (khóa không gia hạn — đã đo P00 nhưng AI không áp vào quy trình) + giới hạn model |
+| G3 | Ghi log | Record `EXEC-P03a-001` ghi P03a kết thúc "~19:30" | Sai: P03b bắt đầu 19:24:25 nên P03a kết thúc trước đó (lặp lại lỗi F10 của Load) | `_tools/HW05/work/p03b-start-time.txt` | Đính chính trong `EXEC-P03b-001` (mục `missing`); không sửa record cũ | Giới hạn model (ước lượng thời gian thay vì đọc đồng hồ) |
 
-## Spike (P03b)
-
-Chưa thực hiện.
+Điểm **chưa kiểm** (có thể thành lỗi ở run chính thức): năng lực ~470 req/s là ngoại suy; laptop chưa chạy 400 thread mới trong 5 s với think 200–500 ms; giám sát JVM JMeter chưa sửa (F3 Load).

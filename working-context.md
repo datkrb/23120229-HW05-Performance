@@ -24,7 +24,8 @@ Cập nhật: 2026-11-30 ~17:20 (+07:00), sau P01. Hỗ trợ tiếp tục công
 | P02b Load: tham số (AI draft) | completed, A chấp nhận làm bản AI đầu (SV chưa duyệt) | calibration thật 25→300 VU (0 lỗi SUT, p95 8→11 ms, chưa gãy); đề xuất Load 100 VU, ramp 120 s, hold 300 s, think uniform 1–3 s; Stress ~400 VU (giảm think), Spike 100→500; pool `users.csv` = 600. `ai-draft/load/P02b-parameters.md`, `design/load-parameters.md`, `evidence/calibration/` |
 | P02c Load: assertion + listener + `.jmx` (AI draft) | completed, A chấp nhận | `plans/23120229_Load_20261130.jmx` (bản AI đầu `ai-draft/load/*.ai-draft.jmx`, commit 0e4dce7; sửa sau dry-run c425919: Groovy/Java 24). Listener: Load=Aggregate, Stress=Summary, Spike=VRT chỉ lỗi. Dry-run dương 0 lỗi, âm bắt lỗi: `evidence/dryrun/p02c-dryrun.md`. Chưa chạy run Load chính thức |
 | P02d Load: AI review + checklist human review | completed, A chấp nhận (**chờ SV điền** `review/load-human-review.md`) | Sửa khách quan fa47735 (thứ tự assertion giữ `failureMessage`, guard giá); dry-run `evidence/dryrun/p02d-dryrun.md`; `review/load-ai-findings.md` (11 lỗi thật F1–F11), `review/load-ai-review-checklist.md` (12/12 đạt sau sửa). JBR 21.0.7 có sẵn trong IntelliJ (chưa dùng). Chưa chạy run Load chính thức |
-| P03a Stress: model + lockout + plan + review (AI draft) | completed (chờ A; chờ SV điền `review/stress-human-review.md`) | `plans/23120229_Stress_20261130.jmx` (= bản AI đầu 6c5c7f6): 6 bậc 50→400 VU × 60 s + hạ tải 60 s, think 200–500 ms, Summary Report, neg-login `-Jneg_login=1` (`data/neg_users.csv`). Dry-run thu nhỏ 0 lỗi, lịch bậc đúng, lockout 401→403 + reset có ghi bước, 2 âm bắt lỗi: `evidence/dryrun/p03a-dryrun.md`. Review 10/12 đạt, 2 mở. Chưa chạy run Stress chính thức |
+| P03a Stress: model + lockout + plan + review (AI draft) | completed, A chấp nhận (chờ SV điền `review/stress-human-review.md`) | `plans/23120229_Stress_20261130.jmx` (= bản AI đầu 6c5c7f6): 6 bậc 50→400 VU × 60 s + hạ tải 60 s, think 200–500 ms, Summary Report, neg-login `-Jneg_login=1` (`data/neg_users.csv`). Dry-run thu nhỏ 0 lỗi, lịch bậc đúng, lockout 401→403 + reset có ghi bước, 2 âm bắt lỗi: `evidence/dryrun/p03a-dryrun.md`. Review 10/12 đạt, 2 mở. Chưa chạy run Stress chính thức |
+| P03b Spike: model + lockout + plan + review (AI draft) | completed (chờ A; chờ SV điền `review/spike-human-review.md`) | `plans/23120229_Spike_20261130.jmx` (= bản AI đầu 920a62d): nền 100 VU think Load → +400 VU ramp 5 s think 200–500 ms giữ 60 s → nền, quan sát 120 s; VRT chỉ lỗi; neg-login tùy chọn. Skill thêm `recovery_time.py` (+ sửa `--peak-thread-prefix` fdc7e4b). Dry-run: lịch đúng, 0 lỗi, VRT chỉ giữ 74/74 mẫu lỗi ở ca âm, dashboard lọc `S0`/`N`. Review 11/12. Chỉ mục SV: `review/README.md`. Chưa chạy run Spike chính thức |
 
 ## Hạ tầng
 
@@ -64,7 +65,8 @@ Cập nhật: 2026-11-30 ~17:20 (+07:00), sau P01. Hỗ trợ tiếp tục công
 - `scripts/p95_regression.py base.jtl cand.jtl [--threshold-pct 20 --min-abs-ms 5 --min-samples 20]` — exit 1 khi regression.
 - `scripts/monitor_process.ps1 -Port 3000 -IntervalSec 1 -DurationSec N -Out x.csv` — CPU/WS/Private/handles/threads của backend.
 - `scripts/capture_window.ps1` — chụp riêng một cửa sổ.
-- `_tools/HW05/plan_builder.py {load|stress} <out.jmx>` — lắp plan (workflow + assertion dùng chung; sinh lại Load phải trùng sha256 `a960d31e…`).
+- `scripts/recovery_time.py run.jtl --exclude-prefix S0 --exclude-prefix N --baseline A B --peak-thread-prefix "Spike peak"` — thời gian phục hồi Spike.
+- `_tools/HW05/plan_builder.py {load|stress|spike} <out.jmx>` — lắp plan (workflow + assertion dùng chung; sinh lại Load phải trùng sha256 `a960d31e…`).
 - `_tools/HW05/reset_sut.ps1 -Log <file>` — reset SUT có ghi bước (UTF-8 có BOM; không pipe output `start.ps1`).
 - **Lưu ý Groovy trên Java 24:** JSR223 Groovy (JMeter 5.6.3) không biên dịch được script phân giải lớp JDK như `JsonSlurper`, `catch (Exception)` → `Unsupported class file major version 68`; lỗi ở PostProcessor làm chết thread. Chỉ dùng thao tác chuỗi/`vars`/phương thức GDK.
 - `_tools/HW05/jtl_stats.py`, `_tools/HW05/capture_window.ps1` (P00) đã xóa; ghi chú ở `_tools/HW05/README.md`. Còn lại ở `_tools/HW05/`: `probe_api.py`, `probe_lockout.py`.
@@ -77,6 +79,8 @@ Cập nhật: 2026-11-30 ~17:20 (+07:00), sau P01. Hỗ trợ tiếp tục công
 ## Việc của sinh viên (tích lũy)
 
 - ~~Xác nhận workflow với nhóm~~ — đã xác nhận (theo A, P02a).
+- **Đọc `review/README.md` rồi điền 3 checklist** (Load, Stress, Spike); quyết định chung (Java, pool, think, neg-login, sample_filter) chọn một lần.
+- **Điền `review/spike-human-review.md`** (P1–P8, P-O1, P-O2).
 - **Điền `review/stress-human-review.md`** (S1–S8, S-O1…S-O4).
 - **Điền `review/load-human-review.md`** (13 quyết định + 6 mục mở H-O1…H-O6) rồi commit — chat B áp dụng ở bước sau.
 - Duyệt các đề xuất AI ở P02b (Load 100 VU/120 s/300 s, think 1–3 s, ngưỡng slide p95<800 ms + err<1%, pool 600, Stress giảm think-time).
