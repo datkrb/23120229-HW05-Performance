@@ -1,6 +1,6 @@
 # HW05 — Working context (chat B thực hiện)
 
-Cập nhật: 2026-11-30 (+07:00), sau P00. Hỗ trợ tiếp tục công việc; không thay prompt/output nguyên văn trong AI log.
+Cập nhật: 2026-11-30 ~17:20 (+07:00), sau P01. Hỗ trợ tiếp tục công việc; không thay prompt/output nguyên văn trong AI log.
 
 ## Vai trò
 
@@ -18,7 +18,8 @@ Cập nhật: 2026-11-30 (+07:00), sau P00. Hỗ trợ tiếp tục công việc
 
 | Bước | Trạng thái | Ghi chú |
 |---|---|---|
-| P00 intake + setup | completed (chờ A đối soát) | manifest, slide-notes, git local, JMeter 5.6.3, SUT up + probe API, lockout đo thật, hardware report, smoke 1 VU |
+| P00 intake + setup | completed, A đã chấp nhận | manifest, slide-notes, git local, JMeter 5.6.3, SUT up + probe API, lockout đo thật, hardware report, smoke 1 VU |
+| P01 Agent Skill | completed (chờ A đối soát) | skill `api-performance-testing-jmeter` (nguồn `_tools/skills/`, bản nộp `HW05/skills/`); 4 script + template `.jmx` kiểm chạy thật, kể cả âm tính: `_tools/HW05/work/p01-skill-check/RESULTS.md` |
 
 ## Hạ tầng
 
@@ -49,7 +50,16 @@ Cập nhật: 2026-11-30 (+07:00), sau P00. Hỗ trợ tiếp tục công việc
 - `D:\KI7\tools\apache-jmeter-5.6.3\bin\jmeter.bat` (5.6.3, SHA-512 khớp, Java 24.0.1). Không có plugin. Chi tiết: `HW05/evidence/setup/p00-jmeter-smoke.md`.
 - Smoke tạm `_tools/HW05/work/smoke/p00_infra_smoke.jmx` (tham số `-Jdatadir -Jloops -Jthreads -Jthink -Jhost -Jport`); run 1 VU × 20 vòng → 122 sample, 0 lỗi; `.jtl` + dashboard ở `_tools/HW05/work/smoke/run-1vu/`.
 - Baseline 1 VU p95 (ms, nearest-rank): login 7 · search 5 · detail 6 · cart 7 · checkout 10 · my-orders 5; tổng 9; ~4.6 req/s với think 200 ms.
-- `_tools/HW05/jtl_stats.py <jtl> --exclude-prefix S0 [--md out]` tính thống kê theo label từ raw `.jtl`. Dashboard JMeter nội suy percentile và tính cả setUp vào Total → lệch nhẹ.
+- Dashboard JMeter nội suy percentile và tính cả setUp vào Total → lệch nhẹ so với số chuẩn.
+
+## Skill và script (từ P01 chỉ dùng bản trong skill)
+
+- Nguồn `_tools/skills/api-performance-testing-jmeter/` (SKILL.md, `references/` 5 tệp, `assets/workflow-template.jmx`, `scripts/`); bản nộp copy ở `HW05/skills/api-performance-testing-jmeter/` — sửa nguồn rồi copy lại, không sửa riêng bản nộp.
+- `scripts/jtl_stats.py <jtl> --exclude-prefix S0 [--window N] [--md] [--json]` — số liệu chuẩn (nearest-rank).
+- `scripts/p95_regression.py base.jtl cand.jtl [--threshold-pct 20 --min-abs-ms 5 --min-samples 20]` — exit 1 khi regression.
+- `scripts/monitor_process.ps1 -Port 3000 -IntervalSec 1 -DurationSec N -Out x.csv` — CPU/WS/Private/handles/threads của backend.
+- `scripts/capture_window.ps1` — chụp riêng một cửa sổ.
+- `_tools/HW05/jtl_stats.py`, `_tools/HW05/capture_window.ps1` (P00) đã xóa; ghi chú ở `_tools/HW05/README.md`. Còn lại ở `_tools/HW05/`: `probe_api.py`, `probe_lockout.py`.
 
 ## Hardware
 
@@ -60,11 +70,11 @@ Cập nhật: 2026-11-30 (+07:00), sau P00. Hỗ trợ tiếp tục công việc
 
 - Xác nhận workflow với nhóm (không trùng).
 - Quyết định đăng bug lockout lên `datkrb/SUT_Issue` (chưa đăng).
+- Video demo skill trên một nhóm endpoint trọn vẹn (đề §7) — giọng/quay của SV.
 - Repo public + push; video ≥ 6 phút giọng thật (tool + resource monitor cùng khung); video demo skill; YouTube; điểm tự đánh giá; review & ký.
 - Cắm sạc khi chạy run chính thức.
 
 ## Bước tiếp (đề xuất, chờ prompt của A)
 
-- P01 Agent Skill `api-performance-testing-jmeter` (tái dùng `jtl_stats.py`, `capture_window.ps1`, cách seed pool user/reset lockout).
 - P02 thiết kế Load từng bước với AI (dùng baseline 1 VU + phần cứng làm căn cứ chọn VU/think-time).
 - SUT đang chạy (start.ps1 lúc 16:15); DB chứa dữ liệu probe P00 — restart trước run chính thức để có trạng thái sạch.

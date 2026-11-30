@@ -1,6 +1,6 @@
 # Hardware report — máy chạy JMeter và SUT
 
-Thu thập ngày 2026-11-30 16:17 (Asia/Saigon, +07:00) bằng PowerShell CIM (`Win32_ComputerSystem`, `Win32_Processor`, `Win32_PhysicalMemory`, `Get-PhysicalDisk`, `Get-Volume`) và `dxdiag /t`. Ảnh chụp: [`dxdiag-system.png`](dxdiag-system.png) (tab System, chụp riêng cửa sổ bằng PrintWindow qua `_tools/HW05/capture_window.ps1`); bản text đầy đủ: [`dxdiag.txt`](dxdiag.txt).
+Thu thập ngày 2026-11-30 16:17 (Asia/Saigon, +07:00) bằng PowerShell CIM (`Win32_ComputerSystem`, `Win32_Processor`, `Win32_PhysicalMemory`, `Get-PhysicalDisk`, `Get-Volume`) và `dxdiag /t`. Ảnh chụp: [`dxdiag-system.png`](dxdiag-system.png) (tab System, chụp riêng cửa sổ bằng PrintWindow qua `_tools/HW05/capture_window.ps1` — từ P01 chuyển (chỉ đổi dòng chú thích) vào `_tools/skills/api-performance-testing-jmeter/scripts/capture_window.ps1`); bản text đầy đủ: [`dxdiag.txt`](dxdiag.txt).
 
 | Mục | Giá trị | Nguồn |
 |---|---|---|

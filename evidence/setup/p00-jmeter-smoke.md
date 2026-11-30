@@ -18,7 +18,7 @@ Plan `_tools/HW05/work/smoke/p00_infra_smoke.jmx` (setUp đăng ký user CSV →
 jmeter.bat -n -t p00_infra_smoke.jmx -Jdatadir=data -Jloops=20 -Jthreads=1 -Jthink=200 -l run-1vu\p00_smoke_1vu.jtl -j run-1vu\jmeter.log -e -o run-1vu\dashboard
 ```
 
-Console: `summary = 122 in 00:00:27 = 4.6/s Avg: 5 Min: 3 Max: 45 Err: 0 (0.00%)`. Kết quả: `_tools/HW05/work/smoke/run-1vu/` (`p00_smoke_1vu.jtl`, `dashboard/index.html`, `jmeter.log`, `baseline-1vu.md`). Bảng dưới tính bằng `_tools/HW05/jtl_stats.py` từ raw `.jtl`.
+Console: `summary = 122 in 00:00:27 = 4.6/s Avg: 5 Min: 3 Max: 45 Err: 0 (0.00%)`. Kết quả: `_tools/HW05/work/smoke/run-1vu/` (`p00_smoke_1vu.jtl`, `dashboard/index.html`, `jmeter.log`, `baseline-1vu.md`). Bảng dưới tính bằng `_tools/HW05/jtl_stats.py` từ raw `.jtl` (từ P01 thay bằng `_tools/skills/api-performance-testing-jmeter/scripts/jtl_stats.py`, cho cùng số liệu — xem `_tools/HW05/work/p01-skill-check/RESULTS.md` T1).
 
 ## Baseline 1 VU (ms, nearest-rank, loại sampler setUp `S0`)
 

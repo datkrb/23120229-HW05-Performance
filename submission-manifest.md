@@ -27,7 +27,7 @@ Student ID `23120229`. Công cụ: JMeter 5.6.3 (Java 24). Workflow duy nhất: 
 | R17 | Task 2: review — mỗi chỗ AI đọc sai chỉ số phải trích **giá trị đúng từ raw `.jtl`** | §6 T2 tr.5 | bảng misinterpretation | bắt buộc | todo |
 | R18 | Task 2: AI đề xuất tối ưu (index, connection pool, SQLite WAL…) → phân loại feasible / hallucinated có lý do | §6 T2 tr.5–6 | bảng phân loại | bắt buộc | todo |
 | R19 | Task 3: mô hình continuous performance testing (theo dõi commit → quyết định chạy → gắn cờ p95 regression), flow chart, trade-off chi phí / báo động giả | §6 T3 tr.6 | mục kết luận | bắt buộc | todo |
-| R20 | Agent Skill áp dụng quy trình perf + phân tích log, tái dùng cho endpoint khác; nộp kèm video demo trên **một nhóm endpoint trọn vẹn** | §7 tr.6, §15 tr.9 (10 điểm) | skill + link video | khuyến khích nhưng chiếm 10đ rubric | todo; video **SV** |
+| R20 | Agent Skill áp dụng quy trình perf + phân tích log, tái dùng cho endpoint khác; nộp kèm video demo trên **một nhóm endpoint trọn vẹn** | §7 tr.6, §15 tr.9 (10 điểm) | skill + link video | khuyến khích nhưng chiếm 10đ rubric | **in-progress** — skill `skills/api-performance-testing-jmeter/` xong P01 (script kiểm chạy thật); dùng lại ở P02–P07; video demo **SV** |
 | R21 | Khai báo công cụ (JMeter, AI, resource monitor) trong AI Audit | §8 tr.6 | `ai-audit.md` | bắt buộc | todo |
 | R22 | AI Audit Report: mỗi tương tác có tên công cụ, ngày giờ, prompt, output | §9 tr.6–7 | `ai-audit.md` (+PDF) + AI log | bắt buộc | in-progress (AI log chat B) |
 | R23 | AI Critique 200–300 từ (AI sai/thiên lệch/thiếu ở đâu, vì sao, nguyên tắc học được) | §10 tr.7 | `ai-critique.md` (+PDF) | bắt buộc | todo |
@@ -77,5 +77,6 @@ Bug candidate mới (không trùng 43 issue ở `datkrb/SUT_Issue`): `../_tools/
 | `docs/slide-notes.md` | P00 | trang slide đã đọc |
 | `evidence/hardware/spec.md`, `dxdiag.txt`, `dxdiag-system.png` | P00 | hardware report |
 | `evidence/setup/p00-jmeter-smoke.md` | P00 | cài JMeter (checksum) + smoke 1 VU baseline — không phải plan nộp |
-| `working-context.md` | P00 | bàn giao |
+| `working-context.md` | P00, P01 | bàn giao |
+| `skills/api-performance-testing-jmeter/` | P01 | Agent Skill (bản nộp; nguồn `_tools/skills/`) |
 | `ai-log/execution/chat-b/` | P00 | AI log chat B |
