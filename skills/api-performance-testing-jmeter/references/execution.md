@@ -23,6 +23,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/monitor_process.ps1 
 
 - Khởi động monitor **trước** JMeter vài giây, cho chạy quá thời lượng run để thấy giai đoạn phục hồi.
 - CSV gồm: `timestamp, elapsed_s, pid, process, cpu_pct, cpu_pct_machine, working_set_mb, private_mb, handles, threads`. `cpu_pct` là % của **một** core (có thể > 100 trên máy nhiều core); `cpu_pct_machine` = chia cho số logical CPU.
+- JVM của JMeter: `monitor_process.ps1 -CommandLineMatch 'ApacheJMeter.jar' -WaitSec 60 -Out <run>-jmeter.csv` (khởi động trước hoặc ngay sau JMeter). Trên Windows, `java.exe` trong PATH có thể là launcher (`javapath`) sinh JVM thật làm tiến trình con — script chọn tiến trình lá; đừng lấy tiến trình java đầu tiên.
 - Muốn có ảnh: mở Task Manager (tab Details, lọc process backend) cạnh JMeter/terminal rồi chụp cửa sổ bằng `scripts/capture_window.ps1 -ProcessId <pid> -Out x.png`; hoặc để người làm bài chụp/quay.
 
 ## Reset giữa các run

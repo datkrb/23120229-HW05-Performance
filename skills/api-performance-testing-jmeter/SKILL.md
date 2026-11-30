@@ -27,7 +27,7 @@ Script trong `scripts/` (Python 3.9+ thư viện chuẩn; PowerShell 5.1+ trên 
 | `jtl_stats.py` | Thống kê theo label + TOTAL (n, err%, avg, min, p50/p90/p95/p99, max, RPS), tùy chọn theo cửa sổ thời gian; loại label theo tiền tố; xuất Markdown/JSON; ghi phương pháp percentile |
 | `p95_regression.py` | So 2 `.jtl` (baseline/candidate) theo label: p95 delta ms và %, cờ REGRESSION/IMPROVED/OK theo ngưỡng % **và** ngưỡng ms tuyệt đối (lọc nhiễu), mẫu tối thiểu; exit code 1 khi có regression (dùng làm gate CI) |
 | `recovery_time.py` | Spike: baseline [a,b) → ngưỡng `max(2×p95_base, p95_base+10 ms)` và `err_base+1 pp`; recovery time = từ hết đỉnh tới đầu chuỗi N cửa sổ liên tiếp đạt ngưỡng; bảng theo cửa sổ; exit 2 khi lỗi đầu vào |
-| `monitor_process.ps1` | Lấy mẫu CPU%, Working Set, Private Bytes, handles, threads của một PID hoặc process đang LISTEN ở một cổng, mỗi N giây ra CSV; dừng theo thời lượng hoặc khi process dừng |
+| `monitor_process.ps1` | Lấy mẫu CPU%, Working Set, Private Bytes, handles, threads của một PID, process đang LISTEN ở một cổng, hoặc process có dòng lệnh chứa chuỗi (`-CommandLineMatch 'ApacheJMeter.jar'` → chọn JVM thật, không phải launcher), mỗi N giây ra CSV; dừng theo thời lượng hoặc khi process dừng |
 | `capture_window.ps1` | Chụp **riêng một cửa sổ** (PrintWindow) làm bằng chứng — không chụp toàn màn hình để tránh lộ nội dung khác |
 
 ## Quy trình

@@ -94,3 +94,5 @@ SRS (`eshop-sut/README.md`) **không có yêu cầu phi chức năng về hiệu
 | Ngày | Người/AI | Thay đổi | Lý do |
 |---|---|---|---|
 | 2026-11-30 | AI (chat B, P02b) | Tạo từ bản AI đầu, chưa sửa | — |
+| 2026-11-30 | **Theo quyết định của sinh viên** (`review/load-human-review.md` #8, commit 3c5aa05), AI ghi lại | §2.1 tiêu chí Load: **bổ sung ngưỡng tương đối** — p95 mỗi label ≤ max(3 × p95_calibration của label đó, 50 ms), bên cạnh trần cứng p95 < 800 ms (AIF tr.9) và error < 1% (AIF tr.11). p95_calibration = bậc 100 VU của calibration P02b (`evidence/calibration/steps.md`): login 9, search 8, detail 7, cart 5, checkout 10, my-orders 8 ms → ngưỡng tương đối mọi label = **50 ms** (vì 3 × p95 ≤ 30 ms). Không đổi `plans/*.jmx` (tiêu chí phân tích) | Sinh viên: 800 ms quá rộng so với p95 ~9–10 ms ở calibration; ngưỡng tương đối phát hiện được suy giảm thật |
+| 2026-11-30 | **Theo quyết định của sinh viên** (H-O1) | Run chính thức dùng Oracle Java 24.0.1; chỉ đổi sang JBR 21 nếu phát sinh lỗi Groovy mới khi chạy thật | `review/load-human-review.md` H-O1 |

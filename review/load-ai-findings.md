@@ -20,6 +20,8 @@ Phân loại nguyên nhân: **prompt** (thiếu thông tin/ràng buộc trong y�
 | F10 | P02b (ghi log) | Record `EXEC-P02b-001` ghi P02b kết thúc "~18:15" | Sai: P02b kết thúc trước 18:08:41 (lúc P02c bắt đầu) | `_tools/HW05/work/p02c-start-time.txt`; record `EXEC-P02c-001` mục `missing` | Đính chính trong `EXEC-P02c-001`; không sửa record cũ | Giới hạn model (ước lượng thời gian thay vì đọc đồng hồ) |
 | F11 | P02c | Thiết kế nói listener "không nhận mẫu setUp" | Đúng cho listener trong plan, nhưng **HTML dashboard** (`-e -o`) vẫn gộp 600 mẫu `S0` vào Total (p95 Total 14 ms thay vì 7.45 ms ở dry-run) | `_tools/HW05/work/p02d-dryrun/pos/dashboard/statistics.json` vs `dashboard-filtered/` | **Chưa áp dụng** — có phương án `-Jjmeter.reportgenerator.sample_filter`, chờ sinh viên chọn (H-O2) | Giới hạn model (đánh giá phạm vi listener nhưng quên report generator) |
 
+**Cập nhật P04 (2026-11-30):** F3 đã sửa trong skill (`monitor_process.ps1 -CommandLineMatch 'ApacheJMeter.jar'`, chọn tiến trình lá). Nguyên nhân gốc đo được: `java.exe` trong PATH là launcher `Oracle\Java\javapath` sinh JVM thật `jdk-24in\java.exe` làm tiến trình con — `_tools/HW05/work/p04-skill-check/RESULTS.md`.
+
 ## 2. Những điểm đã kiểm và **không** thấy lỗi (để tránh đếm thừa)
 
 - Contract path/body cả 6 bước khớp probe P00/P02a (login, search có dấu tiếng Việt, detail id chẵn giá chuỗi, cart nhận giá chuỗi/số, checkout, my-orders chứa orderId).
