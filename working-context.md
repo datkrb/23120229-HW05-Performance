@@ -22,7 +22,8 @@ Cập nhật: 2026-11-30 ~17:20 (+07:00), sau P01. Hỗ trợ tiếp tục công
 | P01 Agent Skill | completed, A đã chấp nhận | skill `api-performance-testing-jmeter` (nguồn `_tools/skills/`, bản nộp `HW05/skills/`); 4 script + template `.jmx` kiểm chạy thật, kể cả âm tính: `_tools/HW05/work/p01-skill-check/RESULTS.md` |
 | P02a Load: workflow + CSV (AI draft) | completed, A chấp nhận làm bản AI đầu (SV chưa duyệt) | bản AI đầu `ai-draft/load/P02a-workflow-data.md`; bản làm việc `design/workflow.md`; `data/users.csv` 300, `search_keywords.csv` 18, `orders.csv` 40 (sinh bởi `_tools/HW05/gen_load_data.py`); chưa có `.jmx` |
 | P02b Load: tham số (AI draft) | completed, A chấp nhận làm bản AI đầu (SV chưa duyệt) | calibration thật 25→300 VU (0 lỗi SUT, p95 8→11 ms, chưa gãy); đề xuất Load 100 VU, ramp 120 s, hold 300 s, think uniform 1–3 s; Stress ~400 VU (giảm think), Spike 100→500; pool `users.csv` = 600. `ai-draft/load/P02b-parameters.md`, `design/load-parameters.md`, `evidence/calibration/` |
-| P02c Load: assertion + listener + `.jmx` (AI draft) | completed (chờ A/SV duyệt) | `plans/23120229_Load_20261130.jmx` (bản AI đầu `ai-draft/load/*.ai-draft.jmx`, commit 0e4dce7; sửa sau dry-run c425919: Groovy/Java 24). Listener: Load=Aggregate, Stress=Summary, Spike=VRT chỉ lỗi. Dry-run dương 0 lỗi, âm bắt lỗi: `evidence/dryrun/p02c-dryrun.md`. Chưa chạy run Load chính thức |
+| P02c Load: assertion + listener + `.jmx` (AI draft) | completed, A chấp nhận | `plans/23120229_Load_20261130.jmx` (bản AI đầu `ai-draft/load/*.ai-draft.jmx`, commit 0e4dce7; sửa sau dry-run c425919: Groovy/Java 24). Listener: Load=Aggregate, Stress=Summary, Spike=VRT chỉ lỗi. Dry-run dương 0 lỗi, âm bắt lỗi: `evidence/dryrun/p02c-dryrun.md`. Chưa chạy run Load chính thức |
+| P02d Load: AI review + checklist human review | completed (chờ A; **chờ SV điền** `review/load-human-review.md`) | Sửa khách quan fa47735 (thứ tự assertion giữ `failureMessage`, guard giá); dry-run `evidence/dryrun/p02d-dryrun.md`; `review/load-ai-findings.md` (11 lỗi thật F1–F11), `review/load-ai-review-checklist.md` (12/12 đạt sau sửa). JBR 21.0.7 có sẵn trong IntelliJ (chưa dùng). Chưa chạy run Load chính thức |
 
 ## Hạ tầng
 
@@ -75,6 +76,7 @@ Cập nhật: 2026-11-30 ~17:20 (+07:00), sau P01. Hỗ trợ tiếp tục công
 ## Việc của sinh viên (tích lũy)
 
 - ~~Xác nhận workflow với nhóm~~ — đã xác nhận (theo A, P02a).
+- **Điền `review/load-human-review.md`** (13 quyết định + 6 mục mở H-O1…H-O6) rồi commit — chat B áp dụng ở bước sau.
 - Duyệt các đề xuất AI ở P02b (Load 100 VU/120 s/300 s, think 1–3 s, ngưỡng slide p95<800 ms + err<1%, pool 600, Stress giảm think-time).
 - Duyệt các đề xuất AI ở P02a (pool 300, login mỗi vòng, ~22% từ khóa không kết quả, reset bằng restart mỗi run).
 - Quyết định đăng bug lockout lên `datkrb/SUT_Issue` (chưa đăng).
