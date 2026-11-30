@@ -1,0 +1,11 @@
+neg_email,neg_password,neg_wrong_password,neg_name
+perf_neg01@loadtest.test,PerfNeg01!a,WrongPass01!x,Perf NEG 01
+perf_neg02@loadtest.test,PerfNeg02!a,WrongPass02!x,Perf NEG 02
+perf_neg03@loadtest.test,PerfNeg03!a,WrongPass03!x,Perf NEG 03
+perf_neg04@loadtest.test,PerfNeg04!a,WrongPass04!x,Perf NEG 04
+perf_neg05@loadtest.test,PerfNeg05!a,WrongPass05!x,Perf NEG 05
+perf_neg06@loadtest.test,PerfNeg06!a,WrongPass06!x,Perf NEG 06
+perf_neg07@loadtest.test,PerfNeg07!a,WrongPass07!x,Perf NEG 07
+perf_neg08@loadtest.test,PerfNeg08!a,WrongPass08!x,Perf NEG 08
+perf_neg09@loadtest.test,PerfNeg09!a,WrongPass09!x,Perf NEG 09
+perf_neg10@loadtest.test,PerfNeg10!a,WrongPass10!x,Perf NEG 10
