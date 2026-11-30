@@ -1,0 +1,1418 @@
+------------------
+System Information
+------------------
+      Time of this report: 11/30/2026, 16:17:15
+             Machine name: LAPTOP-S2UJ5VI8
+               Machine Id: {3846F98E-DEB0-4E00-A2F5-D80A726789EB}
+         Operating System: Windows 11 Home Single Language 64-bit (10.0, Build 26200) (26100.ge_release.240331-1435)
+                 Language: English (Regional Setting: English)
+      System Manufacturer: Acer
+             System Model: Swift SF314-43
+                     BIOS: V1.16 (type: UEFI)
+                Processor: AMD Ryzen 5 5500U with Radeon Graphics          (12 CPUs), ~2.1GHz
+                   Memory: 16384MB RAM
+      Available OS Memory: 15706MB RAM
+                Page File: 15074MB used, 5496MB available
+              Windows Dir: C:\WINDOWS
+          DirectX Version: DirectX 12
+      DX Setup Parameters: Not found
+         User DPI Setting: 144 DPI (150 percent)
+       System DPI Setting: 144 DPI (150 percent)
+          DWM DPI Scaling: UnKnown
+                 Miracast: Available, with HDCP
+Microsoft Graphics Hybrid: Not Supported
+ DirectX Database Version: 1.9.3
+   Auto Super Res Version: Unknown
+       System Mux Support: Mux Support Inactive - Ok
+    Mux Incompatible List: Unknown
+           DxDiag Version: 10.00.26100.9818 64bit Unicode
+         OS Build Version: 10.0.26100.9974 (26200.9974)
+  DxDiag Previously: Crashed in Direct3D (stage 2) & DirectInput (stage 1). Re-running DxDiag with "dontskip" command line parameter or choosing not to bypass information gathering when prompted might result in DxDiag successfully obtaining this information
+
+------------
+DxDiag Notes
+------------
+      Display Tab 1: No problems found.
+        Sound Tab 1: No problems found.
+        Sound Tab 2: No problems found.
+          Input Tab: 
+
+--------------------
+DirectX Debug Levels
+--------------------
+Direct3D:    0/4 (retail)
+DirectDraw:  0/4 (retail)
+DirectInput: 0/5 (retail)
+DirectMusic: 0/5 (retail)
+DirectPlay:  0/9 (retail)
+DirectSound: 0/5 (retail)
+DirectShow:  0/6 (retail)
+
+---------------
+Display Devices
+---------------
+           Card name: AMD Radeon(TM) Graphics
+        Manufacturer: Advanced Micro Devices, Inc.
+           Chip type: AMD Radeon Graphics Processor (0x164C)
+            DAC type: Internal DAC(400MHz)
+         Device Type: Full Device (POST)
+          Device Key: Enum\PCI\VEN_1002&DEV_164C&SUBSYS_15371025&REV_C2
+       Device Status: 0180200A [DN_DRIVER_LOADED|DN_STARTED|DN_DISABLEABLE|DN_NT_ENUMERATOR|DN_NT_DRIVER] 
+ Device Problem Code: No Problem
+ Driver Problem Code: Unknown
+      Display Memory: Unknown
+    Dedicated Memory: n/a
+       Shared Memory: n/a
+        Current Mode: 1920 x 1080 (32 bit) (60Hz)
+         HDR Support: Not Supported
+    Display Topology: Internal
+ Display Color Space: Unknown
+     Color Primaries: Unknown
+   Display Luminance: Unknown
+        Monitor Name: Generic PnP Monitor
+       Monitor Model: 
+          Monitor Id: 
+         Native Mode: 
+         Output Type: 
+Monitor Capabilities: HDR Not Supported
+Display Pixel Format: DISPLAYCONFIG_PIXELFORMAT_32BPP
+      Advanced Color: Not Supported
+      Using DDisplay: No
+                 WCG: Wcg Not Supported
+   Active Color Mode: DISPLAYCONFIG_ADVANCED_COLOR_MODE_SDR
+         Driver Name: C:\Windows\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\aticfx64.dll,C:\Windows\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\aticfx64.dll,C:\Windows\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\aticfx64.dll,C:\Windows\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdxc64.dll
+ Driver File Version: Unknown (Unknown)
+      Driver Version: 27.20.14044.2
+         DDI Version: Unknown
+  Adapter Attributes: HARDWARE_TYPE_GPU,D3D11_GRAPHICS,D3D12_GRAPHICS,D3D12_CORE_COMPUTE,D3D12_GENERIC_ML,D3D12_GENERIC_MEDIA
+      Feature Levels: Unknown
+        Driver Model: WDDM 2.7
+ Hardware Scheduling: DriverSupportState:AlwaysOff Enabled:False 
+         Displayable: Not Supported 
+ Graphics Preemption: DMA
+  Compute Preemption: DMA
+            Miracast: Not Supported by Graphics driver
+      Detachable GPU: No
+ Hybrid Graphics GPU: Integrated
+     GPU Mux Support: None, Uninitialized - Unknown Error
+      Power P-states: Not Supported
+      Virtualization: Paravirtualization 
+          Block List: DISABLE_HWSCH
+  Catalog Attributes: Universal:False Declarative:True 
+   Driver Attributes: Final Retail
+    Driver Date/Size: Unknown, 0 bytes
+         WHQL Logo'd: n/a
+     WHQL Date Stamp: n/a
+   Device Identifier: Unknown
+           Vendor ID: 0x1002
+           Device ID: 0x164C
+           SubSys ID: 0x15371025
+         Revision ID: 0x00C2
+  Driver Strong Name: oem52.inf:cb0ae414664d51f4:ati2mtag_Renoir:27.20.14044.2:PCI\VEN_1002&DEV_164C&SUBSYS_15371025&REV_C2
+      Adapter Family: Unknown
+      Rank Of Driver: 00CF0000
+         Video Accel: Unknown
+         DXVA2 Modes: Unknown
+         D3D12 Encode Modes: 
+      Deinterlace Caps: n/a
+        D3D9 Overlay: Unknown
+             DXVA-HD: Unknown
+        DDraw Status: Disabled
+          D3D Status: Not Available
+          AGP Status: Not Available
+       MPO MaxPlanes: Unknown
+            MPO Caps: Unknown
+         MPO Stretch: Unknown
+     MPO Media Hints: Unknown
+         MPO Formats: Not Supported
+    PanelFitter Caps: Unknown
+ PanelFitter Stretch: Unknown
+   Extension Drivers: 
+             Driver Name: C:\WINDOWS\System32\DriverStore\FileRepository\amdkmdae.inf_amd64_9bf20e357f790247\amdkmdae.inf
+          Driver Version: 27.20.14044.2
+             Driver Date: 02/02/2021
+         Driver Provider: Advanced Micro Devices, Inc.
+      Catalog Attributes: Universal:N/A Declarative:True 
+   Component Drivers: 
+             Driver Name: Unknown
+          Driver Version: Unknown
+             Driver Date: Unknown
+         Driver Provider: Unknown
+      Catalog Attributes: N/A
+
+-------------
+MCDM Devices
+-------------
+-------------
+Sound Devices
+-------------
+            Description: Headphones (SY-T1)
+ Default Sound Playback: Yes
+ Default Voice Playback: Yes
+            Hardware ID: BTHENUM\{0000110b-0000-1000-8000-00805f9b34fb}_VID&000105d6_PID&000a
+        Manufacturer ID: N/A
+             Product ID: N/A
+                   Type: N/A
+            Driver Name: BthA2dp.sys
+         Driver Version: 10.0.26100.1 (English)
+      Driver Attributes: Final Retail
+            WHQL Logo'd: Yes
+          Date and Size: 3/31/2024 7:00:00 AM, 663552 bytes
+            Other Files: 
+        Driver Provider: Microsoft
+         HW Accel Level: Emulation Only
+              Cap Flags: 0xF1F
+    Min/Max Sample Rate: 100, 200000
+Static/Strm HW Mix Bufs: 1, 0
+ Static/Strm HW 3D Bufs: 0, 0
+              HW Memory: 0
+       Voice Management: No
+ EAX(tm) 2.0 Listen/Src: No, No
+   I3DL2(tm) Listen/Src: No, No
+Sensaura(tm) ZoomFX(tm): No
+
+            Description: Speakers (Realtek(R) Audio)
+ Default Sound Playback: No
+ Default Voice Playback: No
+            Hardware ID: HDAUDIO\FUNC_01&VEN_10EC&DEV_0255&SUBSYS_10251537&REV_1000
+        Manufacturer ID: N/A
+             Product ID: N/A
+                   Type: N/A
+            Driver Name: RTKVHD64.sys
+         Driver Version: 6.0.9143.1 (English)
+      Driver Attributes: Final Retail
+            WHQL Logo'd: Yes
+          Date and Size: 3/29/2021 7:00:00 AM, 6442496 bytes
+            Other Files: 
+        Driver Provider: Realtek Semiconductor Corp.
+         HW Accel Level: Emulation Only
+              Cap Flags: 0xF1F
+    Min/Max Sample Rate: 100, 200000
+Static/Strm HW Mix Bufs: 1, 0
+ Static/Strm HW 3D Bufs: 0, 0
+              HW Memory: 0
+       Voice Management: No
+ EAX(tm) 2.0 Listen/Src: No, No
+   I3DL2(tm) Listen/Src: No, No
+Sensaura(tm) ZoomFX(tm): No
+
+---------------------
+Sound Capture Devices
+---------------------
+            Description: Headset (SY-T1)
+  Default Sound Capture: No
+  Default Voice Capture: Yes
+            Driver Name: 
+         Driver Version: 
+      Driver Attributes: 
+          Date and Size: 
+              Cap Flags: 0x1
+           Format Flags: 0xFFFFF
+
+            Description: Microphone Array (AMD Audio Device)
+  Default Sound Capture: Yes
+  Default Voice Capture: No
+            Driver Name: amdacpafd.sys
+         Driver Version: 2.0.0.51 (English)
+      Driver Attributes: Final Retail
+          Date and Size: 2/1/2021 7:00:00 AM, 331976 bytes
+              Cap Flags: 0x1
+           Format Flags: 0xFFFFF
+
+---------------------
+Video Capture Devices
+Number of Devices: 1
+---------------------
+           FriendlyName: HD User Facing
+               Category: Camera
+           SymbolicLink: \\?\usb#vid_0408&pid_a094&mi_00#7&2bf87494&0&0000#{e5323777-f976-4f5b-9b55-b94699c46e44}\global
+               Location: Front
+               Rotation: 0
+      SensorOrientation: 0
+           Manufacturer: Microsoft
+             HardwareID: USB\VID_0408&PID_A094&REV_0002&MI_00,USB\VID_0408&PID_A094&MI_00
+             DriverDesc: USB Video Device
+         DriverProvider: Microsoft
+          DriverVersion: 10.0.26100.9974
+      DriverDateEnglish: 6/21/2006 00:00:00
+    DriverDateLocalized: 6/21/2006 12:00:00 AM
+                Service: usbvideo
+                  Class: Camera
+          DevNodeStatus: 180200A[DN_DRIVER_LOADED|DN_STARTED|DN_DISABLEABLE|DN_NT_ENUMERATOR|DN_NT_DRIVER]
+            ContainerId: {00000000-0000-0000-FFFF-FFFFFFFFFFFF}
+            ProblemCode: No Problem
+  BusReportedDeviceDesc: HD User Facing
+                 Parent: USB\VID_0408&PID_A094\6&15e9a5c5&0&3
+      DriverProblemDesc: n/a
+           UpperFilters: n/a
+           LowerFilters: WdmCompanionFilter
+                  Stack: \Driver\ksthunk,\Driver\usbvideo,\Driver\ACPI,\Driver\usbccgp
+      ContainerCategory: n/a
+          SensorGroupID: {59840867-9F41-4A1B-CDDA-3EC5A6C69C5C}
+                   MFT0: n/a
+                   DMFT: n/a
+    CustomCaptureSource: n/a
+  DependentStillCapture: False
+     EnablePlatformDMFT: True
+              DMFTChain: n/a
+ EnableDshowRedirection: True
+     FrameServerEnabled: n/a
+             MEPOptedIn: n/a
+             MEPVersion: n/a
+         MEPHighResMode: n/a
+        AnalogProviders: n/a
+        CompanionAppPfn: n/a
+         MSXUCapability: n/a
+            Fingerprint: 10.0.26100.9974;01C694C5A38C8000;1;4;0;0000000000000000;0000000000000000;
+        DMFTVersionInfo: [FrameServerCore.dll;{3D096DDE-8971-4AD5-98F9-C74F56492630};10.0.26100.9974;10.0.26100.9974;0x0]
+            BlockedDMFT: n/a
+             ProfileIDs: n/a
+
+-------------------
+DirectInput Devices
+-------------------
+Poll w/ Interrupt: No
+
+-----------
+USB Devices
+-----------
+
+----------------
+Gameport Devices
+----------------
+
+------------
+PS/2 Devices
+------------
+
+------------------------
+Disk & DVD/CD-ROM Drives
+------------------------
+      Drive: C:
+ Free Space: 11.2 GB
+Total Space: 282.4 GB
+File System: NTFS
+      Model: KINGSTON OM8PDP3512B-AA1
+
+      Drive: D:
+ Free Space: 111.2 GB
+Total Space: 153.6 GB
+File System: NTFS
+      Model: KINGSTON OM8PDP3512B-AA1
+
+      Drive: E:
+ Free Space: 41.3 GB
+Total Space: 51.2 GB
+File System: NTFS
+      Model: KINGSTON OM8PDP3512B-AA1
+
+--------------
+System Devices
+--------------
+     Name: PCI standard host CPU bridge
+Device ID: PCI\VEN_1022&DEV_144F&SUBSYS_00000000&REV_00\3&2411E6FE&0&C7
+   Driver: n/a
+
+     Name: PCI standard host CPU bridge
+Device ID: PCI\VEN_1022&DEV_144A&SUBSYS_00000000&REV_00\3&2411E6FE&0&C2
+   Driver: n/a
+
+     Name: High Definition Audio Controller
+Device ID: PCI\VEN_1022&DEV_15E3&SUBSYS_15371025&REV_00\4&20C24D55&0&0641
+   Driver: C:\WINDOWS\system32\DRIVERS\hdaudbus.sys, 10.00.26100.9818 (English), 11/12/2026 11:13:05, 204800 bytes
+   Driver: C:\WINDOWS\system32\DRIVERS\drmk.sys, 10.00.26100.9818 (English), 11/12/2026 11:13:07, 131072 bytes
+   Driver: C:\WINDOWS\system32\DRIVERS\portcls.sys, 10.00.26100.9818 (English), 11/12/2026 11:13:07, 479232 bytes
+
+     Name: PCI standard host CPU bridge
+Device ID: PCI\VEN_1022&DEV_1449&SUBSYS_00000000&REV_00\3&2411E6FE&0&C1
+   Driver: n/a
+
+     Name: PCI standard host CPU bridge
+Device ID: PCI\VEN_1022&DEV_144D&SUBSYS_00000000&REV_00\3&2411E6FE&0&C5
+   Driver: n/a
+
+     Name: AMD USB 3.10 eXtensible Host Controller - 1.10 (Microsoft)
+Device ID: PCI\VEN_1022&DEV_1639&SUBSYS_15371025&REV_00\4&20C24D55&0&0441
+   Driver: C:\WINDOWS\system32\DRIVERS\USBXHCI.SYS, 10.00.26100.9974 (English), 11/12/2026 11:13:07, 810336 bytes
+   Driver: C:\WINDOWS\system32\DRIVERS\UMDF\UsbXhciCompanion.dll, 10.00.26100.9974 (English), 11/12/2026 11:13:07, 195104 bytes
+
+     Name: AMD USB 3.10 eXtensible Host Controller - 1.10 (Microsoft)
+Device ID: PCI\VEN_1022&DEV_1639&SUBSYS_15371025&REV_00\4&20C24D55&0&0341
+   Driver: C:\WINDOWS\system32\DRIVERS\USBXHCI.SYS, 10.00.26100.9974 (English), 11/12/2026 11:13:07, 810336 bytes
+   Driver: C:\WINDOWS\system32\DRIVERS\UMDF\UsbXhciCompanion.dll, 10.00.26100.9974 (English), 11/12/2026 11:13:07, 195104 bytes
+
+     Name: High Definition Audio Controller
+Device ID: PCI\VEN_1002&DEV_1637&SUBSYS_15371025&REV_00\4&20C24D55&0&0141
+   Driver: C:\WINDOWS\system32\DRIVERS\hdaudbus.sys, 10.00.26100.9818 (English), 11/12/2026 11:13:05, 204800 bytes
+   Driver: C:\WINDOWS\system32\DRIVERS\drmk.sys, 10.00.26100.9818 (English), 11/12/2026 11:13:07, 131072 bytes
+   Driver: C:\WINDOWS\system32\DRIVERS\portcls.sys, 10.00.26100.9818 (English), 11/12/2026 11:13:07, 479232 bytes
+
+     Name: AMD PSP 10.0 Device
+Device ID: PCI\VEN_1022&DEV_15DF&SUBSYS_15371025&REV_00\4&20C24D55&0&0241
+   Driver: C:\WINDOWS\system32\DRIVERS\amdpsp.sys, 4.13.0000.0000 (English), 3/24/2020 10:11:18, 135184 bytes
+   Driver: C:\WINDOWS\system32\amdtee_api.dll, 4.13.0000.0000 (English), 3/24/2020 10:11:20, 442384 bytes
+   Driver: C:\WINDOWS\SysWOW64\amdtee_api.dll, 4.13.0000.0000 (English), 3/24/2020 10:11:20, 355856 bytes
+
+     Name: PCI Express Root Port
+Device ID: PCI\VEN_1022&DEV_1634&SUBSYS_14531022&REV_00\3&2411E6FE&0&14
+   Driver: C:\WINDOWS\system32\DRIVERS\pci.sys, 10.00.26100.9974 (English), 11/12/2026 11:13:06, 617848 bytes
+
+     Name: PCI Express Root Port
+Device ID: PCI\VEN_1022&DEV_1634&SUBSYS_14531022&REV_00\3&2411E6FE&0&12
+   Driver: C:\WINDOWS\system32\DRIVERS\pci.sys, 10.00.26100.9974 (English), 11/12/2026 11:13:06, 617848 bytes
+
+     Name: PCI standard host CPU bridge
+Device ID: PCI\VEN_1022&DEV_1630&SUBSYS_15371025&REV_00\3&2411E6FE&0&00
+   Driver: n/a
+
+     Name: Standard NVM Express Controller
+Device ID: PCI\VEN_2646&DEV_500D&SUBSYS_500D2646&REV_01\4&18C11EE3&0&0014
+   Driver: C:\WINDOWS\system32\DRIVERS\stornvme.sys, 10.00.26100.9974 (English), 11/12/2026 11:13:06, 347504 bytes
+
+     Name: AMD Radeon(TM) Graphics
+Device ID: PCI\VEN_1002&DEV_164C&SUBSYS_15371025&REV_C2\4&20C24D55&0&0041
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\ativvaxy_vcn3.dat, 6/20/2021 18:19:56, 510656 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\aticfx32.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:50, 1626336 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\aticfx64.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:50, 1983872 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\atiumdag.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:56, 11161776 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\atiumdva.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:56, 14259608 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\atiumd64.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:54, 13833232 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\atiumd6a.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:56, 15041144 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\ativce02.dat, 6/20/2021 18:19:56, 100832 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\ativvaxy_cik.dat, 6/20/2021 18:19:56, 234676 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\ativvaxy_cik_nd.dat, 6/20/2021 18:19:56, 234416 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdmmcl.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:42, 134768 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdmmcl6.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:42, 156792 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\ativvaxy_nv.dat, 6/20/2021 18:19:56, 395040 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdefctb.dat, 6/20/2021 18:19:36, 281101 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdxn32.dll, 8.14.0010.0105 (English), 6/20/2021 18:19:48, 25911440 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdxn64.dll, 8.14.0010.0105 (English), 6/20/2021 18:19:48, 30696048 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\ativvaxy_vg20.dat, 6/20/2021 18:19:56, 379200 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\ativvaxy_vg20_nd.dat, 6/20/2021 18:19:56, 383264 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdave32.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:36, 129464 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdave64.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:36, 145312 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\ativvaxy_rv.dat, 6/20/2021 18:19:56, 361056 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amde40a.dat, 6/20/2021 18:19:36, 173600 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\ativvaxy_gl_nd.dat, 6/20/2021 18:19:56, 380576 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amduve64.dll, 18.01.0006.0000 (English), 6/20/2021 18:19:46, 186520 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amduve32.dll, 18.01.0006.0000 (English), 6/20/2021 18:19:46, 161208 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\AMDh265Enc32.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:36, 949568 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\AMDh265Enc64.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:36, 1210080 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amde34b.dat, 6/20/2021 18:19:36, 174816 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amde34a.dat, 6/20/2021 18:19:36, 174816 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\ativvaxy_stn_nd.dat, 6/20/2021 18:19:56, 278560 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdvlk32.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:46, 29107832 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdvlk64.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:46, 34212472 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amd-vulkan32.json, 6/20/2021 18:19:34, 703 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amd-vulkan64.json, 6/20/2021 18:19:34, 703 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\ativvaxy_el_nd.dat, 6/20/2021 18:19:56, 375968 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdicdxx.dat, 6/20/2021 18:19:38, 1174921 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\atiicdxx.dat, 6/20/2021 18:19:52, 737410 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdocl12cl.dll, 0.08.0000.0000 (English), 6/20/2021 18:19:42, 21558416 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdocl12cl64.dll, 0.08.0000.0000 (English), 6/20/2021 18:19:44, 26693240 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\ativvaxy_FJ.dat, 6/20/2021 18:19:56, 268244 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\ativvaxy_FJ_nd.dat, 6/20/2021 18:19:56, 267984 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdxc32.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:46, 37070696 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdxc64.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:46, 42407784 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\ativvaxy_cz_nd.dat, 6/20/2021 18:19:56, 272928 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amde31a.dat, 6/20/2021 18:19:36, 159072 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\AMDhwDecoder_32.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:38, 255096 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\AMDhwDecoder_64.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:38, 308320 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\AMDh264Enc32.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:36, 1498720 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\AMDh264Enc64.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:36, 1634176 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\ativce03.dat, 6/20/2021 18:19:56, 160768 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\ativvaxy_vi.dat, 6/20/2021 18:19:56, 325188 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\ativvaxy_vi_nd.dat, 6/20/2021 18:19:56, 324928 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdhdl32.dll, 6/20/2021 18:19:36, 349936 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdhdl64.dll, 6/20/2021 18:19:36, 452664 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdocl.dll, 10.00.3180.0007 (English), 6/20/2021 18:19:42, 59260048 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdocl64.dll, 10.00.3180.0007 (English), 6/20/2021 18:19:44, 72033392 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\atiesrxx.exe, 27.20.14044.0002 (English), 6/20/2021 18:19:52, 536664 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\atiu9pag.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:54, 181384 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\atigktxx.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:52, 220792 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\atiglpxx.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:52, 157808 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\atiuxpag.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:56, 201224 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\atiu9p64.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:54, 218080 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\atiuxp64.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:56, 236000 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\atig6pxx.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:52, 181848 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\atig6txx.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:52, 253016 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\atidxx32.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:52, 27591896 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\atidxx64.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:52, 32991192 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\atioglxx.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:54, 38364272 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\atio6axx.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:54, 46966896 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdkmdag.sys, 27.20.14044.0002 (English), 6/20/2021 18:19:40, 78893152 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\u0364120.inf_amd64_636d39f1d2b33111\B364017\amdkmdap.sys, 27.20.14044.0002 (English), 6/20/2021 18:19:40, 628848 bytes
+   Driver: C:\WINDOWS\system32\aticfx64.dll, 8.17.0010.1688 (English), 6/20/2021 18:19:50, 190080 bytes
+   Driver: C:\WINDOWS\system32\atisamu64.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:54, 174736 bytes
+   Driver: C:\WINDOWS\system32\atiumd6a.cap, 6/20/2021 18:19:54, 3437632 bytes
+   Driver: C:\WINDOWS\system32\ativvsva.dat, 6/20/2021 18:19:56, 157144 bytes
+   Driver: C:\WINDOWS\system32\ativvsvl.dat, 6/20/2021 18:19:56, 204952 bytes
+   Driver: C:\WINDOWS\system32\atimpc64.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:54, 139560 bytes
+   Driver: C:\WINDOWS\system32\atimuixx.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:54, 143448 bytes
+   Driver: C:\WINDOWS\system32\amdihk64.dll, 2.00.0000.1788 (English), 6/20/2021 18:19:38, 206504 bytes
+   Driver: C:\WINDOWS\system32\amd_comgr.dll, 6/20/2021 18:19:48, 78311032 bytes
+   Driver: C:\WINDOWS\system32\amdlogum.exe, 6/20/2021 18:19:42, 474256 bytes
+   Driver: C:\WINDOWS\system32\amdhip64.dll, 10.00.3180.0007 (English), 6/20/2021 18:19:38, 72565880 bytes
+   Driver: C:\WINDOWS\system32\EEURestart.exe, 6/20/2021 18:19:58, 440456 bytes
+   Driver: C:\WINDOWS\system32\atiadlxx.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:50, 1803864 bytes
+   Driver: C:\WINDOWS\system32\amdave64.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:36, 145312 bytes
+   Driver: C:\WINDOWS\system32\amdpcom64.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:44, 139584 bytes
+   Driver: C:\WINDOWS\system32\amfrt64.dll, 1.04.0018.0000 (English), 6/20/2021 18:19:50, 4541040 bytes
+   Driver: C:\WINDOWS\system32\dgtrayicon.exe, 6/20/2021 18:19:58, 500880 bytes
+   Driver: C:\WINDOWS\system32\AMDKernelEvents.man, 6/20/2021 18:19:38, 76237 bytes
+   Driver: C:\WINDOWS\system32\vulkan-1.dll, 1.03.0300.0000 (English), 2/11/2026 10:58:07, 1416664 bytes
+   Driver: C:\WINDOWS\system32\vulkan-1-999-0-0-0.dll, 1.02.0135.0000 (English), 6/20/2021 18:19:58, 1055888 bytes
+   Driver: C:\WINDOWS\system32\vulkaninfo.exe, 1.02.0135.0000 (English), 6/20/2021 18:19:58, 1761400 bytes
+   Driver: C:\WINDOWS\system32\vulkaninfo-1-999-0-0-0.exe, 1.02.0135.0000 (English), 6/20/2021 18:19:58, 1761400 bytes
+   Driver: C:\WINDOWS\system32\GameManager64.dll, 6/20/2021 18:19:58, 504440 bytes
+   Driver: C:\WINDOWS\system32\amdmiracast.dll, 6/20/2021 18:19:42, 561312 bytes
+   Driver: C:\WINDOWS\system32\amdlvr64.dll, 1.00.0016.0000 (English), 6/20/2021 18:19:42, 948848 bytes
+   Driver: C:\WINDOWS\system32\RapidFireServer64.dll, 1.02.0000.0015 (English), 6/20/2021 18:19:58, 54416 bytes
+   Driver: C:\WINDOWS\system32\Rapidfire64.dll, 2.01.0000.0020 (English), 6/20/2021 18:19:58, 744568 bytes
+   Driver: C:\WINDOWS\system32\amdxc64.dll, 8.18.0010.0372 (English), 6/20/2021 18:19:46, 130168 bytes
+   Driver: C:\WINDOWS\system32\amf-mft-mjpeg-decoder64.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:50, 1708416 bytes
+   Driver: C:\WINDOWS\system32\mcl64.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:58, 98440 bytes
+   Driver: C:\WINDOWS\system32\kapp_ci.sbin, 6/20/2021 18:19:58, 125488 bytes
+   Driver: C:\WINDOWS\system32\samu_krnl_ci.sbin, 6/20/2021 18:19:58, 154384 bytes
+   Driver: C:\WINDOWS\system32\samu_krnl_isv_ci.sbin, 6/20/2021 18:19:58, 138832 bytes
+   Driver: C:\WINDOWS\system32\kapp_si.sbin, 6/20/2021 18:19:58, 121168 bytes
+   Driver: C:\WINDOWS\system32\OpenCL.dll, 2.02.0006.0000 (English), 6/20/2021 18:19:50, 157792 bytes
+   Driver: C:\WINDOWS\system32\clinfo.exe, 6/20/2021 18:19:56, 347224 bytes
+   Driver: C:\WINDOWS\system32\detoured.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:58, 27848 bytes
+   Driver: C:\WINDOWS\system32\amdgfxinfo64.dll, 6/20/2021 18:19:36, 497272 bytes
+   Driver: C:\WINDOWS\system32\atieah64.exe, 6/20/2021 18:19:52, 463960 bytes
+   Driver: C:\WINDOWS\system32\atieclxx.exe, 27.20.14044.0002 (English), 6/20/2021 18:19:52, 771672 bytes
+   Driver: C:\WINDOWS\system32\atiapfxx.blb, 6/20/2021 18:19:50, 548224 bytes
+   Driver: C:\WINDOWS\system32\atig6txx.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:52, 253016 bytes
+   Driver: C:\WINDOWS\system32\atidxx64.dll, 6/20/2021 18:19:52, 133232 bytes
+   Driver: C:\WINDOWS\system32\ati2erec.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:50, 77944 bytes
+   Driver: C:\WINDOWS\system32\atidemgy.dll, 4.05.7703.20118 (English), 6/20/2021 18:19:52, 476272 bytes
+   Driver: C:\WINDOWS\system32\atiacm64.dll, 6.14.0010.2001 (English), 6/20/2021 18:19:50, 1500792 bytes
+   Driver: C:\WINDOWS\system32\atiacmLocalisation.ini, 6/20/2021 18:19:50, 11014 bytes
+   Driver: C:\WINDOWS\system32\branding.bmp, 6/20/2021 18:19:56, 822 bytes
+   Driver: C:\WINDOWS\system32\brandingRSX.bmp, 6/20/2021 18:19:56, 12344 bytes
+   Driver: C:\WINDOWS\system32\brandingWS_RSX.bmp, 6/20/2021 18:19:56, 12344 bytes
+   Driver: C:\WINDOWS\SysWOW64\aticfx32.dll, 8.17.0010.1688 (English), 6/20/2021 18:19:50, 166328 bytes
+   Driver: C:\WINDOWS\SysWOW64\atisamu32.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:54, 148600 bytes
+   Driver: C:\WINDOWS\SysWOW64\atiumdva.cap, 6/20/2021 18:19:56, 3471376 bytes
+   Driver: C:\WINDOWS\SysWOW64\ativvsva.dat, 6/20/2021 18:19:56, 157144 bytes
+   Driver: C:\WINDOWS\SysWOW64\ativvsvl.dat, 6/20/2021 18:19:56, 204952 bytes
+   Driver: C:\WINDOWS\SysWOW64\atimpc32.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:54, 117288 bytes
+   Driver: C:\WINDOWS\SysWOW64\amdihk32.dll, 2.00.0000.1788 (English), 6/20/2021 18:19:38, 175600 bytes
+   Driver: C:\WINDOWS\SysWOW64\amd_comgr32.dll, 6/20/2021 18:19:50, 64439928 bytes
+   Driver: C:\WINDOWS\SysWOW64\atiadlxx.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:50, 1362040 bytes
+   Driver: C:\WINDOWS\SysWOW64\atiadlxy.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:50, 1362040 bytes
+   Driver: C:\WINDOWS\SysWOW64\amdave32.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:36, 129464 bytes
+   Driver: C:\WINDOWS\SysWOW64\amdpcom32.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:44, 117280 bytes
+   Driver: C:\WINDOWS\SysWOW64\amfrt32.dll, 1.04.0018.0000 (English), 6/20/2021 18:19:50, 4232288 bytes
+   Driver: C:\WINDOWS\SysWOW64\vulkan-1.dll, 1.03.0300.0000 (English), 2/11/2026 10:58:07, 1266136 bytes
+   Driver: C:\WINDOWS\SysWOW64\vulkan-1-999-0-0-0.dll, 1.02.0135.0000 (English), 6/20/2021 18:19:58, 918344 bytes
+   Driver: C:\WINDOWS\SysWOW64\vulkaninfo.exe, 1.02.0135.0000 (English), 6/20/2021 18:19:58, 1367184 bytes
+   Driver: C:\WINDOWS\SysWOW64\vulkaninfo-1-999-0-0-0.exe, 1.02.0135.0000 (English), 6/20/2021 18:19:58, 1367184 bytes
+   Driver: C:\WINDOWS\SysWOW64\GameManager32.dll, 6/20/2021 18:19:58, 387728 bytes
+   Driver: C:\WINDOWS\SysWOW64\amdlvr32.dll, 1.00.0016.0000 (English), 6/20/2021 18:19:42, 776304 bytes
+   Driver: C:\WINDOWS\SysWOW64\RapidFireServer.dll, 1.02.0000.0015 (English), 6/20/2021 18:19:58, 51320 bytes
+   Driver: C:\WINDOWS\SysWOW64\Rapidfire.dll, 2.01.0000.0020 (English), 6/20/2021 18:19:58, 628880 bytes
+   Driver: C:\WINDOWS\SysWOW64\amdxc32.dll, 8.18.0010.0372 (English), 6/20/2021 18:19:46, 114808 bytes
+   Driver: C:\WINDOWS\SysWOW64\amf-mft-mjpeg-decoder32.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:50, 1384920 bytes
+   Driver: C:\WINDOWS\SysWOW64\mcl32.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:58, 83080 bytes
+   Driver: C:\WINDOWS\SysWOW64\OpenCL.dll, 2.02.0006.0000 (English), 6/20/2021 18:19:50, 138360 bytes
+   Driver: C:\WINDOWS\SysWOW64\detoured.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:56, 27848 bytes
+   Driver: C:\WINDOWS\SysWOW64\amdgfxinfo32.dll, 6/20/2021 18:19:36, 387704 bytes
+   Driver: C:\WINDOWS\SysWOW64\atieah32.exe, 6/20/2021 18:19:52, 359536 bytes
+   Driver: C:\WINDOWS\SysWOW64\atiapfxx.blb, 6/20/2021 18:19:50, 548224 bytes
+   Driver: C:\WINDOWS\SysWOW64\atigktxx.dll, 27.20.14044.0002 (English), 6/20/2021 18:19:52, 220792 bytes
+   Driver: C:\WINDOWS\SysWOW64\atidxx32.dll, 6/20/2021 18:19:52, 115320 bytes
+   Driver: C:\WINDOWS\system32\AMD\amdkmpfd\amdkmpfd.stz, 20.10.0000.0000 (English), 6/20/2021 18:19:42, 112800 bytes
+   Driver: C:\WINDOWS\system32\AMD\amdkmpfd\amdkmpfd.itz, 6/20/2021 18:19:40, 1999 bytes
+   Driver: C:\WINDOWS\system32\AMD\amdkmpfd\amdkmpfd.ctz, 6/20/2021 18:19:40, 10359 bytes
+
+     Name: PCI standard host CPU bridge
+Device ID: PCI\VEN_1022&DEV_144B&SUBSYS_00000000&REV_00\3&2411E6FE&0&C3
+   Driver: n/a
+
+     Name: PCI Express Root Port
+Device ID: PCI\VEN_1022&DEV_1635&SUBSYS_16351022&REV_00\3&2411E6FE&0&42
+   Driver: C:\WINDOWS\system32\DRIVERS\pci.sys, 10.00.26100.9974 (English), 11/12/2026 11:13:06, 617848 bytes
+
+     Name: PCI Express Root Port
+Device ID: PCI\VEN_1022&DEV_1635&SUBSYS_16351022&REV_00\3&2411E6FE&0&41
+   Driver: C:\WINDOWS\system32\DRIVERS\pci.sys, 10.00.26100.9974 (English), 11/12/2026 11:13:06, 617848 bytes
+
+     Name: PCI standard host CPU bridge
+Device ID: PCI\VEN_1022&DEV_1632&SUBSYS_00000000&REV_00\3&2411E6FE&0&40
+   Driver: n/a
+
+     Name: PCI standard host CPU bridge
+Device ID: PCI\VEN_1022&DEV_1632&SUBSYS_00000000&REV_00\3&2411E6FE&0&10
+   Driver: n/a
+
+     Name: PCI standard host CPU bridge
+Device ID: PCI\VEN_1022&DEV_1632&SUBSYS_00000000&REV_00\3&2411E6FE&0&08
+   Driver: n/a
+
+     Name: PCI standard host CPU bridge
+Device ID: PCI\VEN_1022&DEV_144E&SUBSYS_00000000&REV_00\3&2411E6FE&0&C6
+   Driver: n/a
+
+     Name: AMD Audio CoProcessor
+Device ID: PCI\VEN_1022&DEV_15E2&SUBSYS_15371025&REV_01\4&20C24D55&0&0541
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\amdacpbus.inf_amd64_fa0c5cabc381ab46\amdacpbus.sys, 2.89.0000.0000 (English), 6/20/2021 18:19:34, 5530552 bytes
+
+     Name: AMD SMBus
+Device ID: PCI\VEN_1022&DEV_790B&SUBSYS_15371025&REV_51\3&2411E6FE&0&A0
+   Driver: n/a
+
+     Name: MediaTek Wi-Fi 6 MT7921 Wireless LAN Card
+Device ID: PCI\VEN_14C3&DEV_7961&SUBSYS_380211AD&REV_00\4&299B626&0&0012
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\mtkwl6ex.inf_amd64_e4e766c9f7adc16a\mtkwl6ex.sys, 3.05.0000.1349 (English), 9/24/2025 01:55:22, 2086808 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\mtkwl6ex.inf_amd64_e4e766c9f7adc16a\WIFI_MT7961_patch_mcu_1a_2_hdr.bin, 9/24/2025 01:37:06, 100384 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\mtkwl6ex.inf_amd64_e4e766c9f7adc16a\WIFI_RAM_CODE_MT7961_1a.bin, 9/24/2025 01:37:06, 764232 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\mtkwl6ex.inf_amd64_e4e766c9f7adc16a\WIFI_MT7961_patch_mcu_1_2_hdr.bin, 9/24/2025 01:37:06, 92192 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\mtkwl6ex.inf_amd64_e4e766c9f7adc16a\WIFI_RAM_CODE_MT7961_1.bin, 9/24/2025 01:37:06, 764232 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\mtkwl6ex.inf_amd64_e4e766c9f7adc16a\WIFI_MT7922_patch_mcu_1_1_hdr.bin, 9/24/2025 01:37:06, 137632 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\mtkwl6ex.inf_amd64_e4e766c9f7adc16a\WIFI_RAM_CODE_MT7922_1.bin, 9/24/2025 01:37:06, 751796 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\mtkwl6ex.inf_amd64_e4e766c9f7adc16a\WIFI_MT7902_patch_mcu_1_1_hdr.bin, 9/24/2025 01:37:06, 119328 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\mtkwl6ex.inf_amd64_e4e766c9f7adc16a\WIFI_RAM_CODE_MT7902_1.bin, 9/24/2025 01:37:06, 713332 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\mtkwl6ex.inf_amd64_e4e766c9f7adc16a\mtkwl1.dat, 9/24/2025 01:37:06, 426928 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\mtkwl6ex.inf_amd64_e4e766c9f7adc16a\mtkwl2.dat, 9/24/2025 01:37:06, 422816 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\mtkwl6ex.inf_amd64_e4e766c9f7adc16a\mtkwl2s.dat, 9/24/2025 01:37:06, 409488 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\mtkwl6ex.inf_amd64_e4e766c9f7adc16a\mtkwl3.dat, 9/24/2025 01:37:06, 397872 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\mtkwl6ex.inf_amd64_e4e766c9f7adc16a\mtkwl1_2.dat, 9/24/2025 01:37:06, 123008 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\mtkwl6ex.inf_amd64_e4e766c9f7adc16a\mtkwl2_2.dat, 9/24/2025 01:37:06, 597280 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\mtkwl6ex.inf_amd64_e4e766c9f7adc16a\mtkwl2_2s.dat, 9/24/2025 01:37:06, 570272 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\mtkwl6ex.inf_amd64_e4e766c9f7adc16a\mtkwl3_2.dat, 9/24/2025 01:37:06, 547392 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\mtkwl6ex.inf_amd64_e4e766c9f7adc16a\mtkwl4.dat, 9/24/2025 01:37:06, 434944 bytes
+   Driver: C:\WINDOWS\system32\mtkihvx.dll, 1.00.0012.0000 (English), 9/24/2025 01:55:22, 585992 bytes
+   Driver: C:\WINDOWS\System32\DriverStore\FileRepository\netvwifibus.inf_amd64_ab4e111fe8221178\vwifibus.sys, 10.00.26100.1150 (English), 1/24/2025 13:34:30, 65536 bytes
+
+     Name: PCI standard host CPU bridge
+Device ID: PCI\VEN_1022&DEV_1448&SUBSYS_00000000&REV_00\3&2411E6FE&0&C0
+   Driver: n/a
+
+     Name: PCI standard ISA bridge
+Device ID: PCI\VEN_1022&DEV_790E&SUBSYS_15371025&REV_51\3&2411E6FE&0&A3
+   Driver: C:\WINDOWS\system32\DRIVERS\msisadrv.sys, 10.00.26100.9974 (English), 11/12/2026 11:13:05, 73104 bytes
+
+     Name: PCI standard host CPU bridge
+Device ID: PCI\VEN_1022&DEV_144C&SUBSYS_00000000&REV_00\3&2411E6FE&0&C4
+   Driver: n/a
+
+     Name: Standard SATA AHCI Controller
+Device ID: PCI\VEN_1022&DEV_7901&SUBSYS_15371025&REV_81\4&E089CB0&0&0142
+   Driver: C:\WINDOWS\system32\DRIVERS\storahci.sys, 10.00.26100.9974 (English), 11/12/2026 11:13:06, 253304 bytes
+
+     Name: Standard SATA AHCI Controller
+Device ID: PCI\VEN_1022&DEV_7901&SUBSYS_15371025&REV_81\4&E089CB0&0&0042
+   Driver: C:\WINDOWS\system32\DRIVERS\storahci.sys, 10.00.26100.9974 (English), 11/12/2026 11:13:06, 253304 bytes
+
+------------------
+DirectShow Filters
+------------------
+
+DirectShow Filters:
+WMAudio Decoder DMO,0x00800800,1,1,WMADMOD.DLL,10.00.26100.9818
+WMAPro over S/PDIF DMO,0x00600800,1,1,WMADMOD.DLL,10.00.26100.9818
+WMSpeech Decoder DMO,0x00600800,1,1,WMSPDMOD.DLL,10.00.26100.9818
+MP3 Decoder DMO,0x00600800,1,1,mp3dmod.dll,10.00.26100.9818
+Mpeg4s Decoder DMO,0x00800001,1,1,mp4sdecd.dll,10.00.26100.9818
+WMV Screen decoder DMO,0x00600800,1,1,wmvsdecd.dll,10.00.26100.9818
+WMVideo Decoder DMO,0x00800001,1,1,wmvdecod.dll,10.00.26100.9818
+Mpeg43 Decoder DMO,0x00800001,1,1,mp43decd.dll,10.00.26100.9818
+Mpeg4 Decoder DMO,0x00800001,1,1,mpg4decd.dll,10.00.26100.9818
+DV Muxer,0x00400000,0,0,qdv.dll,10.00.26100.5074
+Color Space Converter,0x00400001,1,1,quartz.dll,10.00.26100.9818
+WM ASF Reader,0x00400000,0,0,qasf.dll,12.00.26100.8115
+AVI Splitter,0x00600000,1,1,quartz.dll,10.00.26100.9818
+VGA 16 Color Ditherer,0x00400000,1,1,quartz.dll,10.00.26100.9818
+SBE2MediaTypeProfile,0x00200000,0,0,sbe.dll,10.00.26100.9278
+Microsoft DTV-DVD Video Decoder,0x005fffff,2,4,msmpeg2vdec.dll,10.00.26100.9974
+AC3 Parser Filter,0x00600000,1,1,mpg2splt.ax,10.00.26100.9549
+StreamBufferSink,0x00200000,0,0,sbe.dll,10.00.26100.9278
+MJPEG Decompressor,0x00600000,1,1,quartz.dll,10.00.26100.9818
+MPEG-I Stream Splitter,0x00600000,1,2,quartz.dll,10.00.26100.9818
+SAMI (CC) Parser,0x00400000,1,1,quartz.dll,10.00.26100.9818
+VBI Codec,0x00600000,1,4,VBICodec.ax,10.00.26100.8737
+MPEG-2 Splitter,0x005fffff,1,0,mpg2splt.ax,10.00.26100.9549
+Closed Captions Analysis Filter,0x00200000,2,5,cca.dll,10.00.26100.1882
+SBE2FileScan,0x00200000,0,0,sbe.dll,10.00.26100.9278
+Microsoft MPEG-2 Video Encoder,0x00200000,1,1,msmpeg2enc.dll,10.00.26100.9818
+Internal Script Command Renderer,0x00800001,1,0,quartz.dll,10.00.26100.9818
+MPEG Audio Decoder,0x03680001,1,1,quartz.dll,10.00.26100.9818
+DV Splitter,0x00600000,1,2,qdv.dll,10.00.26100.5074
+Video Mixing Renderer 9,0x00200000,1,0,quartz.dll,10.00.26100.9818
+Microsoft DSHOW AC3 Decoder,0x005fffff,1,1,msmpeg2ac3dec.dll,10.00.26100.9818
+Microsoft MPEG-2 Encoder,0x00200000,2,1,msmpeg2enc.dll,10.00.26100.9818
+ACM Wrapper,0x00600000,1,1,quartz.dll,10.00.26100.9818
+Video Renderer,0x00800001,1,0,quartz.dll,10.00.26100.9818
+MPEG-2 Video Stream Analyzer,0x00200000,0,0,sbe.dll,10.00.26100.9278
+Line 21 Decoder,0x00600000,1,1,,
+Video Port Manager,0x00600000,2,1,quartz.dll,10.00.26100.9818
+Video Renderer,0x00400000,1,0,quartz.dll,10.00.26100.9818
+VPS Decoder,0x00200000,0,0,WSTPager.ax,10.00.26100.1150
+WM ASF Writer,0x00400000,0,0,qasf.dll,12.00.26100.8115
+VBI Surface Allocator,0x00600000,1,1,vbisurf.ax,10.00.26100.1150
+File writer,0x00200000,1,0,qcap.dll,10.00.26100.5074
+DVD Navigator,0x00200000,0,3,qdvd.dll,10.00.26100.9278
+Overlay Mixer2,0x00200000,1,1,,
+AVI Draw,0x00600064,9,1,quartz.dll,10.00.26100.9818
+Microsoft MPEG-2 Audio Encoder,0x00200000,1,1,msmpeg2enc.dll,10.00.26100.9818
+WST Pager,0x00200000,1,1,WSTPager.ax,10.00.26100.1150
+MPEG-2 Demultiplexer,0x00600000,1,1,mpg2splt.ax,10.00.26100.9549
+DV Video Decoder,0x00800000,1,1,qdv.dll,10.00.26100.5074
+SampleGrabber,0x00200000,1,1,qedit.dll,10.00.26100.8115
+Null Renderer,0x00200000,1,0,qedit.dll,10.00.26100.8115
+MPEG-2 Sections and Tables,0x005fffff,1,0,Mpeg2Data.ax,10.00.26100.9818
+Microsoft AC3 Encoder,0x00200000,1,1,msac3enc.dll,10.00.26100.4202
+StreamBufferSource,0x00200000,0,0,sbe.dll,10.00.26100.9278
+Smart Tee,0x00200000,1,2,qcap.dll,10.00.26100.5074
+Overlay Mixer,0x00200000,0,0,,
+AVI Decompressor,0x00600000,1,1,quartz.dll,10.00.26100.9818
+AVI/WAV File Source,0x00400000,0,2,quartz.dll,10.00.26100.9818
+Wave Parser,0x00400000,1,1,quartz.dll,10.00.26100.9818
+MIDI Parser,0x00400000,1,1,quartz.dll,10.00.26100.9818
+Multi-file Parser,0x00400000,1,1,quartz.dll,10.00.26100.9818
+File stream renderer,0x00400000,1,1,quartz.dll,10.00.26100.9818
+Microsoft DTV-DVD Audio Decoder,0x005fffff,1,1,msmpeg2adec.dll,10.00.26100.9711
+StreamBufferSink2,0x00200000,0,0,sbe.dll,10.00.26100.9278
+AVI Mux,0x00200000,1,0,qcap.dll,10.00.26100.5074
+Line 21 Decoder 2,0x00600002,1,1,quartz.dll,10.00.26100.9818
+File Source (Async.),0x00400000,0,1,quartz.dll,10.00.26100.9818
+File Source (URL),0x00400000,0,1,quartz.dll,10.00.26100.9818
+Infinite Pin Tee Filter,0x00200000,1,1,qcap.dll,10.00.26100.5074
+Enhanced Video Renderer,0x00200000,1,0,evr.dll,10.00.26100.9818
+BDA MPEG2 Transport Information Filter,0x00200000,2,0,psisrndr.ax,10.00.26100.9444
+MPEG Video Decoder,0x40000001,1,1,quartz.dll,10.00.26100.9818
+
+WDM Streaming Tee/Splitter Devices:
+Tee/Sink-to-Sink Converter,0x00200000,1,1,ksproxy.ax,10.00.26100.8115
+
+Video Compressors:
+WMVideo8 Encoder DMO,0x00600800,1,1,wmvxencd.dll,10.00.26100.9818
+WMVideo9 Encoder DMO,0x00600800,1,1,wmvencod.dll,10.00.26100.9974
+MSScreen 9 encoder DMO,0x00600800,1,1,wmvsencd.dll,10.00.26100.9818
+DV Video Encoder,0x00200000,0,0,qdv.dll,10.00.26100.5074
+MJPEG Compressor,0x00200000,0,0,quartz.dll,10.00.26100.9818
+
+Audio Compressors:
+WM Speech Encoder DMO,0x00600800,1,1,WMSPDMOE.DLL,10.00.26100.9818
+WMAudio Encoder DMO,0x00600800,1,1,WMADMOE.DLL,10.00.26100.9818
+IMA ADPCM,0x00200000,1,1,quartz.dll,10.00.26100.9818
+PCM,0x00200000,1,1,quartz.dll,10.00.26100.9818
+Microsoft ADPCM,0x00200000,1,1,quartz.dll,10.00.26100.9818
+GSM 6.10,0x00200000,1,1,quartz.dll,10.00.26100.9818
+CCITT A-Law,0x00200000,1,1,quartz.dll,10.00.26100.9818
+CCITT u-Law,0x00200000,1,1,quartz.dll,10.00.26100.9818
+MPEG Layer-3,0x00200000,1,1,quartz.dll,10.00.26100.9818
+
+Audio Capture Sources:
+Microphone Array (AMD Audio Device),0x00200000,0,0,qcap.dll,10.00.26100.5074
+Headset (SY-T1),0x00200000,0,0,qcap.dll,10.00.26100.5074
+
+PBDA CP Filters:
+PBDA DTFilter,0x00600000,1,1,CPFilters.dll,10.00.26100.9549
+PBDA ETFilter,0x00200000,0,0,CPFilters.dll,10.00.26100.9549
+PBDA PTFilter,0x00200000,0,0,CPFilters.dll,10.00.26100.9549
+
+Midi Renderers:
+Default MidiOut Device,0x00800000,1,0,quartz.dll,10.00.26100.9818
+Microsoft GS Wavetable Synth,0x00200000,1,0,quartz.dll,10.00.26100.9818
+
+WDM Streaming Capture Devices:
+Realtek HD Audio Stereo input,0x00200000,1,1,ksproxy.ax,10.00.26100.8115
+,0x00000000,0,0,,
+Realtek HD Audio Mic input,0x00200000,1,1,ksproxy.ax,10.00.26100.8115
+,0x00000000,0,0,,
+AMDAfdInstall Wave Microphone - 0,0x00200000,1,1,ksproxy.ax,10.00.26100.8115
+,0x00200000,1,1,,
+,0x00000000,0,0,,
+,0x00000000,0,0,,
+,0x00000000,0,0,,
+,0x00000000,0,0,,
+,0x00000000,0,0,,
+,0x00000000,0,0,,
+HD User Facing,0x00200000,1,1,ksproxy.ax,10.00.26100.8115
+,0x00000000,0,0,,
+,0x00000000,0,0,,
+,0x00000000,0,0,,
+,0x00000000,0,0,,
+
+WDM Streaming Rendering Devices:
+,0x00000000,0,0,,
+,0x00000000,0,0,,
+,0x00200000,1,1,,
+,0x00000000,0,0,,
+,0x00200000,1,1,,
+Realtek HD Audio 2nd output with HAP,0x00200000,2,2,ksproxy.ax,10.00.26100.8115
+Realtek HD Audio output with HAP,0x00200000,2,2,ksproxy.ax,10.00.26100.8115
+,0x00000000,0,0,,
+,0x00200000,1,1,,
+,0x00000000,0,0,,
+,0x00000000,0,0,,
+,0x00200000,1,1,,
+,0x00000000,0,0,,
+,0x00200000,1,1,,
+,0x00000000,0,0,,
+,0x00200000,1,1,,
+,0x00000000,0,0,,
+,0x00200000,1,1,,
+,0x00000000,0,0,,
+,0x00200000,1,1,,
+,0x00200000,1,1,,
+,0x00000000,0,0,,
+,0x00200000,1,1,,
+
+BDA Network Providers:
+Microsoft ATSC Network Provider,0x00200000,0,1,MSDvbNP.ax,10.00.26100.9444
+Microsoft DVBC Network Provider,0x00200000,0,1,MSDvbNP.ax,10.00.26100.9444
+Microsoft DVBS Network Provider,0x00200000,0,1,MSDvbNP.ax,10.00.26100.9444
+Microsoft DVBT Network Provider,0x00200000,0,1,MSDvbNP.ax,10.00.26100.9444
+Microsoft Network Provider,0x00200000,0,1,MSNP.ax,10.00.26100.9444
+
+Video Capture Sources:
+HD User Facing,0x00200000,1,1,ksproxy.ax,10.00.26100.8115
+
+Multi-Instance Capable VBI Codecs:
+VBI Codec,0x00600000,1,4,VBICodec.ax,10.00.26100.8737
+
+BDA Transport Information Renderers:
+BDA MPEG2 Transport Information Filter,0x00600000,2,0,psisrndr.ax,10.00.26100.9444
+MPEG-2 Sections and Tables,0x00600000,1,0,Mpeg2Data.ax,10.00.26100.9818
+
+WDM Streaming Communication Transforms:
+Tee/Sink-to-Sink Converter,0x00200000,1,1,ksproxy.ax,10.00.26100.8115
+
+Audio Renderers:
+Headphones (SY-T1),0x00200000,1,0,quartz.dll,10.00.26100.9818
+Default DirectSound Device,0x00800000,1,0,quartz.dll,10.00.26100.9818
+Default WaveOut Device,0x00200000,1,0,quartz.dll,10.00.26100.9818
+DirectSound: Speakers (Realtek(R) Audio),0x00200000,1,0,quartz.dll,10.00.26100.9818
+DirectSound: Headphones (SY-T1),0x00200000,1,0,quartz.dll,10.00.26100.9818
+Speakers (Realtek(R) Audio),0x00200000,1,0,quartz.dll,10.00.26100.9818
+
+
+----------------------------
+Preferred DirectShow Filters
+----------------------------
+
+[HKEY_LOCAL_MACHINE\Software\Microsoft\DirectShow\Preferred]
+
+<media subtype GUID>, [<filter friendly name>, ]<filter CLSID>
+
+MEDIASUBTYPE_DVD_LPCM_AUDIO, Microsoft DTV-DVD Audio Decoder, CLSID_CMPEG2AudDecoderDS
+MEDIASUBTYPE_MPEG2_AUDIO, Microsoft DTV-DVD Audio Decoder, CLSID_CMPEG2AudDecoderDS
+MEDIASUBTYPE_MPEG2_VIDEO, Microsoft DTV-DVD Video Decoder, CLSID_CMPEG2VidDecoderDS
+{78766964-0000-0010-8000-00AA00389B71}, Mpeg4s Decoder DMO, CLSID_CMpeg4sDecMediaObject
+{7634706D-0000-0010-8000-00AA00389B71}, Mpeg4s Decoder DMO, CLSID_CMpeg4sDecMediaObject
+MEDIASUBTYPE_mp4s, Mpeg4s Decoder DMO, CLSID_CMpeg4sDecMediaObject
+{64697678-0000-0010-8000-00AA00389B71}, Mpeg4s Decoder DMO, CLSID_CMpeg4sDecMediaObject
+{58564944-0000-0010-8000-00AA00389B71}, Mpeg4s Decoder DMO, CLSID_CMpeg4sDecMediaObject
+{5634504D-0000-0010-8000-00AA00389B71}, Mpeg4s Decoder DMO, CLSID_CMpeg4sDecMediaObject
+MEDIASUBTYPE_MP4S, Mpeg4s Decoder DMO, CLSID_CMpeg4sDecMediaObject
+MEDIASUBTYPE_WMVR, WMVideo Decoder DMO, CLSID_CWMVDecMediaObject
+MEDIASUBTYPE_WMVP, WMVideo Decoder DMO, CLSID_CWMVDecMediaObject
+{44495658-0000-0010-8000-00AA00389B71}, Mpeg4s Decoder DMO, CLSID_CMpeg4sDecMediaObject
+MEDIASUBTYPE_WMVA, WMVideo Decoder DMO, CLSID_CWMVDecMediaObject
+MEDIASUBTYPE_mpg4, Mpeg4 Decoder DMO, CLSID_CMpeg4DecMediaObject
+MEDIASUBTYPE_MPG4, Mpeg4 Decoder DMO, CLSID_CMpeg4DecMediaObject
+MEDIASUBTYPE_h264, Microsoft DTV-DVD Video Decoder, CLSID_CMPEG2VidDecoderDS
+MEDIASUBTYPE_H264, Microsoft DTV-DVD Video Decoder, CLSID_CMPEG2VidDecoderDS
+MEDIASUBTYPE_WMV3, WMVideo Decoder DMO, CLSID_CWMVDecMediaObject
+MEDIASUBTYPE_mp43, Mpeg43 Decoder DMO, CLSID_CMpeg43DecMediaObject
+MEDIASUBTYPE_MP43, Mpeg43 Decoder DMO, CLSID_CMpeg43DecMediaObject
+MEDIASUBTYPE_m4s2, Mpeg4s Decoder DMO, CLSID_CMpeg4sDecMediaObject
+MEDIASUBTYPE_WMV2, WMVideo Decoder DMO, CLSID_CWMVDecMediaObject
+MEDIASUBTYPE_MSS2, WMV Screen decoder DMO, CLSID_CMSSCDecMediaObject
+MEDIASUBTYPE_M4S2, Mpeg4s Decoder DMO, CLSID_CMpeg4sDecMediaObject
+MEDIASUBTYPE_WVP2, WMVideo Decoder DMO, CLSID_CWMVDecMediaObject
+MEDIASUBTYPE_mp42, Mpeg4 Decoder DMO, CLSID_CMpeg4DecMediaObject
+MEDIASUBTYPE_MP42, Mpeg4 Decoder DMO, CLSID_CMpeg4DecMediaObject
+MEDIASUBTYPE_WMV1, WMVideo Decoder DMO, CLSID_CWMVDecMediaObject
+MEDIASUBTYPE_MSS1, WMV Screen decoder DMO, CLSID_CMSSCDecMediaObject
+MEDIASUBTYPE_WVC1, WMVideo Decoder DMO, CLSID_CWMVDecMediaObject
+MEDIASUBTYPE_AVC1, Microsoft DTV-DVD Video Decoder, CLSID_CMPEG2VidDecoderDS
+MEDIASUBTYPE_MPEG_LOAS, Microsoft DTV-DVD Audio Decoder, CLSID_CMPEG2AudDecoderDS
+MEDIASUBTYPE_MPEG_ADTS_AAC, Microsoft DTV-DVD Audio Decoder, CLSID_CMPEG2AudDecoderDS
+MEDIASUBTYPE_WMAUDIO_LOSSLESS, WMAudio Decoder DMO, CLSID_CWMADecMediaObject
+MEDIASUBTYPE_WMAUDIO3, WMAudio Decoder DMO, CLSID_CWMADecMediaObject
+WMMEDIASUBTYPE_WMAudioV8, WMAudio Decoder DMO, CLSID_CWMADecMediaObject
+MEDIASUBTYPE_MSAUDIO1, WMAudio Decoder DMO, CLSID_CWMADecMediaObject
+MEDIASUBTYPE_RAW_AAC1, Microsoft DTV-DVD Audio Decoder, CLSID_CMPEG2AudDecoderDS
+WMMEDIASUBTYPE_MP3, MP3 Decoder DMO, CLSID_CMP3DecMediaObject
+MEDIASUBTYPE_MPEG1Payload, MPEG Video Decoder, CLSID_CMpegVideoCodec
+MEDIASUBTYPE_MPEG1Packet, MPEG Video Decoder, CLSID_CMpegVideoCodec
+{6C737664-0000-0010-8000-00AA00389B71}, DV Video Decoder, CLSID_DVVideoCodec
+{64737664-0000-0010-8000-00AA00389B71}, DV Video Decoder, CLSID_DVVideoCodec
+{64687664-0000-0010-8000-00AA00389B71}, DV Video Decoder, CLSID_DVVideoCodec
+MEDIASUBTYPE_MJPG, MJPEG Decompressor, CLSID_MjpegDec
+{20637664-0000-0010-8000-00AA00389B71}, DV Video Decoder, CLSID_DVVideoCodec
+MEDIASUBTYPE_MPEG1AudioPayload, MPEG Audio Decoder, CLSID_CMpegAudioCodec
+WMMEDIASUBTYPE_WMSP2, WMSpeech Decoder DMO, CLSID_CWMSPDecMediaObject
+WMMEDIASUBTYPE_WMSP1, WMSpeech Decoder DMO, CLSID_CWMSPDecMediaObject
+
+
+---------------------------
+Media Foundation File Versions
+---------------------------
+
+  mfcore.dll, 10.00.26100.9974
+  mfreadwrite.dll, 10.00.26100.9818
+  mfcaptureengine.dll, 10.00.26100.9818
+  mfsensorgroup.dll, 10.00.26100.9818
+  windows.media.dll, 10.00.26100.9974
+  frameserver.dll, 10.00.26100.9974
+  frameserverclient.dll, 10.00.26100.9818
+  frameservercore.dll, 10.00.26100.9974
+  frameservermonitorclient.dll, 10.00.26100.9818
+  frameservermonitor.dll, 10.00.26100.9974
+
+
+---------------------------
+Media Foundation Transforms
+---------------------------
+
+[HKEY_LOCAL_MACHINE\Software\Classes\MediaFoundation\Transforms]
+
+<category>:
+  <transform friendly name>, <transform CLSID>, <flags>, [<merit>, ]<file name>, <file version>
+
+Video Decoders:
+  AMD D3D11 Hardware MFT Playback Decoder, {17796AEB-0F66-4663-B8FB-99CBEE0224CE}, 0x4, 8, amdhwdecoder_64.dll, 27.20.14044.0002
+  AMD MFT MJPEG Decoder, {687CBC51-25DA-4FFC-A678-1E64943285A7}, 0x4, 8, amf-mft-mjpeg-decoder64.dll, 27.20.14044.0002
+  AMD D3D11 Hardware MFT Playback Decoder, {17796AEB-0F66-4663-B8FB-99CBEE0224CE}, 0x4, 8, amdhwdecoder_64.dll, 27.20.14044.0002
+  AMD MFT MJPEG Decoder, {687CBC51-25DA-4FFC-A678-1E64943285A7}, 0x4, 8, amf-mft-mjpeg-decoder64.dll, 27.20.14044.0002
+  Microsoft MPEG Video Decoder MFT, {2D709E52-123F-49B5-9CBC-9AF5CDE28FB9}, 0x1, msmpeg2vdec.dll, 10.00.26100.9974
+  DV Decoder MFT, {404A6DE5-D4D6-4260-9BC7-5A6CBD882432}, 0x1, mfdvdec.dll, 10.00.26100.9818
+  Mpeg4s Decoder MFT, CLSID_CMpeg4sDecMFT, 0x1, mp4sdecd.dll, 10.00.26100.9818
+  Microsoft H264 Video Decoder MFT, CLSID_CMSH264DecoderMFT, 0x1, msmpeg2vdec.dll, 10.00.26100.9974
+  WMV Screen decoder MFT, CLSID_CMSSCDecMediaObject, 0x1, wmvsdecd.dll, 10.00.26100.9818
+  WMVideo Decoder MFT, CLSID_CWMVDecMediaObject, 0x1, wmvdecod.dll, 10.00.26100.9818
+  MJPEG Decoder MFT, {CB17E772-E1CC-4633-8450-5617AF577905}, 0x1, mfmjpegdec.dll, 10.00.26100.9818
+  Mpeg43 Decoder MFT, CLSID_CMpeg43DecMediaObject, 0x1, mp43decd.dll, 10.00.26100.9818
+  Mpeg4 Decoder MFT, CLSID_CMpeg4DecMediaObject, 0x1, mpg4decd.dll, 10.00.26100.9818
+  MPEG2VideoExtension
+  HEIFImageExtension
+  RawImageExtension
+  WebpImageExtension
+  AV1VideoExtension
+  VP9VideoExtensionDecoder
+  FFmpegVideoDecoder
+  HEVCVideoExtension
+Video Encoders:
+  AMDh265Encoder, {5FD65104-A924-4835-AB71-09A223E3E37B}, 0x4, 8, amdh265enc64.dll, 27.20.14044.0002
+  AMDh264Encoder, {ADC9BC80-0F41-46C6-AB75-D693D793597D}, 0x4, 8, amdh264enc64.dll, 27.20.14044.0002
+  AMDh265Encoder, {5FD65104-A924-4835-AB71-09A223E3E37B}, 0x4, 8, amdh265enc64.dll, 27.20.14044.0002
+  AMDh264Encoder, {ADC9BC80-0F41-46C6-AB75-D693D793597D}, 0x4, 8, amdh264enc64.dll, 27.20.14044.0002
+  H264 Encoder MFT, {6CA50344-051A-4DED-9779-A43305165E35}, 0x1, mfh264enc.dll, 10.00.26100.9818
+  WMVideo8 Encoder MFT, CLSID_CWMVXEncMediaObject, 0x1, wmvxencd.dll, 10.00.26100.9818
+  H263 Encoder MFT, {BC47FCFE-98A0-4F27-BB07-698AF24F2B38}, 0x1, mfh263enc.dll, 10.00.26100.9818
+  WMVideo9 Encoder MFT, CLSID_CWMV9EncMediaObject, 0x1, wmvencod.dll, 10.00.26100.9974
+  Microsoft MPEG-2 Video Encoder MFT, {E6335F02-80B7-4DC4-ADFA-DFE7210D20D5}, 0x2, msmpeg2enc.dll, 10.00.26100.9818
+  HEIFImageExtension
+  VP9VideoExtensionEncoder
+Video Effects:
+  Frame Rate Converter, CLSID_CFrameRateConvertDmo, 0x1, mfvdsp.dll, 10.00.26100.9818
+  Resizer MFT, CLSID_CResizerDMO, 0x1, vidreszr.dll, 10.00.26100.9818
+  VideoStabilization MFT, {51571744-7FE4-4FF2-A498-2DC34FF74F1B}, 0x1, MSVideoDSP.dll, 10.00.26100.9818
+  Color Control, CLSID_CColorControlDmo, 0x1, mfvdsp.dll, 10.00.26100.9818
+  Color Converter MFT, CLSID_CColorConvertDMO, 0x1, colorcnv.dll, 10.00.26100.9818
+Video Processor:
+  Microsoft Video Processor MFT, {88753B26-5B24-49BD-B2E7-0C445C78C982}, 0x1, msvproc.dll, 10.00.26100.9974
+Audio Decoders:
+  Microsoft Dolby Digital Plus Decoder MFT, {0C0EA61D-74FB-449B-8CA4-1DDF1BA9AA47}, 0x1, DolbyDecMFT.dll, 10.00.26100.9974
+  Microsoft MpegH Decoder MFT, {134DEA6F-C2EB-4FA8-8281-356600A9814E}, 0x1, mfaudiocnv.dll, 10.00.26100.9818
+  MS AMRNB Decoder MFT, {265011AE-5481-4F77-A295-ABB6FFE8D63E}, 0x1, MSAMRNBDecoder.dll, 10.00.26100.1150
+  WMAudio Decoder MFT, CLSID_CWMADecMediaObject, 0x1, WMADMOD.DLL, 10.00.26100.9818
+  Microsoft AAC Audio Decoder MFT, CLSID_CMSAACDecMFT, 0x1, MSAudDecMFT.dll, 10.00.26100.9818
+  A-law Wrapper MFT, {36CB6E0C-78C1-42B2-9943-846262F31786}, 0x1, mfcore.dll, 10.00.26100.9974
+  GSM ACM Wrapper MFT, {4A76B469-7B66-4DD4-BA2D-DDF244C766DC}, 0x1, mfcore.dll, 10.00.26100.9974
+  WMAPro over S/PDIF MFT, CLSID_CWMAudioSpdTxDMO, 0x1, WMADMOD.DLL, 10.00.26100.9818
+  Microsoft Opus Audio Decoder MFT, {63E17C10-2D43-4C42-8FE3-8D8B63E46A6A}, 0x1, MSOpusDecoder.dll, 10.00.26100.1150
+  Microsoft FLAC Audio Decoder MFT, {6B0B3E6B-A2C5-4514-8055-AFE8A95242D9}, 0x1, MSFlacDecoder.dll, 10.00.26100.9818
+  Microsoft MPEG Audio Decoder MFT, {70707B39-B2CA-4015-ABEA-F8447D22D88B}, 0x1, MSAudDecMFT.dll, 10.00.26100.9818
+  WMSpeech Decoder DMO, CLSID_CWMSPDecMediaObject, 0x1, WMSPDMOD.DLL, 10.00.26100.9818
+  G711 Wrapper MFT, {92B66080-5E2D-449E-90C4-C41F268E5514}, 0x1, mfcore.dll, 10.00.26100.9974
+  IMA ADPCM ACM Wrapper MFT, {A16E1BFF-A80D-48AD-AECD-A35C005685FE}, 0x1, mfcore.dll, 10.00.26100.9974
+  Dolby AC-3 and E-AC-3 IEC-61937 converter MFT, {A7E6022F-F78F-4AA9-A49A-567A60332635}, 0x1, mfaudiocnv.dll, 10.00.26100.9818
+  MP3 Decoder MFT, CLSID_CMP3DecMediaObject, 0x1, mp3dmod.dll, 10.00.26100.9818
+  Microsoft ALAC Audio Decoder MFT, {C0CD7D12-31FC-4BBC-B363-7322EE3E1879}, 0x1, MSAlacDecoder.dll, 10.00.26100.1150
+  ADPCM ACM Wrapper MFT, {CA34FE0A-5722-43AD-AF23-05F7650257DD}, 0x1, mfcore.dll, 10.00.26100.9974
+  Dolby TrueHD IEC-61937 converter MFT, {CF5EEEDF-0E92-4B3B-A161-BD0FFE545E4B}, 0x1, mfaudiocnv.dll, 10.00.26100.9818
+  DTS IEC-61937 converter MFT, {D035E24C-C877-42D7-A795-2A8A339B472F}, 0x1, mfaudiocnv.dll, 10.00.26100.9818
+  FFmpegAudioDecoder
+Audio Encoders:
+  LPCM DVD-Audio MFT, {068A8476-9229-4CC0-9D49-2FC699DCD30A}, 0x1, mfaudiocnv.dll, 10.00.26100.9818
+  MP3 Encoder ACM Wrapper MFT, {11103421-354C-4CCA-A7A3-1AFF9A5B6701}, 0x1, mfcore.dll, 10.00.26100.9974
+  Microsoft FLAC Audio Encoder MFT, {128509E9-C44E-45DC-95E9-C255B8F466A6}, 0x1, MSFlacEncoder.dll, 10.00.26100.8115
+  WM Speech Encoder DMO, CLSID_CWMSPEncMediaObject2, 0x1, WMSPDMOE.DLL, 10.00.26100.9818
+  MS AMRNB Encoder MFT, {2FAE8AFE-04A3-423A-A814-85DB454712B0}, 0x1, MSAMRNBEncoder.dll, 10.00.26100.1150
+  Microsoft MPEG-2 Audio Encoder MFT, {46A4DD5C-73F8-4304-94DF-308F760974F4}, 0x1, msmpeg2enc.dll, 10.00.26100.9818
+  WMAudio Encoder MFT, CLSID_CWMAEncMediaObject, 0x1, WMADMOE.DLL, 10.00.26100.9818
+  Microsoft AAC Audio Encoder MFT, {93AF0C51-2275-45D2-A35B-F2BA21CAED00}, 0x1, mfAACEnc.dll, 10.00.26100.9818
+  Microsoft ALAC Audio Encoder MFT, {9AB6A28C-748E-4B6A-BFFF-CC443B8E8FB4}, 0x1, MSAlacEncoder.dll, 10.00.26100.1150
+  Microsoft Dolby Digital Encoder MFT, {AC3315C9-F481-45D7-826C-0B406C1F64B8}, 0x1, msac3enc.dll, 10.00.26100.4202
+Audio Effects:
+  AEC, CLSID_CWMAudioAEC, 0x1, mfwmaaec.dll, 10.00.26100.9818
+  Resampler MFT, CLSID_CResamplerMediaObject, 0x1, resampledmo.dll, 10.00.26100.9818
+Multiplexers:
+  Microsoft MPEG2 Multiplexer MFT, {AB300F71-01AB-46D2-AB6C-64906CB03258}, 0x2, mfmpeg2srcsnk.dll, 10.00.26100.9818
+Others:
+  Microsoft H264 Video Remux (MPEG2TSToMP4) MFT, {05A47EBB-8BF0-4CBF-AD2F-3B71D75866F5}, 0x1, msmpeg2vdec.dll, 10.00.26100.9974
+
+
+--------------------------------------------
+Media Foundation Enabled Hardware Categories
+--------------------------------------------
+
+[HKEY_LOCAL_MACHINE\Software\Microsoft\Windows Media Foundation\HardwareMFT]
+
+EnableDecoders = 1
+
+
+-------------------------------------
+Media Foundation Byte Stream Handlers
+-------------------------------------
+
+[HKEY_LOCAL_MACHINE\Software\Microsoft\Windows Media Foundation\ByteStreamHandlers]
+[HKEY_LOCAL_MACHINE\Software\Classes\MediaFoundation\MediaSources\Preferred]
+
+<file ext. or MIME type>, <handler CLSID>, <brief description>[, Preferred]
+
+.3g2, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+.3gp, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+.3gp2, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+.3gpp, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+.aac, {926F41F7-003E-4382-9E84-9E953BE10562}, ADTS Byte Stream Handler, Preferred
+.ac3, {46031BA1-083F-47D9-8369-23C92BDAB2FF}, AC-3 Byte Stream Handler, Preferred
+.adt, {926F41F7-003E-4382-9E84-9E953BE10562}, ADTS Byte Stream Handler, Preferred
+.adts, {926F41F7-003E-4382-9E84-9E953BE10562}, ADTS Byte Stream Handler, Preferred
+.am?, {EFE6208A-0A2C-49FA-8A01-3768B559B6DA}, MF AMRNB Media Source ByteStreamHandler
+.amr, {EFE6208A-0A2C-49FA-8A01-3768B559B6DA}, MF AMRNB Media Source ByteStreamHandler, Preferred
+.asf, {41457294-644C-4298-A28A-BD69F2C0CF3B}, ASF Byte Stream Handler, Preferred
+.avi, {7AFA253E-F823-42F6-A5D9-714BDE467412}, AVI Byte Stream Handler, Preferred
+.dvr-ms, {A8721937-E2FB-4D7A-A9EE-4EB08C890B6E}, MF SBE Source ByteStreamHandler
+.dvr-ms, {65964407-A5D8-4060-85B0-1CCD63F768E2}, dvr-ms Byte Stream Handler, Preferred
+.ec3, {46031BA1-083F-47D9-8369-23C92BDAB2FF}, AC-3 Byte Stream Handler, Preferred
+.flac, {0E41CFB8-0506-40F4-A516-77CC23642D91}, MF FLAC Media Source ByteStreamHandler, Preferred
+.m2t, {40871C59-AB40-471F-8DC3-1F259D862479}, MPEG2 Byte Stream Handler, Preferred
+.m2ts, {40871C59-AB40-471F-8DC3-1F259D862479}, MPEG2 Byte Stream Handler, Preferred
+.m4a, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+.m4v, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+.mk3d, {1F9A2C18-D89E-463E-B4F4-BB90152ACC64}, MKV Byte Stream Handler, Preferred
+.mka, {1F9A2C18-D89E-463E-B4F4-BB90152ACC64}, MKV Byte Stream Handler, Preferred
+.mks, {1F9A2C18-D89E-463E-B4F4-BB90152ACC64}, MKV Byte Stream Handler, Preferred
+.mkv, {1F9A2C18-D89E-463E-B4F4-BB90152ACC64}, MKV Byte Stream Handler, Preferred
+.mod, {40871C59-AB40-471F-8DC3-1F259D862479}, MPEG2 Byte Stream Handler, Preferred
+.mov, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+.mp2v, {40871C59-AB40-471F-8DC3-1F259D862479}, MPEG2 Byte Stream Handler, Preferred
+.mp3, {A82E50BA-8E92-41EB-9DF2-433F50EC2993}, MP3 Byte Stream Handler, Preferred
+.mp4, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+.mp4v, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+.mpa, {A82E50BA-8E92-41EB-9DF2-433F50EC2993}, MP3 Byte Stream Handler, Preferred
+.mpeg, {40871C59-AB40-471F-8DC3-1F259D862479}, MPEG2 Byte Stream Handler, Preferred
+.mpg, {40871C59-AB40-471F-8DC3-1F259D862479}, MPEG2 Byte Stream Handler, Preferred
+.mts, {40871C59-AB40-471F-8DC3-1F259D862479}, MPEG2 Byte Stream Handler, Preferred
+.nsc, {B084785C-DDE0-4D30-8CA8-05A373E185BE}, NSC Byte Stream Handler, Preferred
+.sami, {7A56C4CB-D678-4188-85A8-BA2EF68FA10D}, SAMI Byte Stream Handler, Preferred
+.smi, {7A56C4CB-D678-4188-85A8-BA2EF68FA10D}, SAMI Byte Stream Handler, Preferred
+.tod, {40871C59-AB40-471F-8DC3-1F259D862479}, MPEG2 Byte Stream Handler, Preferred
+.ts, {40871C59-AB40-471F-8DC3-1F259D862479}, MPEG2 Byte Stream Handler, Preferred
+.tts, {40871C59-AB40-471F-8DC3-1F259D862479}, MPEG2 Byte Stream Handler, Preferred
+.uvu, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+.vob, {40871C59-AB40-471F-8DC3-1F259D862479}, MPEG2 Byte Stream Handler, Preferred
+.wav, {42C9B9F5-16FC-47EF-AF22-DA05F7C842E3}, WAV Byte Stream Handler, Preferred
+.weba, {1F9A2C18-D89E-463E-B4F4-BB90152ACC64}, WEBM Byte Stream Handler, Preferred
+.webm, {1F9A2C18-D89E-463E-B4F4-BB90152ACC64}, WEBM Byte Stream Handler, Preferred
+.wm, {41457294-644C-4298-A28A-BD69F2C0CF3B}, ASF Byte Stream Handler, Preferred
+.wma, {41457294-644C-4298-A28A-BD69F2C0CF3B}, ASF Byte Stream Handler, Preferred
+.wmv, {41457294-644C-4298-A28A-BD69F2C0CF3B}, ASF Byte Stream Handler, Preferred
+.wtv, {65964407-A5D8-4060-85B0-1CCD63F768E2}, WTV Byte Stream Handler, Preferred
+audio/3gpp, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+audio/3gpp2, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+audio/aac, {926F41F7-003E-4382-9E84-9E953BE10562}, ADTS Byte Stream Handler, Preferred
+audio/aacp, {926F41F7-003E-4382-9E84-9E953BE10562}, ADTS Byte Stream Handler, Preferred
+audio/eac3, {46031BA1-083F-47D9-8369-23C92BDAB2FF}, AC-3 Byte Stream Handler, Preferred
+audio/flac, {0E41CFB8-0506-40F4-A516-77CC23642D91}, MF FLAC Media Source ByteStreamHandler, Preferred
+audio/L16, {3FFB3B8C-EB99-472B-8902-E1C1B05F07CF}, LPCM Byte Stream Handler, Preferred
+audio/mp3, {A82E50BA-8E92-41EB-9DF2-433F50EC2993}, MP3 Byte Stream Handler, Preferred
+audio/mp4, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+audio/MP4A-LATM, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+audio/mpa, {A82E50BA-8E92-41EB-9DF2-433F50EC2993}, MP3 Byte Stream Handler, Preferred
+audio/mpeg, {A82E50BA-8E92-41EB-9DF2-433F50EC2993}, MP3 Byte Stream Handler, Preferred
+audio/mpeg3, {A82E50BA-8E92-41EB-9DF2-433F50EC2993}, MP3 Byte Stream Handler, Preferred
+audio/vnd.dlna.adts, {926F41F7-003E-4382-9E84-9E953BE10562}, ADTS Byte Stream Handler, Preferred
+audio/vnd.dolby.dd-raw, {46031BA1-083F-47D9-8369-23C92BDAB2FF}, AC-3 Byte Stream Handler, Preferred
+audio/wav, {42C9B9F5-16FC-47EF-AF22-DA05F7C842E3}, WAV Byte Stream Handler, Preferred
+audio/webm, {1F9A2C18-D89E-463E-B4F4-BB90152ACC64}, WEBM Byte Stream Handler, Preferred
+audio/x-aac, {926F41F7-003E-4382-9E84-9E953BE10562}, ADTS Byte Stream Handler, Preferred
+audio/x-flac, {0E41CFB8-0506-40F4-A516-77CC23642D91}, MF FLAC Media Source ByteStreamHandler, Preferred
+audio/x-m4a, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+audio/x-matroska, {1F9A2C18-D89E-463E-B4F4-BB90152ACC64}, MKV Byte Stream Handler, Preferred
+audio/x-mp3, {A82E50BA-8E92-41EB-9DF2-433F50EC2993}, MP3 Byte Stream Handler, Preferred
+audio/x-mpeg, {A82E50BA-8E92-41EB-9DF2-433F50EC2993}, MP3 Byte Stream Handler, Preferred
+audio/x-ms-wma, {41457294-644C-4298-A28A-BD69F2C0CF3B}, ASF Byte Stream Handler, Preferred
+audio/x-wav, {42C9B9F5-16FC-47EF-AF22-DA05F7C842E3}, WAV Byte Stream Handler, Preferred
+video/3gpp, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+video/3gpp2, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+video/avi, {7AFA253E-F823-42F6-A5D9-714BDE467412}, AVI Byte Stream Handler, Preferred
+video/mp4, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+video/mpeg, {40871C59-AB40-471F-8DC3-1F259D862479}, MPEG2 Byte Stream Handler, Preferred
+video/msvideo, {7AFA253E-F823-42F6-A5D9-714BDE467412}, AVI Byte Stream Handler, Preferred
+video/vnd.dece.mp4, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+video/vnd.dlna.mpeg-tts, {40871C59-AB40-471F-8DC3-1F259D862479}, MPEG2 Byte Stream Handler, Preferred
+video/webm, {1F9A2C18-D89E-463E-B4F4-BB90152ACC64}, WEBM Byte Stream Handler, Preferred
+video/x-m4v, {271C3902-6095-4C45-A22F-20091816EE9E}, MPEG4 Byte Stream Handler, Preferred
+video/x-matroska, {1F9A2C18-D89E-463E-B4F4-BB90152ACC64}, MKV Byte Stream Handler, Preferred
+video/x-ms-asf, {41457294-644C-4298-A28A-BD69F2C0CF3B}, ASF Byte Stream Handler, Preferred
+video/x-ms-wm, {41457294-644C-4298-A28A-BD69F2C0CF3B}, ASF Byte Stream Handler, Preferred
+video/x-ms-wmv, {41457294-644C-4298-A28A-BD69F2C0CF3B}, ASF Byte Stream Handler, Preferred
+video/x-msvideo, {7AFA253E-F823-42F6-A5D9-714BDE467412}, AVI Byte Stream Handler, Preferred
+
+
+--------------------------------
+Media Foundation Scheme Handlers
+--------------------------------
+
+[HKEY_LOCAL_MACHINE\Software\Microsoft\Windows Media Foundation\SchemeHandlers]
+[HKEY_LOCAL_MACHINE\Software\Classes\MediaFoundation\MediaSources\Preferred]
+
+<URL type>, <handler CLSID>, <brief description>[, Preferred]
+
+file:, {477EC299-1421-4BDD-971F-7CCB933F21AD}, File Scheme Handler, Preferred
+http:, {44CB442B-9DA9-49DF-B3FD-023777B16E50}, Http Scheme Handler
+http:, {9EC4B4F9-3029-45AD-947B-344DE2A249E2}, Urlmon Scheme Handler
+http:, {E9F4EBAB-D97B-463E-A2B1-C54EE3F9414D}, Net Scheme Handler, Preferred
+httpd:, {44CB442B-9DA9-49DF-B3FD-023777B16E50}, Http Scheme Handler, Preferred
+https:, {37A61C8B-7F8E-4D08-B12B-248D73E9AB4F}, Secure Http Scheme Handler, Preferred
+httpsd:, {37A61C8B-7F8E-4D08-B12B-248D73E9AB4F}, Secure Http Scheme Handler, Preferred
+httpt:, {E9F4EBAB-D97B-463E-A2B1-C54EE3F9414D}, Net Scheme Handler, Preferred
+httpu:, {E9F4EBAB-D97B-463E-A2B1-C54EE3F9414D}, Net Scheme Handler, Preferred
+mcast:, {E9F4EBAB-D97B-463E-A2B1-C54EE3F9414D}, Net Scheme Handler, Preferred
+mcrecv:, {FA6D33D4-9405-4BA5-9983-12604AC8E77A}, Miracast Sink Scheme Handler, Preferred
+mms:, {E9F4EBAB-D97B-463E-A2B1-C54EE3F9414D}, Net Scheme Handler, Preferred
+ms-appdata:, {CFC81939-3886-4ACF-9692-DA58037AE716}, MsAppData Scheme Handler, Preferred
+ms-appx-web:, {8DB0224B-3D65-4F6F-8E12-BEB4B78B8974}, MsAppxWeb Scheme Handler, Preferred
+ms-appx:, {8DB0224B-3D65-4F6F-8E12-BEB4B78B8974}, MsAppx Scheme Handler, Preferred
+ms-winsoundevent:, {F79A6BF9-7415-4CF3-AE10-4559509ABC3C}, Sound Event Scheme Handler, Preferred
+rtsp:, {E9F4EBAB-D97B-463E-A2B1-C54EE3F9414D}, Net Scheme Handler, Preferred
+rtsps:, {E9F4EBAB-D97B-463E-A2B1-C54EE3F9414D}, Net Scheme Handler, Preferred
+rtspt:, {E9F4EBAB-D97B-463E-A2B1-C54EE3F9414D}, Net Scheme Handler, Preferred
+rtspu:, {E9F4EBAB-D97B-463E-A2B1-C54EE3F9414D}, Net Scheme Handler, Preferred
+sdp:, {E9F4EBAB-D97B-463E-A2B1-C54EE3F9414D}, Net Scheme Handler, Preferred
+
+
+-------------------------------------
+Preferred Media Foundation Transforms
+-------------------------------------
+
+[HKEY_LOCAL_MACHINE\Software\Classes\MediaFoundation\Transforms\Preferred]
+
+<media subtype GUID>, [<transform friendly name>, ]<transform CLSID>
+
+{E06D802C-DB46-11CF-B4D1-00805F6CBBEA}, Microsoft Dolby Digital Plus Decoder MFT, {0C0EA61D-74FB-449B-8CA4-1DDF1BA9AA47}
+MEDIASUBTYPE_DOLBY_DDPLUS, Microsoft Dolby Digital Plus Decoder MFT, {0C0EA61D-74FB-449B-8CA4-1DDF1BA9AA47}
+{00002000-0000-0010-8000-00AA00389B71}, Microsoft Dolby Digital Plus Decoder MFT, {0C0EA61D-74FB-449B-8CA4-1DDF1BA9AA47}
+{EB27CEC4-163E-4CA3-8B74-8E25F91B517E}, Dolby TrueHD IEC-61937 converter MFT, {CF5EEEDF-0E92-4B3B-A161-BD0FFE545E4B}
+{E06D8033-DB46-11CF-B4D1-00805F6CBBEA}, DTS IEC-61937 converter MFT, {D035E24C-C877-42D7-A795-2A8A339B472F}
+MFVideoFormat_MPEG2, Microsoft MPEG Video Decoder MFT, {2D709E52-123F-49B5-9CBC-9AF5CDE28FB9}
+{C2FE6F0A-4E3C-4DF1-9B60-50863091E4B9}, DTS IEC-61937 converter MFT, {D035E24C-C877-42D7-A795-2A8A339B472F}
+{A61AC364-AD0E-4744-89FF-213CE0DF8804}, DTS IEC-61937 converter MFT, {D035E24C-C877-42D7-A795-2A8A339B472F}
+{A2E58EB7-0FA9-48BB-A40C-FA0E156D0645}, DTS IEC-61937 converter MFT, {D035E24C-C877-42D7-A795-2A8A339B472F}
+{7C13C441-EBF8-4931-B678-800B19242236}, Microsoft MpegH Decoder MFT, {134DEA6F-C2EB-4FA8-8281-356600A9814E}
+{7634706D-0000-0010-8000-00AA00389B71}, Mpeg4s Decoder MFT, CLSID_CMpeg4sDecMFT
+{73616D72-767A-494D-B478-F29D25DC9037}, MS AMRNB Decoder MFT, {265011AE-5481-4F77-A295-ABB6FFE8D63E}
+MEDIASUBTYPE_mp4s, Mpeg4s Decoder MFT, CLSID_CMpeg4sDecMFT
+MFVideoFormat_DVSL, DV Decoder MFT, {404A6DE5-D4D6-4260-9BC7-5A6CBD882432}
+MFVideoFormat_DVSD, DV Decoder MFT, {404A6DE5-D4D6-4260-9BC7-5A6CBD882432}
+MFVideoFormat_DVHD, DV Decoder MFT, {404A6DE5-D4D6-4260-9BC7-5A6CBD882432}
+{63616C61-0000-0010-8000-00AA00389B71}, Microsoft ALAC Audio Decoder MFT, {C0CD7D12-31FC-4BBC-B363-7322EE3E1879}
+MFVideoFormat_MP4V, Mpeg4s Decoder MFT, CLSID_CMpeg4sDecMFT
+MFVideoFormat_MP4S, Mpeg4s Decoder MFT, CLSID_CMpeg4sDecMFT
+{53314356-0000-0010-8000-00AA00389B71}, WMVideo Decoder MFT, CLSID_CWMVDecMediaObject
+MEDIASUBTYPE_WMVR, WMVideo Decoder MFT, CLSID_CWMVDecMediaObject
+MEDIASUBTYPE_WMVP, WMVideo Decoder MFT, CLSID_CWMVDecMediaObject
+MFVideoFormat_MJPG, MJPEG Decoder MFT, {CB17E772-E1CC-4633-8450-5617AF577905}
+MEDIASUBTYPE_WMVA, WMVideo Decoder MFT, CLSID_CWMVDecMediaObject
+{3F40F4F0-5622-4FF8-B6D8-A17A584BEE5E}, Microsoft H264 Video Decoder MFT, CLSID_CMSH264DecoderMFT
+MEDIASUBTYPE_mpg4, Mpeg4 Decoder MFT, CLSID_CMpeg4DecMediaObject
+MEDIASUBTYPE_MPG4, Mpeg4 Decoder MFT, CLSID_CMpeg4DecMediaObject
+MFVideoFormat_H264, Microsoft H264 Video Decoder MFT, CLSID_CMSH264DecoderMFT
+MFVideoFormat_WMV3, WMVideo Decoder MFT, CLSID_CWMVDecMediaObject
+{33363248-0000-0010-8000-00AA00389B71}, Mpeg4s Decoder MFT, CLSID_CMpeg4sDecMFT
+MEDIASUBTYPE_mp43, Mpeg43 Decoder MFT, CLSID_CMpeg43DecMediaObject
+MFVideoFormat_MP43, Mpeg43 Decoder MFT, CLSID_CMpeg43DecMediaObject
+MEDIASUBTYPE_m4s2, Mpeg4s Decoder MFT, CLSID_CMpeg4sDecMFT
+MFVideoFormat_WMV2, WMVideo Decoder MFT, CLSID_CWMVDecMediaObject
+MFVideoFormat_MSS2, WMV Screen decoder MFT, CLSID_CMSSCDecMediaObject
+MFVideoFormat_M4S2, Mpeg4s Decoder MFT, CLSID_CMpeg4sDecMFT
+MEDIASUBTYPE_WVP2, WMVideo Decoder MFT, CLSID_CWMVDecMediaObject
+MEDIASUBTYPE_mp42, Mpeg4 Decoder MFT, CLSID_CMpeg4DecMediaObject
+MEDIASUBTYPE_MP42, Mpeg4 Decoder MFT, CLSID_CMpeg4DecMediaObject
+MFVideoFormat_WMV1, WMVideo Decoder MFT, CLSID_CWMVDecMediaObject
+MFVideoFormat_MSS1, WMV Screen decoder MFT, CLSID_CMSSCDecMediaObject
+MFVideoFormat_MPG1, Microsoft MPEG Video Decoder MFT, {2D709E52-123F-49B5-9CBC-9AF5CDE28FB9}
+MFVideoFormat_WVC1, WMVideo Decoder MFT, CLSID_CWMVDecMediaObject
+MFVideoFormat_DVC, DV Decoder MFT, {404A6DE5-D4D6-4260-9BC7-5A6CBD882432}
+{19EE97FE-1BE0-4255-A876-E99F53A42AE3}, Microsoft MpegH Decoder MFT, {134DEA6F-C2EB-4FA8-8281-356600A9814E}
+{0000F1AC-0000-0010-8000-00AA00389B71}, Microsoft FLAC Audio Decoder MFT, {6B0B3E6B-A2C5-4514-8055-AFE8A95242D9}
+{00007361-0000-0010-8000-00AA00389B71}, MS AMRNB Decoder MFT, {265011AE-5481-4F77-A295-ABB6FFE8D63E}
+{0000704F-0000-0010-8000-00AA00389B71}, Microsoft Opus Audio Decoder MFT, {63E17C10-2D43-4C42-8FE3-8D8B63E46A6A}
+{00006C61-0000-0010-8000-00AA00389B71}, Microsoft ALAC Audio Decoder MFT, {C0CD7D12-31FC-4BBC-B363-7322EE3E1879}
+{00002001-0000-0010-8000-00AA00389B71}, DTS IEC-61937 converter MFT, {D035E24C-C877-42D7-A795-2A8A339B472F}
+MFAudioFormat_AAC, Microsoft AAC Audio Decoder MFT, CLSID_CMSAACDecMFT
+MFAudioFormat_ADTS, Microsoft AAC Audio Decoder MFT, CLSID_CMSAACDecMFT
+MFAudioFormat_WMAudio_Lossless, WMAudio Decoder MFT, CLSID_CWMADecMediaObject
+MFAudioFormat_WMAudioV9, WMAudio Decoder MFT, CLSID_CWMADecMediaObject
+MFAudioFormat_WMAudioV8, WMAudio Decoder MFT, CLSID_CWMADecMediaObject
+MEDIASUBTYPE_MSAUDIO1, WMAudio Decoder MFT, CLSID_CWMADecMediaObject
+MEDIASUBTYPE_RAW_AAC1, Microsoft AAC Audio Decoder MFT, CLSID_CMSAACDecMFT
+MFAudioFormat_MP3, MP3 Decoder MFT, CLSID_CMP3DecMediaObject
+MFAudioFormat_MPEG, Microsoft MPEG Audio Decoder MFT, {70707B39-B2CA-4015-ABEA-F8447D22D88B}
+{00000031-0000-0010-8000-00AA00389B71}, GSM ACM Wrapper MFT, {4A76B469-7B66-4DD4-BA2D-DDF244C766DC}
+{00000011-0000-0010-8000-00AA00389B71}, IMA ADPCM ACM Wrapper MFT, {A16E1BFF-A80D-48AD-AECD-A35C005685FE}
+KSDATAFORMAT_SUBTYPE_MULAW, G711 Wrapper MFT, {92B66080-5E2D-449E-90C4-C41F268E5514}
+{00000006-0000-0010-8000-00AA00389B71}, A-law Wrapper MFT, {36CB6E0C-78C1-42B2-9943-846262F31786}
+KSDATAFORMAT_SUBTYPE_ADPCM, ADPCM ACM Wrapper MFT, {CA34FE0A-5722-43AD-AF23-05F7650257DD}
+WMMEDIASUBTYPE_WMSP2, WMSpeech Decoder DMO, CLSID_CWMSPDecMediaObject
+MFAudioFormat_MSP1, WMSpeech Decoder DMO, CLSID_CWMSPDecMediaObject
+
+
+-------------------------------------
+Disabled Media Foundation Transforms
+-------------------------------------
+
+[HKEY_LOCAL_MACHINE\Software\Classes\MediaFoundation\Transforms\DoNotUse]
+
+<transform CLSID>
+
+
+
+------------------------
+Disabled Media Sources
+------------------------
+
+[HKEY_LOCAL_MACHINE\Software\Classes\MediaFoundation\MediaSources\DoNotUse]
+
+<media source CLSID>
+
+
+---------------
+EVR Power Information
+---------------
+Current Setting: {5C67A112-A4C9-483F-B4A7-1D473BECAFDC} (Quality) 
+  Quality Flags: 2576
+    Enabled:
+    Force throttling
+    Allow half deinterlace
+    Allow scaling
+    Decode Power Usage: 100
+  Balanced Flags: 1424
+    Enabled:
+    Force throttling
+    Allow batching
+    Force half deinterlace
+    Force scaling
+    Decode Power Usage: 50
+  PowerFlags: 1424
+    Enabled:
+    Force throttling
+    Allow batching
+    Force half deinterlace
+    Force scaling
+    Decode Power Usage: 0
+
+---------------
+Diagnostics
+---------------
+
+Windows Error Reporting:
++++ WER0 +++:
+Fault bucket 1968649445633803002, type 5
+Event Name: RADAR_PRE_LEAK_64
+Response: Not available
+Cab Id: 0
+
+Problem signature:
+P1: chrome.exe
+P2: 158.0.8127.88
+P3: 10.0.26200.2.0.0
+P4: 
+P5: 
+P6: 
+P7: 
+P8: 
+P9: 
+P10: 
+
+
++++ WER1 +++:
+Fault bucket 1856143871704495744, type 5
+Event Name: StoreAgentInstallFailure1
+Response: Not available
+Cab Id: 0
+
+Problem signature:
+P1: Update;MoUpdateOrchestratorUserScan-MoUsoCoreWorker-SearchForAllUpdatesWithUpdateOptionsAsync
+P2: 80073d02
+P3: 26200
+P4: 9974
+P5: Windows.Desktop
+P6: S
+P7: 
+P8: 
+P9: 
+P10: 
+
+
++++ WER2 +++:
+Fault bucket , type 0
+Event Name: StoreAgentInstallFailure1
+Response: Not available
+Cab Id: 0
+
+Problem signature:
+P1: Update;MoUpdateOrchestratorUserScan-MoUsoCoreWorker-SearchForAllUpdatesWithUpdateOptionsAsync
+P2: 80073d02
+P3: 26200
+P4: 9974
+P5: Windows.Desktop
+P6: S
+P7: 
+P8: 
+P9: 
+P10: 
+
+
++++ WER3 +++:
+Fault bucket , type 0
+Event Name: crashpad_log
+Response: Not available
+Cab Id: 0
+
+Problem signature:
+P1: MicrosoftEdgeUpdate.exe
+P2: 1.3.319.43
+P3: OnLogonLaunchError|edge-stable
+P4: 0x80070002
+P5: 
+P6: 
+P7: 
+P8: 
+P9: 
+P10: 
+
+
++++ WER4 +++:
+Fault bucket 1706891264214904880, type 5
+Event Name: crashpad_log
+Response: Not available
+Cab Id: 0
+
+Problem signature:
+P1: MicrosoftEdgeUpdate.exe
+P2: 1.3.319.43
+P3: OnLogonLaunchError|edge-stable
+P4: 0x80070002
+P5: 
+P6: 
+P7: 
+P8: 
+P9: 
+P10: 
+
+
++++ WER5 +++:
+Fault bucket 2235434090965564673, type 5
+Event Name: BEX64
+Response: Not available
+Cab Id: 0
+
+Problem signature:
+P1: DtsApo4Service.exe
+P2: 1.6.9.0
+P3: 602e01a8
+P4: dtscnt64.dll
+P5: 4.6.12.0
+P6: 602cba69
+P7: 0000000000089f0c
+P8: c0000409
+P9: 0000000000000002
+P10: 
+
+
++++ WER6 +++:
+Fault bucket , type 0
+Event Name: crashpad_log
+Response: Not available
+Cab Id: 0
+
+Problem signature:
+P1: MicrosoftEdgeUpdate.exe
+P2: 1.3.319.43
+P3: OnLogonLaunchError|edge-stable
+P4: 0x80070002
+P5: 
+P6: 
+P7: 
+P8: 
+P9: 
+P10: 
+
+
++++ WER7 +++:
+Fault bucket 1706891264214904880, type 5
+Event Name: crashpad_log
+Response: Not available
+Cab Id: 0
+
+Problem signature:
+P1: MicrosoftEdgeUpdate.exe
+P2: 1.3.319.43
+P3: OnLogonLaunchError|edge-stable
+P4: 0x80070002
+P5: 
+P6: 
+P7: 
+P8: 
+P9: 
+P10: 
+
+
++++ WER8 +++:
+Fault bucket 2235434090965564673, type 5
+Event Name: BEX64
+Response: Not available
+Cab Id: 0
+
+Problem signature:
+P1: DtsApo4Service.exe
+P2: 1.6.9.0
+P3: 602e01a8
+P4: dtscnt64.dll
+P5: 4.6.12.0
+P6: 602cba69
+P7: 0000000000089f0c
+P8: c0000409
+P9: 0000000000000002
+P10: 
+
+
++++ WER9 +++:
+Fault bucket , type 0
+Event Name: crashpad_log
+Response: Not available
+Cab Id: 0
+
+Problem signature:
+P1: MicrosoftEdgeUpdate.exe
+P2: 1.3.319.43
+P3: OnLogonLaunchError|edge-stable
+P4: 0x80070002
+P5: 
+P6: 
+P7: 
+P8: 
+P9: 
+P10: 
+
+
