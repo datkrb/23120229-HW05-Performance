@@ -299,3 +299,138 @@ Dừng sau P01, chờ prompt tiếp theo.
 
 ```
 
+
+## EXEC-P02a-001
+
+```text
+{
+  "id": "EXEC-P02a-001",
+  "tool": "Claude Code desktop app (Code tab), execution chat B",
+  "model": "claude-opus-5-5 (Opus 5.5, per system environment)",
+  "occurred_at": "2026-11-30T17:49:57+07:00",
+  "timestamp_source": "observed",
+  "chat_role": "execution B (AI designer for Load step P02a)",
+  "chat_alias": "chat-b",
+  "thread_id": "same session as EXEC-P00-001 (id not exposed to B)",
+  "prompt_origin": "AI orchestrator chat A (Claude Code session local_187df611-758f-4f38-bb84-0919dd3aac2f) authored HW05/docs/prompts/P02a-LOAD-WORKFLOW-DATA.md and sent it to B via SendMessage; not student-authored.",
+  "source": "Prompt: cross-session message body received by B, saved verbatim to P02a-prompt.txt (identical to HW05/docs/prompts/P02a-LOAD-WORKFLOW-DATA.md by diff). Output: (1) AI design draft HW05/ai-draft/load/P02a-workflow-data.md (verbatim, sha256 97d58bfc0beee8c4496bf9e58640020406592b10746c040248437530fb0688e8, committed 151cf0c before any edit); (2) checkpoint message saved verbatim to checkpoint-P02a.md (the 'output' field below). Tool calls/results not serialized.",
+  "capture_status": "partial",
+  "missing": [
+    "occurred_at is the first observed tool time after receipt (_tools/HW05/work/p02a-start-time.txt), not exact receipt time; work ended ~18:00+07:00.",
+    "Full tool call/result transcript not exported (probe commands and outputs are kept as files: p02a-search-probe.txt, p02a-contract-check.txt).",
+    "The design draft is stored as a file and referenced by hash rather than duplicated in the output field.",
+    "The final chat reply adds the hash of the commit containing this log, unknown when the record was written."
+  ],
+  "artifact_paths": [
+    "HW05/ai-draft/load/P02a-workflow-data.md",
+    "HW05/design/workflow.md",
+    "HW05/data/users.csv",
+    "HW05/data/search_keywords.csv",
+    "HW05/data/orders.csv",
+    "HW05/working-context.md",
+    "_tools/HW05/gen_load_data.py",
+    "_tools/HW05/work/p02a-search-probe.txt",
+    "_tools/HW05/work/p02a-contract-check.txt"
+  ],
+  "redactions": [
+    "JWT in _tools/HW05/work/p02a-contract-check.txt replaced by <JWT-REDACTED>"
+  ],
+  "recorded_at": "2026-11-30T17:53:13+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Vai trò: Chat thực hiện. Tiếp tục HW05 (P02a). A đã đối soát P01: **chấp nhận** (skill `api-performance-testing-jmeter` nguồn = bản nộp, 18 kiểm tra script chạy thật gồm âm tính, lỗi tìm thấy đã sửa và ghi lại; commit c2e62cf, dd1db85). Workflow đã được sinh viên xác nhận không trùng nhóm.
+
+Ghi chú phương pháp (đề §2, §6 T1 tr.4: "drive an AI tool step by step, not with a single generic prompt"): thiết kế Load được chia thành nhiều prompt riêng (P02a → P02b → P02c → P02d). Mỗi prompt là một lượt AI thiết kế; mỗi lượt lưu **bản AI đầu nguyên văn** vào `HW05/ai-draft/load/` trước mọi chỉnh sửa, ghi log record riêng. Không làm trước bước của prompt sau. Bạn là AI thiết kế; việc review của bạn là AI review, không thay human review của sinh viên — đánh dấu rõ.
+
+Dùng skill `api-performance-testing-jmeter` (`_tools/skills/api-performance-testing-jmeter/SKILL.md`, `references/scoping-and-state.md`, `references/prompt-templates.md`).
+
+Bước này (P02a — workflow + correlation + dữ liệu CSV, chưa chọn tham số tải, chưa viết `.jmx`):
+1. Đặc tả workflow cuối cùng cho cả 3 kịch bản (bảng: bước | method + path | nhóm endpoint | FR + trích SRS | input | correlation/extractor | điều kiện thành công theo SRS và theo contract đã probe ở P00). Giải thích ngắn workflow phủ từng nhóm endpoint auth-heavy/read-heavy/transactional thế nào (đề §6 T1 yêu cầu "briefly justify").
+2. Thiết kế dữ liệu CSV trong `HW05/data/`: tối thiểu `users.csv` (pool user riêng, số dòng đủ cho số VU tối đa dự kiến của Stress/Spike — nêu con số dự kiến và lý do, sẽ chốt ở P02b), `search_keywords.csv` (từ khóa có/không kết quả, có dấu tiếng Việt; **không** cố ý đưa ký tự SQL như `'`), dữ liệu đơn hàng/sản phẩm nếu cần (product id lấy động từ kết quả search hay từ CSV — chọn và lý giải). Ghi cột, sharing mode/recycle/stop-on-EOF dự kiến cho từng tệp.
+3. Cơ chế tạo pool user mỗi run (setUp Thread Group `POST /api/register` hoặc script seed), cách tránh lockout chéo (mỗi VU một user, không đăng nhập sai trong workflow chính), quy trình reset giữa run (theo kết quả đo P00) — ghi thành mục "State & reset" sẽ dùng chung cho Load/Stress/Spike.
+4. Liệt kê rủi ro dữ liệu đã biết từ P00 (register cho trùng email, giỏ in-memory không xóa sau checkout, `/api/products/:id` không tồn tại trả 200 `{}`, `price` chuỗi ở id chẵn) và ảnh hưởng tới assertion/kết quả.
+
+Artifact: `HW05/ai-draft/load/P02a-workflow-data.md` (nguyên văn output thiết kế của bạn), `HW05/design/workflow.md` (bản làm việc, ban đầu = bản AI), `HW05/data/*.csv`. Chưa tạo `.jmx`.
+Tiêu chí: mọi path/body khớp contract đã probe; số dòng CSV có lý do; không có dữ liệu thật/riêng tư; ghi rõ phần nào là đề xuất AI chờ sinh viên duyệt.
+Commit: `design(load): workflow and CSV data (AI draft P02a)`.
+AI log: `HW05/ai-log/execution/chat-b/`, ID `EXEC-P02a-…`; prompt này do AI điều phối (chat A) soạn và gửi bằng SendMessage.
+Checkpoint: tệp tạo/sửa, bảng workflow tóm tắt, số dòng mỗi CSV, log ID, commit. Dừng sau P02a.
+
+```
+
+
+### AI output (verbatim)
+
+```text
+## Checkpoint P02a — Load: workflow + correlation + CSV (bản AI, chat B)
+
+**Kết quả:** đã có bản thiết kế AI đầu cho workflow (dùng chung cho Load, Stress và Spike), CSV, mục State & reset và các rủi ro dữ liệu. Mọi path và body đã đối chiếu với probe thật: P00, cộng thêm probe search và contract chạy ở P02a. Chưa chọn tham số tải, chưa có `.jmx`. Commit `151cf0c` `design(load): workflow and CSV data (AI draft P02a)`. Phần review trong tài liệu là **AI tự kiểm**, không thay human review. Các quyết định còn chờ sinh viên duyệt.
+
+### Tệp tạo/sửa
+- `HW05/ai-draft/load/P02a-workflow-data.md`: bản AI đầu, nguyên văn (sha256 `97d58bfc…88e8`).
+- `HW05/design/workflow.md`: bản làm việc, ban đầu trùng bản AI, có thêm mục "Lịch sử chỉnh sửa".
+- `HW05/data/users.csv` (300 dòng), `search_keywords.csv` (18 dòng), `orders.csv` (40 dòng). Tất cả là dữ liệu giả: email `.test`, địa chỉ "Kho thử nghiệm số NN"; không có ký tự `'`.
+- `HW05/working-context.md`: thêm dòng trạng thái P02a.
+- `_tools/HW05/gen_load_data.py`: sinh CSV tất định.
+- `_tools/HW05/work/p02a-search-probe.txt`: 17 từ khóa đã probe.
+- `_tools/HW05/work/p02a-contract-check.txt`: đăng ký user riêng, login, detail id 2 (price là chuỗi), cart với price chuỗi lẫn số đều 200, checkout, my-orders chứa orderId. JWT đã che.
+- AI log: `P02a-prompt.txt` (trùng `docs/prompts/P02a-LOAD-WORKFLOW-DATA.md`), `checkpoint-P02a.md`, record `EXEC-P02a-001`.
+
+### Workflow tóm tắt
+Mỗi vòng là một phiên mua hàng và lấy một user mới từ pool.
+
+| # | Request | Nhóm | Extractor | Assertion dự kiến |
+|---|---|---|---|---|
+| 1 | `POST /api/login` | auth-heavy | `token` ← `$.token` | 200 + có token |
+| 2 | `GET /api/products?search=${keyword}` | read-heavy | `pid` ← `$[*].id` (lấy ngẫu nhiên); không có kết quả thì dùng `fallback_product_id` | 200, mảng JSON |
+| 3 | `GET /api/products/${pid}` | read-heavy | `pname`, `pprice` | `$.id == pid` (bắt trường hợp 200 `{}`) |
+| 4 | `POST /api/cart` (Bearer) | transactional | — | "Added to cart" |
+| 5 | `POST /api/checkout` (Bearer), `total = price × quantity` | transactional | `orderId` | có `$.orderId` |
+| 6 | `GET /api/orders/my-orders` (Bearer) | read, xác nhận giao dịch | — | body chứa `"id":${orderId},` |
+
+### Số dòng CSV và lý do
+| Tệp | Số dòng | Lý do |
+|---|---|---|
+| `users.csv` | 300 | Dự kiến Stress tối đa ~250 VU và đỉnh Spike ~150–200 VU; 300 ≈ 1.2 × 250 để pool ≥ số VU đồng thời. Sẽ chốt ở P02b; nếu cần, sinh lại bằng `--users N`. Cấu hình `shareMode.all`, `recycle=true`. |
+| `search_keywords.csv` | 18 | 14 từ khóa có kết quả (có dấu: `Tai nghe`, `Bàn phím`, `phím cơ`) và 4 không có kết quả (~22%). |
+| `orders.csv` | 40 | `quantity` 1–3, địa chỉ hư cấu không có dấu phẩy. |
+
+### State & reset
+- **Tạo user:** setUp Thread Group gọi `POST /api/register` cho 300 user (label `S0`, được loại khi phân tích).
+- **Tránh lockout:** workflow không có đăng nhập sai; mỗi VU dùng một user tại một thời điểm.
+- **Reset trước mỗi run:** `stop.ps1` → `start.ps1` (DB seed lại), kiểm `GET /api/products` trả 5 sản phẩm, rồi để setUp đăng ký lại; ghi từng bước.
+- **Dự phòng:** chờ ≥181 s rồi đăng nhập đúng một lần, hoặc dùng pool email gắn run-id.
+
+### Rủi ro đã ghi (D1–D8)
+- Register cho trùng email.
+- Giỏ in-memory tăng mãi, ảnh hưởng số đo bộ nhớ khi soak.
+- Product không tồn tại vẫn trả 200 `{}`.
+- `price` dạng chuỗi ở id chẵn.
+- Backend nhận `total_amount` từ client.
+- Payload my-orders lớn dần theo số đơn.
+- `LIKE` phân biệt hoa/thường với chữ có dấu (`BÀN PHÍM` trả `[]`): mới phát hiện ở P02a, chưa đủ oracle để coi là bug.
+- Login trả mật khẩu trong response.
+
+### Quyết định chờ sinh viên duyệt
+1. Pool 300 user.
+2. Đăng nhập ở mọi vòng.
+3. Khoảng 22% từ khóa không có kết quả.
+4. Reset bằng restart trước mỗi run.
+5. Không dùng từ khóa chữ hoa có dấu.
+
+### Giới hạn
+- Cơ chế fallback `pid`, cách tính `total` và hành vi `shareMode.all` khi số VU vượt pool mới là thiết kế, chưa chạy trong JMeter (để P02d).
+- DB SUT đang chạy có thêm user `perf_check_p02a@loadtest.test` (ngoài pool); reset trước run chính thức.
+
+### AI log
+`HW05/ai-log/execution/chat-b/prompt_log.jsonl` (+ `.md`), record `EXEC-P02a-001` (partial).
+
+Dừng sau P02a, chờ prompt tiếp theo.
+
+```
+
