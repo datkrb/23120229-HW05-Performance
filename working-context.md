@@ -1,0 +1,70 @@
+# HW05 — Working context (chat B thực hiện)
+
+Cập nhật: 2026-11-30 (+07:00), sau P00. Hỗ trợ tiếp tục công việc; không thay prompt/output nguyên văn trong AI log.
+
+## Vai trò
+
+- Chat A (phân tích/điều phối): session `local_187df611-758f-4f38-bb84-0919dd3aac2f` (id do app cung cấp cho B); tài liệu A ở `HW05/docs/` (`assignment-analysis.md`, `prompt-plan.md`, `prompts/`) — không phải AI log.
+- Chat B (thực hiện, Claude Code desktop — Opus 5.5): session ghi trong `HW05/docs/prompt-plan.md` là `local_d869d0b2-…` (theo A, B chưa tự kiểm); log tại `HW05/ai-log/execution/chat-b/`.
+
+## Đề và phạm vi
+
+- Đề: `HW05/2026.HW05.Performance Testing_En (1).pdf` (9 tr.). Bản đồ yêu cầu + sai lệch so với phân tích A: `HW05/submission-manifest.md`. Slide đã đọc: `HW05/docs/slide-notes.md` (S11.2 31 tr., AIF 51 tr.).
+- Student ID `23120229`. Công cụ JMeter 5.6.3. Rubric §15: Load 30 · Stress 20 · Spike 20 · Task 2 10 · Task 3 10 · Skill 10.
+- Workflow duy nhất cho Load/Stress/Spike (chờ SV xác nhận với nhóm): `POST /api/login` (auth) → `GET /api/products?search=` → `GET /api/products/:id` (read) → `POST /api/cart` → `POST /api/checkout` (transactional) → `GET /api/orders/my-orders`. Không dùng admin/category.
+- Không: tạo repo GitHub, push, đăng issue, upload YouTube, sửa mã SUT, cài plugin JMeter (chưa được hỏi).
+
+## Trạng thái
+
+| Bước | Trạng thái | Ghi chú |
+|---|---|---|
+| P00 intake + setup | completed (chờ A đối soát) | manifest, slide-notes, git local, JMeter 5.6.3, SUT up + probe API, lockout đo thật, hardware report, smoke 1 VU |
+
+## Hạ tầng
+
+- Repo git local `HW05/` (branch `main`). `.gitignore` ignore `_scratch/`, `scratch/`, `work/`, `tmp/`, `/jmeter.log`; **không** ignore `.jtl`/report. Tài liệu của A (`docs/assignment-analysis.md`, `docs/prompt-plan.md`, `docs/prompts/`) và PDF đề chưa được B commit (để A quyết định).
+- JMeter: xem mục "JMeter" bên dưới.
+- Script phụ trợ `_tools/HW05/`: `probe_api.py` (workflow + register, che JWT), `probe_lockout.py` (đo lockout), `capture_window.ps1` (chụp **riêng một cửa sổ** bằng PrintWindow — không chụp toàn màn hình; dùng cho ảnh tool/resource monitor sau này). Text trích PDF đề/slide: `_tools/HW05/work/sources/`.
+
+## SUT
+
+- Khởi động: `powershell -NoProfile -ExecutionPolicy Bypass -File eshop-sut/start.ps1` (không `-Mobile`; chạy cả backend :3000, web :5173, admin :5174). Dừng: `stop.ps1`. Backend DROP + seed mỗi lần khởi động (2 user, 5 sản phẩm id 1–5).
+- Git SUT được đọc bằng `git -c safe.directory=D:/KI7/testing/eshop-sut …` (repo thuộc owner khác; không đổi cấu hình global). Baseline trước/sau P00: `_tools/HW05/work/sut-baseline/`. Thay đổi có sẵn từ trước HW05: `backend/database.sqlite` (runtime), `frontend-mobile/App.js` modified; untracked `.gitignore`, `LOCAL_SETUP.md`, `start.ps1`, `stop.ps1`.
+- Contract thật (probe `_tools/HW05/work/api-probe/workflow-probe.md`):
+  - login body `{email,password}` → 200 `{message, token, user}` (user có `password` plaintext).
+  - search → 200 mảng sản phẩm; không thấy → `[]`. Chi tiết `/api/products/:id` → 200 object; id chẵn `price` là **chuỗi**; id không tồn tại → **200 `{}`**.
+  - cart body `{id,name,price,quantity}` + Bearer → 200 `{"message":"Added to cart"}`; không token → 401.
+  - checkout body `{total_amount, shipping_address}` + Bearer → 200 `{message, orderId}`; giỏ **không** bị xóa sau checkout (giỏ in-memory tăng mãi).
+  - my-orders + Bearer → 200 mảng đơn mới nhất trước (`created_at` lưu UTC).
+  - register `{name,email,password}` → 200 `{message,id}`; không validate mật khẩu; **cho trùng email** (login trả bản ghi đầu tiên).
+
+## Lockout (đo thật 2026-11-30, user tự đăng ký)
+
+- Khóa sau **2** lần sai (lần thứ 3 trả 403); thời gian khóa ∈ (175.5 s; 180.6 s]; sau khi khóa hết hạn mà chưa đăng nhập đúng, **1 lần sai lại khóa ngay**. SRS: 3 lần, 30 s. Bug candidate mới (không trùng 43 issue): `_tools/HW05/work/lockout-probe/bug-candidate-lockout.md`.
+- Reset: (1) restart backend → seed lại, mất user đăng ký → setUp Thread Group đăng ký lại pool; (2) chờ ≥181 s rồi đăng nhập đúng 1 lần cho từng user; (3) pool email mới mỗi run (hậu tố run-id).
+- Thiết kế plan cần: mỗi VU dùng user riêng (CSV `shareMode.all`, số user ≥ số VU tối đa), không cố ý đăng nhập sai trong workflow chính; nếu có kịch bản negative-login thì dùng user riêng.
+
+## JMeter
+
+- `D:\KI7\tools\apache-jmeter-5.6.3\bin\jmeter.bat` (5.6.3, SHA-512 khớp, Java 24.0.1). Không có plugin. Chi tiết: `HW05/evidence/setup/p00-jmeter-smoke.md`.
+- Smoke tạm `_tools/HW05/work/smoke/p00_infra_smoke.jmx` (tham số `-Jdatadir -Jloops -Jthreads -Jthink -Jhost -Jport`); run 1 VU × 20 vòng → 122 sample, 0 lỗi; `.jtl` + dashboard ở `_tools/HW05/work/smoke/run-1vu/`.
+- Baseline 1 VU p95 (ms, nearest-rank): login 7 · search 5 · detail 6 · cart 7 · checkout 10 · my-orders 5; tổng 9; ~4.6 req/s với think 200 ms.
+- `_tools/HW05/jtl_stats.py <jtl> --exclude-prefix S0 [--md out]` tính thống kê theo label từ raw `.jtl`. Dashboard JMeter nội suy percentile và tính cả setUp vào Total → lệch nhẹ.
+
+## Hardware
+
+- `HW05/evidence/hardware/spec.md`, `dxdiag.txt`, `dxdiag-system.png`. Hostname `LAPTOP-S2UJ5VI8` (khớp HW04; HW03 không có chuỗi hostname dạng text).
+- Ryzen 5 5500U 6C/12T, 16 GB, NVMe 512 GB, Windows 11 26200. JMeter và SUT **cùng máy** → giới hạn đo.
+
+## Việc của sinh viên (tích lũy)
+
+- Xác nhận workflow với nhóm (không trùng).
+- Quyết định đăng bug lockout lên `datkrb/SUT_Issue` (chưa đăng).
+- Repo public + push; video ≥ 6 phút giọng thật (tool + resource monitor cùng khung); video demo skill; YouTube; điểm tự đánh giá; review & ký.
+- Cắm sạc khi chạy run chính thức.
+
+## Bước tiếp (đề xuất, chờ prompt của A)
+
+- P01 Agent Skill `api-performance-testing-jmeter` (tái dùng `jtl_stats.py`, `capture_window.ps1`, cách seed pool user/reset lockout).
+- P02 thiết kế Load từng bước với AI (dùng baseline 1 VU + phần cứng làm căn cứ chọn VU/think-time).
+- SUT đang chạy (start.ps1 lúc 16:15); DB chứa dữ liệu probe P00 — restart trước run chính thức để có trạng thái sạch.

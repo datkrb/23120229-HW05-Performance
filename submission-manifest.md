@@ -52,12 +52,22 @@ Rubric §15 tr.8–9: Load 30 · Stress 20 · Spike 20 · Task 2 10 · Task 3 10
 | D4 | "Checkout tin `total_amount` từ client, không xóa giỏ" | Xác nhận: `GET /api/cart` sau checkout vẫn còn item (đã có issue #15, #5 trong `datkrb/SUT_Issue`). Hệ quả perf: giỏ in-memory tăng mãi qua các vòng lặp. |
 | D5 | "Chỉ có 2 user seed → cần pool user riêng qua register" | Xác nhận `POST /api/register` trả 200 + `id`, không validate mật khẩu, **cho đăng ký trùng email** (issue #41 đã có). Đăng nhập email trùng lấy bản ghi đầu tiên. |
 | D6 | Không nêu | `GET /api/products/:id` id chẵn trả `price` dạng **chuỗi**, id không tồn tại trả **200 `{}`** → assertion chi tiết sản phẩm cần kiểm `id`/`name`, không chỉ status 200. |
-| D7 | Không nêu | Response login trả nguyên object `user` gồm **mật khẩu plaintext** — bug candidate bảo mật (không trùng issue hiện có); ngoài trọng tâm perf. |
+| D7 | Không nêu | Response login trả nguyên object `user` gồm **mật khẩu plaintext** — không có issue trên `datkrb/SUT_Issue`, nhưng **đã được ghi nhận ở HW04** (`HW04/working-context.md`, A quyết định chỉ ghi chú, không đăng); ngoài trọng tâm perf. |
 | D8 | "Hostname khớp HW trước" | Tìm thấy trong HW04 (Playwright `Host`); không có chuỗi hostname trong tệp văn bản HW03. |
 
 ## 3. Lockout — kết quả đo thực nghiệm (P00)
 
-Chi tiết: `../_tools/HW05/work/lockout-probe/lockout-probe.md` (+ `.json`). Xem thêm `working-context.md`.
+Đo 2026-11-30 16:17–16:23 với 4 user tự đăng ký (không dùng seed). SRS FR-02: +1/lần, khóa 30 s khi ≥3 lần sai.
+
+| Kịch bản | Quan sát thật | Theo SRS |
+|---|---|---|
+| 1 sai → đúng | 401 → 200 | 200 |
+| 2 sai → đúng | 401, 401 → **403** | 200 |
+| 4 sai liên tiếp | 401, 401, **403**, 403 | 401, 401, 401, 403 |
+| Thời gian khóa (poll đúng mật khẩu mỗi 5 s) | 403 đến +175.5 s, 200 tại **+180.6 s** | 30 s |
+| Khóa hết hạn nhưng chưa đăng nhập đúng → sai 1 lần → đúng | **403** (khóa lại ngay) | chưa khóa |
+
+Bug candidate mới (không trùng 43 issue ở `datkrb/SUT_Issue`): `../_tools/HW05/work/lockout-probe/bug-candidate-lockout.md`. Reset: restart backend (seed lại, mất user đăng ký → setUp đăng ký lại), hoặc chờ ≥181 s rồi đăng nhập đúng 1 lần, hoặc dùng pool email mới mỗi run. Chi tiết: `../_tools/HW05/work/lockout-probe/lockout-probe.md` (+ `.json`).
 
 ## 4. Sản phẩm hiện có
 
@@ -66,5 +76,6 @@ Chi tiết: `../_tools/HW05/work/lockout-probe/lockout-probe.md` (+ `.json`). Xe
 | `submission-manifest.md` | P00 | tệp này |
 | `docs/slide-notes.md` | P00 | trang slide đã đọc |
 | `evidence/hardware/spec.md`, `dxdiag.txt`, `dxdiag-system.png` | P00 | hardware report |
+| `evidence/setup/p00-jmeter-smoke.md` | P00 | cài JMeter (checksum) + smoke 1 VU baseline — không phải plan nộp |
 | `working-context.md` | P00 | bàn giao |
 | `ai-log/execution/chat-b/` | P00 | AI log chat B |
