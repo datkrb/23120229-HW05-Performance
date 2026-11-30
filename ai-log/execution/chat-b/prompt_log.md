@@ -833,3 +833,149 @@ Dừng sau P02d, chờ prompt tiếp theo.
 
 ```
 
+
+## EXEC-P03a-001
+
+```text
+{
+  "id": "EXEC-P03a-001",
+  "tool": "Claude Code desktop app (Code tab), execution chat B",
+  "model": "claude-opus-5-5 (Opus 5.5, per system environment)",
+  "occurred_at": "2026-11-30T19:10:28+07:00",
+  "timestamp_source": "observed",
+  "chat_role": "execution B (AI designer/reviewer for Stress step P03a; not human review)",
+  "chat_alias": "chat-b",
+  "thread_id": "same session as EXEC-P00-001 (id not exposed to B)",
+  "prompt_origin": "AI orchestrator chat A (Claude Code session local_187df611-758f-4f38-bb84-0919dd3aac2f) authored HW05/docs/prompts/P03a-STRESS-DESIGN.md and sent it to B via SendMessage at the student's request; not student-authored.",
+  "source": "Prompt: cross-session message body received by B, saved verbatim to P03a-prompt.txt (identical to HW05/docs/prompts/P03a-STRESS-DESIGN.md by diff). Output: four AI turns committed separately before any edit — ai-draft/stress/P03a-1-model.md (022c07a), P03a-2-lockout.md (79c1072), 23120229_Stress_20261130.ai-draft.jmx sha256 d2fe8e8bc2af28ff2dfaf1f06cb2f2c67cbf7bfeeabc45f604c7aa0b311917fe (6c5c7f6), review files (15fe680); checkpoint message saved verbatim to checkpoint-P03a.md. Tool calls/results not serialized.",
+  "capture_status": "partial",
+  "missing": [
+    "occurred_at is the first observed tool time after receipt (_tools/HW05/work/p03a-start-time.txt); work ended ~19:30+07:00.",
+    "Full tool call/result transcript not exported; dry-run outputs kept under _tools/HW05/work/p03a-dryrun/.",
+    "The 'Ignore Status' addition for neg-login assertions was made while composing, before the first draft .jmx was saved; no intermediate file exists for the version without it.",
+    "The final chat reply adds the hash of the commit containing this log, unknown when the record was written."
+  ],
+  "artifact_paths": [
+    "HW05/plans/23120229_Stress_20261130.jmx",
+    "HW05/ai-draft/stress/",
+    "HW05/design/stress.md",
+    "HW05/data/neg_users.csv",
+    "HW05/review/stress-ai-review.md",
+    "HW05/review/stress-spike-ai-findings.md",
+    "HW05/review/stress-human-review.md",
+    "HW05/evidence/dryrun/p03a-dryrun.md",
+    "HW05/evidence/dryrun/p03a-check-steps.txt",
+    "HW05/evidence/dryrun/p03a-reset-after-lockout.txt",
+    "HW05/working-context.md",
+    "_tools/HW05/plan_builder.py",
+    "_tools/HW05/gen_load_data.py",
+    "_tools/HW05/work/p03a-dryrun/"
+  ],
+  "redactions": [],
+  "recorded_at": "2026-11-30T19:22:38+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Vai trò: Chat thực hiện. Tiếp tục HW05 (P03a). A đã đối soát P02d: **chấp nhận** (commit fa47735, 38294e4, 14811ec): review Load 12/12 sau 2 sửa khách quan, `review/load-ai-findings.md` 11 lỗi thật có bằng chứng, `review/load-human-review.md` để trống cột SV. Sinh viên đang điền checklist; **sinh viên yêu cầu thiết kế Stress/Spike song song**. Vì vậy các tham số còn chờ SV (think-time, pool, Java H-O1, ngưỡng…) phải để dạng `${__P(...)}` để áp quyết định sau không phải sửa cấu trúc. Không sửa `review/load-human-review.md`.
+
+Bước này (P03a — thiết kế + lắp plan **Stress**, các lượt AI theo thứ tự; **chưa chạy run Stress chính thức**). Dùng cùng workflow/CSV/State & reset/assertion của Load (P02a–P02d) — đề §6 T1: ba plan cùng một workflow. Lưu **nguyên văn** từng output thiết kế vào `HW05/ai-draft/stress/` trước khi sửa.
+
+1. **Mô hình tải Stress** (lượt 1, `ai-draft/stress/P03a-1-model.md`): mục tiêu (vượt knee để tìm điểm gãy và cách hệ thống hỏng/phục hồi — trích slide từ `docs/slide-notes.md`), hình dạng bậc (số bậc, VU mỗi bậc, thời gian mỗi bậc, ramp mỗi bậc, có pha hạ tải để xem phục hồi không), think-time (P02b đề xuất giảm — lý giải lại bằng số calibration và công thức closed model, ước lượng req/s từng bậc), đỉnh VU so với pool 600, cách hiện thực bậc **không dùng plugin** (nhiều Thread Group có delay như calibration, hoặc cách khác — nêu ưu nhược), điều kiện dừng sớm/an toàn cho laptop, tiêu chí xác định "điểm gãy" từ dữ liệu (vd error% > x, p95 bẻ cong, throughput không tăng theo VU) — ghi rõ tiêu chí nào có nguồn và tiêu chí nào là đề xuất.
+2. **Lockout trong Stress** (lượt 2, `ai-draft/stress/P03a-2-lockout.md`): đề tr.5 nói "khi Stress/Spike gây lockout 3-fail, reset giữa các run và ghi bước". Workflow chính không đăng nhập sai nên tự nó không gây lockout. Đánh giá phương án thêm một **Thread Group đăng nhập sai nhỏ** dùng pool user riêng (không trùng `users.csv`), coi 401/403 kỳ vọng là đúng (assertion theo SRS FR-02 và theo hành vi đo P00 — ghi rõ chỗ lệch SRS), label riêng tiền tố khác để tách khỏi số liệu workflow; lợi ích (phủ auth-heavy có lockout, chứng minh quy trình reset) và rủi ro (bẩn số liệu, khóa nhầm). Đề xuất có/không — đây là quyết định chờ SV, nhưng nếu đề xuất "có" thì lắp sẵn và cho bật/tắt bằng `${__P(neg_login,0)}`.
+3. **Lắp plan** `HW05/plans/23120229_Stress_20261130.jmx` (lượt 3): listener **Summary Report** theo phân bổ P02c (không dùng Aggregate/VRT trong plan này); mọi tham số `${__P}`; không đường dẫn tuyệt đối; Groovy chỉ theo kiểu đã chứng minh chạy được trên Java 24 (F5/F6/F8 trong `load-ai-findings.md`). Lưu `ai-draft/stress/23120229_Stress_20261130.ai-draft.jmx` nguyên văn trước khi sửa. Nếu dùng chung builder `_tools/HW05/plan_builder.py` thì giữ Load không đổi (kiểm bằng so sánh sha/diff).
+4. **Dry-run thu nhỏ** sau reset (vd chia nhỏ VU/thời lượng bằng `-J`, ≤ 3 phút), kết quả ở `_tools/HW05/work/p03a-dryrun/`: xác nhận đủ các bậc chạy đúng thời điểm (đối chiếu `grpThreads/allThreads` trong `.jtl` theo thời gian), assertion/extractor hoạt động, setUp loại được khỏi số liệu; nếu bật neg-login thì xác nhận 401→403 xuất hiện đúng và thực hiện + ghi **quy trình reset** sau dry-run. Có ít nhất một kiểm tra âm tính. Lỗi lộ ra → sửa trong `plans/`, ghi Lịch sử chỉnh sửa (AI tự sửa).
+5. **AI review** theo `references/review-checklist.md` của skill (lượt 4) → `HW05/review/stress-ai-review.md`; bổ sung lỗi AI có thật của P03a vào `review/load-ai-findings.md` **chỉ nếu** đổi tên thành tệp chung — tốt hơn: tạo `review/stress-spike-ai-findings.md`. Tạo `review/stress-human-review.md` (các quyết định Stress + cột SV để trống), cùng định dạng checklist Load.
+
+Artifact: `HW05/plans/23120229_Stress_20261130.jmx`, `HW05/ai-draft/stress/*`, `HW05/design/stress.md` (bản làm việc + lịch sử chỉnh sửa), `HW05/review/stress-ai-review.md`, `review/stress-spike-ai-findings.md`, `review/stress-human-review.md`, `_tools/HW05/work/p03a-dryrun/`.
+Tiêu chí: tên đúng quy ước; listener Summary Report duy nhất; đường dẫn tương đối; dry-run thật cho thấy các bậc đúng lịch và 0 lỗi do plan ở trường hợp dương; ước lượng req/s từng bậc có công thức; Load plan không đổi.
+Commit theo từng lượt (vd `design(stress): load model (AI draft P03a-1)`, `design(stress): lockout handling (AI draft P03a-2)`, `test(stress): assemble 23120229_Stress_20261130`, `fix(stress): …`, `review(stress): …`).
+AI log: `HW05/ai-log/execution/chat-b/`, ID `EXEC-P03a-…`; prompt do AI điều phối (chat A) soạn và gửi bằng SendMessage theo yêu cầu sinh viên.
+Checkpoint: bảng bậc Stress (VU, thời gian, req/s ước lượng), quyết định neg-login, kết quả dry-run dương/âm, các sửa, số mục review đạt, đường dẫn checklist SV, log ID, commit, trạng thái SUT. Dừng sau P03a (Spike là P03b).
+
+```
+
+
+### AI output (verbatim)
+
+```text
+## Checkpoint P03a — Thiết kế + plan Stress (bản AI, chat B)
+
+**Kết quả:** đã làm xong 4 lượt AI, mỗi lượt một commit:
+- `022c07a`: mô hình tải
+- `79c1072`: lockout
+- `6c5c7f6`: lắp plan `plans/23120229_Stress_20261130.jmx`
+- `15fe680`: dry-run, review và checklist cho sinh viên
+
+Dry-run thu nhỏ **không lộ lỗi nào**, nên plan nộp giữ nguyên bản AI đầu và không cần commit `fix`. Load plan không đổi: sinh lại bằng builder cho cùng sha256 `a960d31e…`. Chưa chạy run Stress chính thức. Mọi đề xuất chờ sinh viên duyệt; phần review là AI tự kiểm, không phải human review.
+
+### Bảng bậc Stress (mặc định; chỉnh bằng `-Js1..-Js6`, `-Jstep_s`, `-Jstep_ramp`, `-Jthink_*`)
+Think-time Uniform 200 + [0, 300) ms (trung bình Z ≈ 0.35 s). Mỗi VU tạo khoảng `1/(Z+S)` ≈ **2.81 req/s**. Ở P02b công thức này đã khớp số đo trong vòng 5%; dry-run P03a đo được 2.7–2.85 req/s/VU.
+
+| Pha | Thời gian (s) | VU tổng | req/s yêu cầu ≈ VU × 2.81 |
+|---|---|---|---|
+| Bậc 1 | 0–60 | 50 | 140 |
+| Bậc 2 | 60–120 | 100 | 281 |
+| Bậc 3 | 120–180 | 150 | 421 |
+| Bậc 4 | 180–240 | 200 | 562 |
+| Bậc 5 | 240–300 | 300 | 843 |
+| Bậc 6 | 300–360 | 400 | 1 124 |
+| Hạ tải | 360–420 | 50 | 140 |
+
+- Mỗi bậc ramp 10 s. Đỉnh 400 VU nằm trong pool 600.
+- Năng lực backend ngoại suy (P02b, **chưa kiểm**) khoảng 470 req/s, nên knee được kỳ vọng giữa bậc 3 và 4.
+- Khi đã bão hòa, theo định luật Little: R ≈ N/X_max − Z, tức khoảng 0.29 s ở 300 VU và 0.50 s ở 400 VU. Vì vậy điểm gãy nhiều khả năng biểu hiện bằng latency tăng và throughput đứng, chưa chắc có lỗi.
+- Bậc được hiện thực bằng 6 Thread Group chuẩn, delay và duration tính bằng `__jexl3` (không dùng plugin, không dùng Groovy).
+- Tiêu chí điểm gãy lấy từ slide: error ≥ 1% (AIF tr.11), p95 ≥ 800 ms (AIF tr.9). Tiêu chí knee (p95 tăng ≥ 2× bậc trước, hoặc throughput tăng < 50% so với mức tăng VU) và tiêu chí phục hồi là đề xuất AI.
+- Có điều kiện dừng sớm: CPU máy ≥ 95%, RAM trống < 1 GB, error ≥ 50%, hoặc chạy pin thì dừng bằng `stoptest.cmd`.
+
+### Quyết định neg-login (chờ sinh viên, S7)
+- **Đề xuất: có.** Đã lắp sẵn; mặc định tắt trong tệp (`neg_login=0`); đề xuất bật khi chạy run Stress chính thức (`-Jneg_login=1`).
+- Cấu hình: 2 thread, 10 user riêng trong `data/neg_users.csv`, không trùng email nào với `users.csv` (đã kiểm). Label có tiền tố `N` để tách khỏi số liệu workflow.
+- Mỗi vòng: 3 lần sai rồi 1 lần đúng. Assertion: lần sai phải trả 401 hoặc 403, không được 200; lần đúng sau đó phải trả 403. Có bật Ignore Status để mẫu 4xx không bị tính là lỗi.
+
+### Dry-run (`evidence/dryrun/p03a-dryrun.md`, dữ liệu thô `_tools/HW05/work/p03a-dryrun/`)
+- **Dương** (đã reset trước; các bậc 2/2/2/2/4/4 VU, mỗi bậc 20 s, `neg_login=1`):
+  - 3 487 mẫu, **0 lỗi**, log 0 ERROR: 610 mẫu setUp `S0`, 109 mẫu `N`, 2 768 mẫu workflow.
+  - Lịch đúng: 2 → 4 → 6 → 8 → 12 → 16 VU, rồi về 2 VU ở pha hạ tải.
+- **Lockout:**
+  - Lần đầu mỗi user, chuỗi mã là 401, 401, **403**, 403. Như vậy khóa xảy ra sau 2 lần sai, giống P00 (SRS kỳ vọng N3 vẫn 401).
+  - Quy trình reset sau lockout đã chạy và ghi từng bước: trước reset login đúng mật khẩu trả 403; sau `reset_sut.ps1` và đăng ký lại thì trả 200 (`evidence/dryrun/p03a-reset-after-lockout.txt`).
+- **Âm 1** (dữ liệu search sai cố ý): 154/391 lỗi bị bắt, có `failureMessage`.
+- **Âm 2** (neg-login với "mật khẩu sai" thật ra là mật khẩu đúng): N1 trả 200, assertion `40[13]` bắt được 28 lỗi.
+
+### Sửa
+Không có sửa sau dry-run. Trong lúc soạn, trước khi lưu bản AI đầu, AI đã tự thêm Ignore Status cho assertion neg-login. Điều này ghi minh bạch trong `review/stress-spike-ai-findings.md`; không tính là lỗi vì không có bằng chứng chạy cho phiên bản thiếu nó.
+
+### AI review (`review/stress-ai-review.md`)
+**10/12 mục đạt, 2 mục mở:**
+- **Mục 2:** chưa đo phần cứng ở đỉnh 400 VU.
+- **Mục 8:** Summary Report ở cấp Test Plan và dashboard đều gộp mẫu `S0`/`N` vào TOTAL; cần lọc khi tạo dashboard.
+
+`review/stress-spike-ai-findings.md` ghi nhận không có lỗi AI nào được xác nhận ở P03a, và liệt kê các điểm chưa kiểm.
+
+### Checklist cho sinh viên
+`HW05/review/stress-human-review.md`: quyết định S1–S8, mục mở S-O1 đến S-O4, cột của sinh viên để trống.
+
+### Tệp tạo/sửa khác
+- `plans/23120229_Stress_20261130.jmx`
+- `ai-draft/stress/{P03a-1-model.md, P03a-2-lockout.md, 23120229_Stress_20261130.ai-draft.jmx}`
+- `design/stress.md`
+- `data/neg_users.csv`
+- `evidence/dryrun/p03a-*`
+- `working-context.md`
+- `_tools/HW05/plan_builder.py` (thêm stress, neg-login, tùy chọn Ignore Status), `_tools/HW05/gen_load_data.py` (thêm `neg_users.csv`)
+
+### Trạng thái SUT
+Backend PID 12056, khởi động lại lúc 19:17:02 trong bước reset sau lockout. Sau đó hai dry-run âm đã thêm user và đơn hàng (gồm 600 user pool và một số email `perf_neg` bị trùng). Cần reset trước run chính thức.
+
+### AI log
+`HW05/ai-log/execution/chat-b/prompt_log.jsonl` (+ `.md`), record `EXEC-P03a-001` (partial).
+
+Dừng sau P03a. Spike là P03b.
+
+```
+
