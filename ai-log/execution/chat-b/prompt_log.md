@@ -168,3 +168,134 @@ Dừng sau P00, chờ prompt tiếp theo.
 
 ```
 
+
+## EXEC-P01-001
+
+```text
+{
+  "id": "EXEC-P01-001",
+  "tool": "Claude Code desktop app (Code tab), execution chat B",
+  "model": "claude-opus-5-5 (Opus 5.5, per system environment)",
+  "occurred_at": "2026-11-30T17:11:58+07:00",
+  "timestamp_source": "observed",
+  "chat_role": "execution B",
+  "chat_alias": "chat-b",
+  "thread_id": "same session as EXEC-P00-001 (id not exposed to B)",
+  "prompt_origin": "AI orchestrator chat A (Claude Code session local_187df611-758f-4f38-bb84-0919dd3aac2f) authored HW05/docs/prompts/P01-SKILL.md and sent it to B via SendMessage (cross-session message); not student-authored.",
+  "source": "Prompt: cross-session message body received by B, saved verbatim to P01-prompt.txt (verified identical to HW05/docs/prompts/P01-SKILL.md with diff). Output: checkpoint message produced by B, saved verbatim to checkpoint-P01.md. Tool calls/results not serialized; artifacts listed.",
+  "capture_status": "partial",
+  "missing": [
+    "occurred_at is the first observed tool time after receipt (_tools/HW05/work/p01-start-time.txt, 17:11:58+07:00), not the exact receipt time; work ended ~17:25+07:00.",
+    "Full tool call/result transcript not exported; skill-creator skill text loaded during the turn is not reproduced.",
+    "Short progress notes B sent mid-turn are not included.",
+    "The final chat reply adds the hash of the commit containing this log, unknown when the record was written."
+  ],
+  "artifact_paths": [
+    "_tools/skills/api-performance-testing-jmeter/",
+    "HW05/skills/api-performance-testing-jmeter/",
+    "_tools/HW05/work/p01-skill-check/",
+    "_tools/HW05/README.md",
+    "_tools/HW05/work/sut-baseline/git-status-after-P01.txt",
+    "HW05/working-context.md",
+    "HW05/submission-manifest.md",
+    "HW05/evidence/hardware/spec.md",
+    "HW05/evidence/setup/p00-jmeter-smoke.md"
+  ],
+  "redactions": [],
+  "recorded_at": "2026-11-30T17:21:01+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Vai trò: Chat thực hiện. Tiếp tục HW05 (P01). A đã đối soát checkpoint P00 của bạn: **chấp nhận** (commit d95ca80…f47f641; JMeter 5.6.3 checksum khớp; workflow 6 request 200; lockout đo thật 2 lần sai / ~180 s; hardware report hostname `LAPTOP-S2UJ5VI8` khớp HW04; smoke 1 VU 0 lỗi; SUT chỉ đổi `backend/database.sqlite` runtime; log EXEC-P00-001 `partial` có ghi `missing` cụ thể — đúng cách).
+
+Trước khi làm: commit baseline riêng các tệp chưa track do A/đề tạo — `HW05/2026.HW05.Performance Testing_En (1).pdf` và `HW05/docs/assignment-analysis.md`, `HW05/docs/prompt-plan.md`, `HW05/docs/prompts/` (tài liệu điều phối của A, không phải AI log của bạn; message vd. `docs(hw05): add assignment PDF and coordinator docs`). Bug candidate lockout: giữ local, chưa đăng (chờ sinh viên quyết định ở bước bug). Workflow vẫn chờ sinh viên xác nhận với nhóm — không ảnh hưởng bước này.
+
+Bước này (P01 — Agent Skill, §7 đề, 10 điểm): xây Agent Skill tái dùng cho quy trình performance testing + phân tích log, đặt tên theo năng lực, **không theo số HW**: `api-performance-testing-jmeter`. Skill phải dùng được cho **endpoint group khác** sau này (đề §7), nên không hardcode EShop/HW05; ví dụ EShop chỉ để trong phần ví dụ.
+
+Vị trí: nguồn tại `D:/KI7/testing/_tools/skills/api-performance-testing-jmeter/`, bản nộp copy vào `HW05/skills/api-performance-testing-jmeter/`. Dùng `anthropic-skills:skill-creator` nếu có để định dạng đúng (frontmatter `name`, `description` nói rõ khi nào kích hoạt). Tham khảo cấu trúc (không chép nội dung) `_tools/skills/playwright-data-driven-automation/`.
+
+Nội dung skill — quy trình làm được, gắn trang slide đã ghi ở `HW05/docs/slide-notes.md`:
+1. Phạm vi: map workflow → endpoint group (auth-heavy/read-heavy/transactional), contract thật (probe), trạng thái dùng chung, cơ chế chặn (lockout, rate limit), reset trạng thái.
+2. Thiết kế từng bước với AI (khung prompt mẫu theo thứ tự: workflow + correlation token → CSV data → tham số theo loại test Load/Stress/Spike/Soak có căn cứ baseline và phần cứng → assertion → listener/report view → tên plan theo quy ước truyền vào). Lưu bản AI đầu nguyên văn (`ai-draft/`) trước khi sửa.
+3. Checklist human review plan AI: ramp-up/think-time phi thực tế, số VU vượt pool user hoặc phần cứng, thiếu correlation token, assertion yếu (chỉ status code), CSV sharing/recycle sai, lockout/negative login làm bẩn run, listener nặng (View Results Tree) trong run tải, setUp/tearDown lẫn vào số liệu, đường dẫn tuyệt đối. Ghi diff + lý do AI sai (prompt/model/endpoint).
+4. Thực thi: non-GUI `jmeter -n -t … -l <jtl> -e -o <html>`; cấu hình lưu `.jtl` đầy đủ; giám sát tài nguyên process backend song song; quy trình reset giữa run có ghi bước; giới hạn khi load generator chung máy SUT.
+5. Phân tích có kiểm chứng: số liệu chuẩn từ raw `.jtl` (theo label, loại setUp), cách đọc p50/p90/p95/p99, throughput, error%, theo cửa sổ thời gian; xác định ngưỡng soak (max stable RPS, memory ceiling) với tiêu chí "ổn định" nêu rõ.
+6. Review phân tích AI: bảng misinterpretation (AI nói | giá trị đúng từ `.jtl` + lệnh tính | giải thích); phân loại đề xuất tối ưu feasible/hallucinated dựa trên mã/stack thật.
+7. Regression p95 cho continuous testing: so baseline vs run mới, ngưỡng % và kiểm nhiễu.
+
+Script trong `scripts/` của skill (tái dùng/tổng quát hóa từ `_tools/HW05/jtl_stats.py`, `capture_window.ps1`; không để bản trùng lệch — sau khi đưa vào skill, cập nhật working-context chỉ dùng bản trong skill):
+- `jtl_stats.py`: thống kê theo label + tổng + theo cửa sổ thời gian; tùy chọn loại label theo tiền tố; xuất Markdown/JSON; ghi rõ phương pháp percentile.
+- `monitor_process.ps1`: lấy mẫu CPU%/Working Set/Private Bytes/handles của một PID (hoặc process theo cổng lắng nghe) mỗi N giây ra CSV, dừng theo thời lượng hoặc khi PID dừng.
+- `p95_regression.py`: so hai `.jtl` (baseline/candidate) theo label, báo p95 delta và cờ regression theo ngưỡng.
+- (tùy chọn) template `.jmx` tham số hóa bằng `-J` cho workflow có login + CSV.
+Kiểm tra từng script **chạy thật** trên smoke `_tools/HW05/work/smoke/run-1vu/` (và một lượt smoke ngắn có monitor chạy song song), gồm ít nhất một kiểm tra âm tính (vd. regression giả lập bằng hai jtl khác nhau, hoặc PID không tồn tại). Ghi kết quả vào `_tools/HW05/work/p01-skill-check/RESULTS.md`.
+
+Không thiết kế 3 test plan nộp ở bước này. Commit có message rõ (vd. `feat(skill): add api-performance-testing-jmeter skill`). Cập nhật `HW05/working-context.md` và manifest (R skill).
+AI log: tiếp tục `HW05/ai-log/execution/chat-b/`, ID `EXEC-P01-…`; prompt này do AI điều phối (chat A) soạn và gửi bằng SendMessage.
+Checkpoint: tệp tạo/sửa, kiểm chứng (script chạy thật ra gì, kể cả kiểm tra âm tính), log ID, commit. Dừng sau P01.
+
+```
+
+
+### AI output (verbatim)
+
+```text
+## Checkpoint P01: Agent Skill `api-performance-testing-jmeter` (chat B)
+
+**Kết quả:** skill đã xong ở nguồn `_tools/skills/api-performance-testing-jmeter/`. Bản nộp nằm ở `HW05/skills/api-performance-testing-jmeter/` và trùng khớp với nguồn (`diff -r` không khác). 4 script và template `.jmx` đã chạy thật, có cả kiểm tra âm tính. Kiểm tra lần đầu bắt được một lỗi xử lý đầu vào; tôi đã sửa và chạy lại. Commit: `3c63959` (tài liệu của A + PDF đề), `c2e62cf` (skill). Mã SUT không đổi (`server.js`/`database.js` cùng sha256, git status như P00).
+
+### Tệp tạo/sửa
+- **Skill** gồm:
+  - `SKILL.md`: frontmatter `name`/`description` (description 892 ký tự, không có `<>`) và quy trình 7 bước gắn trang slide.
+  - `references/` 5 tệp: `scoping-and-state.md`, `prompt-templates.md` (P-1…P-7 theo thứ tự đề yêu cầu), `review-checklist.md` (12 mục + bảng "vì sao AI sai"), `execution.md`, `analysis-and-regression.md`.
+  - `assets/workflow-template.jmx`: setUp đăng ký → login lấy token → GET có Bearer; tham số hóa hoàn toàn bằng `-J`.
+  - `scripts/`: `jtl_stats.py`, `p95_regression.py`, `monitor_process.ps1`, `capture_window.ps1`.
+- **HW05:** `skills/…` (bản nộp), `working-context.md` (thêm mục "Skill và script"; chỉ dùng bản trong skill), `submission-manifest.md` (R20 in-progress). Thêm ghi chú P01 vào `evidence/hardware/spec.md` và `evidence/setup/p00-jmeter-smoke.md`, không sửa số liệu lịch sử.
+- **`_tools/HW05/`:** xóa `jtl_stats.py` và `capture_window.ps1` để tránh bản trùng lệch; thêm `README.md` ghi việc chuyển (kèm sha256 bản cũ). Kết quả kiểm tra ở `work/p01-skill-check/`, gồm `RESULTS.md`, `t-python.log`, các bảng `.md/.json`, `synthetic-candidate.jtl`, `run-template*/`, `m3-ping.csv`, `c1-dxdiag.png`.
+- **AI log:** `P01-prompt.txt` (nội dung trùng `docs/prompts/P01-SKILL.md`), `checkpoint-P01.md`, record `EXEC-P01-001`.
+
+### Kiểm chứng (chạy thật 17:12–17:20; chi tiết trong `_tools/HW05/work/p01-skill-check/RESULTS.md`)
+- **T1 `jtl_stats.py`** trên smoke P00: 6 label + TOTAL trùng khớp từng số với baseline P00 (checkout p95 10, TOTAL p95 9, 4.61 req/s). Có thêm bảng theo cửa sổ 5 s, kèm `.md`/`.json`.
+- **T2 (âm tính):**
+  - Lần chạy đầu với tệp không tồn tại ra traceback, exit 1, và stderr tiếng Việt lỗi mã hóa. Đã sửa: lỗi đầu vào giờ trả exit 2 và in stderr UTF-8.
+  - Chạy lại: tệp không tồn tại, tệp không phải `.jtl` (`jmeter.log`), và trường hợp loại hết label đều trả exit 2 với thông báo rõ.
+- **T3 `p95_regression.py`:** so smoke với chính nó → tất cả OK, exit 0.
+- **T4 (âm tính, candidate giả lập** do script tạo: checkout ×3, search +1 ms):
+  - checkout 10→30 ms: **REGRESSION**, exit 1.
+  - search 5→6 ms (+20%): **OK** vì dưới ngưỡng 5 ms tuyệt đối.
+- **T4b/T4c/T4d:**
+  - Đảo chiều so sánh → **IMPROVED**.
+  - `--min-samples 50` → **INSUFFICIENT**.
+  - Candidate không tồn tại → exit 2.
+- **M1–M4 `monitor_process.ps1`:**
+  - PID 999999 → exit 2. Cổng 65011 không có listener → exit 2.
+  - Theo dõi `ping` → tự dừng khi process thoát (5 mẫu).
+  - Chạy song song với J1, tự tìm PID 10188 (`node`) qua cổng 3000; dừng sau 45 mẫu. CPU 0–6.2% của một core, working set 43.6–47.3 MB, private 59.6–63.7 MB.
+- **J1–J3 template `.jmx`:**
+  - J1 (2 VU × 25 s): 120 sample, 0 lỗi; 2 sample setUp `S0`, được loại đúng khi chạy `jtl_stats`; có dashboard.
+  - J2 (`setup_users=0`): setUp không chạy vòng nào.
+  - J3 (`read_expect` sai): 3/7 sample fail dù status 200, chứng tỏ assertion nội dung bắt được lỗi mà status code không bắt.
+- **C1/C2 `capture_window.ps1`:** chụp được riêng cửa sổ dxdiag. PID không tồn tại → lỗi, exit khác 0.
+
+### Giới hạn
+- Kiểm tra chỉ ở tải nhẹ (1–2 VU); chưa thử `jtl_stats.py` với `.jtl` rất lớn (script đọc toàn bộ vào RAM).
+- Regression T4 dùng dữ liệu giả lập, có ghi rõ trong RESULTS.
+- Không chạy vòng eval/subagent của skill-creator, vì prompt cấm tạo subagent. Không chạy `quick_validate.py` được vì thiếu thư viện `yaml` (tôi không cài); đã tự kiểm tay các quy tắc của nó (khóa frontmatter, kebab-case, độ dài description ≤1024, không có `<>`).
+- SUT vẫn chạy, DB có thêm user `p01tpl0x@perf.test`. Cần restart trước run chính thức.
+
+### Việc cần sinh viên
+- Video demo skill trên một nhóm endpoint trọn vẹn (đề §7), sẽ làm sau khi có plan thật.
+- Xác nhận workflow với nhóm.
+- Quyết định có đăng bug lockout hay không.
+
+### AI log
+`HW05/ai-log/execution/chat-b/prompt_log.jsonl` (+ `.md`), record `EXEC-P01-001` (partial).
+
+Dừng sau P01, chờ prompt tiếp theo.
+
+```
+
