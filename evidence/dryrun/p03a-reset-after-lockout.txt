@@ -1,0 +1,10 @@
+﻿2026-11-30T19:16:55.7574099+07:00 | 1. JMeter đã kết thúc (dry-run pos 19:16:30); tiến trình JMeter: 0
+2026-11-30T19:16:55.8154982+07:00 | 2. Bằng chứng lockout trong .jtl: N3 (wrong #3) 403 x27, N1 401 x10 / 403 x18 (pos/check-steps.txt)
+2026-11-30T19:16:55.9137925+07:00 | 3. Trước reset: login ĐÚNG mật khẩu perf_neg01@loadtest.test -> HTTP 403 (kỳ vọng 403: còn khóa)
+2026-11-30T19:16:56.4267063+07:00 | 1. Tiến trình JMeter đang chạy: 0
+2026-11-30T19:16:59.7342316+07:00 | 2. stop.ps1 xong; cổng 3000 LISTEN: False
+2026-11-30T19:17:07.5728005+07:00 | 3. start.ps1 xong; backend PID 12056 khởi động lúc 2026-11-30T19:17:02.0741830+07:00
+2026-11-30T19:17:07.6603369+07:00 | 4. GET /api/products -> 5 sản phẩm (kỳ vọng 5 sau seed)
+2026-11-30T19:17:07.6982742+07:00 | 4. reset_sut.ps1 exit 0 (các dòng 1-4 của reset_sut ở trên)
+2026-11-30T19:17:07.7758600+07:00 | 5. Sau reset: đăng ký lại perf_neg01 -> 'User registered successfully' id=3; login đúng mật khẩu -> HTTP 200 (kỳ vọng 200: khóa đã mất cùng DB)
+2026-11-30T19:17:07.7778513+07:00 | 6. Run tiếp theo: setUp đăng ký lại 600 user + 10 user neg (perf_neg01 đã có 1 bản ghi từ bước 5 -> sẽ trùng email, D1; chỉ ảnh hưởng dry-run kế tiếp)
