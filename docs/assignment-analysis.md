@@ -18,7 +18,7 @@ Ngày 2026-11-30, Asia/Saigon (+07:00). Tài liệu điều phối của chat A;
 
 ## Phạm vi workflow (đề §5, Task 1)
 
-Người dùng cho biết một thành viên nhóm đã chọn: *Admin login → xem danh mục → tạo → cập nhật → xóa danh mục* (Pool C, FR-12/FR-14). Đề xuất của chúng ta không dùng endpoint admin/category nào → không trùng. **Chờ người dùng báo nhóm và xác nhận.**
+Người dùng cho biết một thành viên nhóm đã chọn: *Admin login → xem danh mục → tạo → cập nhật → xóa danh mục* (Pool C, FR-12/FR-14). Đề xuất của chúng ta không dùng endpoint admin/category nào → không trùng. **Người dùng xác nhận đã báo nhóm, không trùng (2026-11-30).**
 
 Workflow đề xuất (cùng một workflow cho cả Load/Stress/Spike):
 

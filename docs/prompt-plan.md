@@ -5,10 +5,14 @@ Tài liệu điều phối của chat A, không phải AI log. Trạng thái ghi
 | ID | Tệp prompt | Mục tiêu | Trạng thái |
 |---|---|---|---|
 | P00 | `prompts/P00-INTAKE-SETUP.md` | Intake đề/slide, manifest, git local, cài JMeter 5.6.3, SUT up + smoke API workflow, hardware report, đo baseline 1 VU | completed (A OK 2026-11-30, commit d95ca80…f47f641) — chat B `local_d869d0b2-c040-4d57-8cd5-3a8ceaabeb11` |
-| P01 | `prompts/P01-SKILL.md` | Agent Skill `api-performance-testing-jmeter`: quy trình, template plan, script seed user/reset lockout, script phân tích `.jtl` (p50/p90/p95/p99, RPS, error%, theo label + theo cửa sổ thời gian), giám sát tài nguyên node, so sánh p95 regression | sent 2026-11-30 (SendMessage) |
-| P02 | `prompts/P02-LOAD-DESIGN.md` | AI thiết kế từng bước Load plan: workflow → CSV → tham số → assertion → listener; snapshot bản AI đầu; review/fix + diff; commit | draft (chưa viết) |
-| P03 | `prompts/P03-STRESS-SPIKE-DESIGN.md` | Stress + Spike từ cùng workflow, listener khác loại, xử lý lockout; snapshot/review/fix | draft (chưa viết) |
-| P04 | `prompts/P04-EXECUTE.md` | Chạy 3 kịch bản non-GUI → `.jtl` + HTML dashboard; resource CSV + ảnh; reset lockout giữa run có ghi bước; bug candidate | draft (chưa viết) |
+| P01 | `prompts/P01-SKILL.md` | Agent Skill `api-performance-testing-jmeter`: quy trình, template plan, script seed user/reset lockout, script phân tích `.jtl` (p50/p90/p95/p99, RPS, error%, theo label + theo cửa sổ thời gian), giám sát tài nguyên node, so sánh p95 regression | completed (A OK 2026-11-30, commit c2e62cf, dd1db85) |
+| P02a | `prompts/P02a-LOAD-WORKFLOW-DATA.md` | Load bước 1: workflow + correlation + CSV + state/reset (snapshot AI) | completed (A OK 2026-11-30, commit 151cf0c, 626bc24; 5 quyết định chờ SV duyệt ở P02d) |
+| P02b | `prompts/P02b-LOAD-PARAMETERS.md` | Load bước 2: calibration thật theo bậc VU → tham số Load + đỉnh sơ bộ Stress/Spike | completed (A OK 2026-11-30, commit 689bef0, 9db3f58; 10 quyết định chờ SV duyệt) |
+| P02c | `prompts/P02c-LOAD-JMX.md` | Load bước 3: assertion + phân bổ 3 listener + lắp `.jmx` nộp + dry-run | completed (A OK 2026-11-30, commit 0e4dce7…e3253e5; 2 lỗi Groovy/Java 24 đã sửa) |
+| P02d | `prompts/P02d-LOAD-REVIEW.md` | Load bước 4: AI review theo checklist skill, sửa lỗi khách quan, `review/load-ai-findings.md` + checklist 13 quyết định cho SV | completed (A OK 2026-11-30, commit fa47735, 38294e4, 14811ec; chờ SV điền `review/load-human-review.md`) |
+| P03a | `prompts/P03a-STRESS-DESIGN.md` | Stress: mô hình bậc → lockout (neg-login tùy chọn) → lắp `.jmx` Summary Report → dry-run → AI review + checklist SV | completed (A OK 2026-11-30, commit 022c07a…520db6c; review 10/12, 2 mở) |
+| P03b | `prompts/P03b-SPIKE-DESIGN.md` | Spike: mô hình nền→đỉnh→nền + recovery → lockout → lắp `.jmx` VRT chỉ lỗi → dry-run → AI review + checklist SV + `review/README.md` | completed (A OK 2026-11-30, commit 341fad1…e093649; review 11/12) — SV đã điền + ký 3 checklist 2026-11-30 (sửa Load #8, giữ Java 24) |
+| P04 | `prompts/P04-EXECUTE.md` | Commit quyết định SV, áp dụng, chạy chính thức Load → Stress → Spike (reset có log, monitor backend/JVM/máy, `.jtl` + HTML lọc), lockout Stress, recovery Spike, summary số liệu script, ảnh, bug candidate | sent 2026-11-30 (SendMessage) |
 | P05 | `prompts/P05-SOAK.md` | Soak 10–15 phút ở tải bền vững; ngưỡng max stable RPS, memory ceiling | draft (chưa viết) |
 | P06 | `prompts/P06-AI-ANALYSIS.md` | Task 2: lượt AI phân tích `.jtl` (snapshot nguyên văn) → đối chiếu giá trị từ script → bảng misinterpretation + feasible/hallucinated | draft (chưa viết) |
 | P07 | `prompts/P07-CPT.md` | Task 3: mô hình continuous perf testing, flow chart Mermaid, trade-off | draft (chưa viết) |
