@@ -151,3 +151,4 @@ Workflow chính chỉ dùng mật khẩu đúng (P02a §3.2) → Stress tự nó
 | Ngày | Người/AI | Thay đổi | Lý do |
 |---|---|---|---|
 | 2026-11-30 | AI (chat B, P03a) | Tạo từ các bản AI đầu P03a-1, P03a-2 và plan P03a-3; dry-run không lộ lỗi nên plan = bản AI đầu | — |
+| 2026-11-30 | AI (chat B, P03b — AI tự sửa) | [P03a-2] §5 bước 3: kiểm "user neg còn khóa" chỉ có ý nghĩa trong ~180 s sau lần khóa đầu; muộn hơn thì dùng bằng chứng 403 trong `.jtl` | Phát hiện ở dry-run Spike P03b (cùng thành phần neg-login): `evidence/dryrun/p03b-reset-after.txt`. Ở P03a bước này trả 403 vì kiểm ngay sau run |

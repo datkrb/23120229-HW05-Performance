@@ -1,0 +1,60 @@
+samples: total 1893, S0 610, N* 94, workflow 1189; errors: 0
+
+| t (s, từ mẫu workflow đầu) | mẫu workflow | max allThreads (mọi TG) | max threads workflow đang chạy (theo threadName) | req/s |
+|---|---|---|---|---|
+| 0–10 | 18 | 6 | 4 | 1.8 |
+| 10–20 | 20 | 6 | 4 | 2.0 |
+| 20–30 | 18 | 6 | 4 | 1.8 |
+| 30–40 | 51 | 18 | 14 | 5.1 |
+| 40–50 | 349 | 18 | 16 | 34.9 |
+| 50–60 | 350 | 18 | 16 | 35.0 |
+| 60–70 | 290 | 18 | 16 | 29.0 |
+| 70–80 | 19 | 6 | 4 | 1.9 |
+| 80–90 | 20 | 6 | 4 | 2.0 |
+| 90–100 | 18 | 6 | 4 | 1.8 |
+| 100–110 | 21 | 6 | 4 | 2.1 |
+| 110–120 | 15 | 6 | 4 | 1.5 |
+
+Thread Group đầu/cuối hoạt động (giây từ mẫu workflow đầu):
+- Spike base load (whole run): 0.0 → 117.5, threads 4
+- Spike peak (+PEAK_VU, starts at SPIKE_START for SPIKE_HOLD): 38.4 → 67.9, threads 12
+
+Neg-login: phân bố mã theo label
+- N1 POST /api/login (wrong #1): {'401': 10, '403': 14}; success=Counter({'true': 24})
+- N2 POST /api/login (wrong #2): {'401': 10, '403': 14}; success=Counter({'true': 24})
+- N3 POST /api/login (wrong #3): {'403': 23}; success=Counter({'true': 23})
+- N4 POST /api/login (correct after 3 wrong): {'403': 23}; success=Counter({'true': 23})
+
+Neg-login: 8 vòng đầu theo thời gian (thread, label, mã)
+      1.0s 3-1 N1  401 true
+      1.0s 3-2 N1  401 true
+      3.7s 3-1 N2  401 true
+      3.8s 3-2 N2  401 true
+      6.4s 3-1 N3  403 true
+      6.6s 3-2 N3  403 true
+      9.3s 3-2 N4  403 true
+      9.4s 3-1 N4  403 true
+     11.7s 3-1 N1  401 true
+     11.9s 3-2 N1  401 true
+     13.9s 3-2 N2  401 true
+     14.0s 3-1 N2  401 true
+     16.5s 3-1 N3  403 true
+     16.6s 3-2 N3  403 true
+     18.6s 3-1 N4  403 true
+     18.9s 3-2 N4  403 true
+     21.0s 3-2 N1  401 true
+     21.4s 3-1 N1  401 true
+     23.8s 3-2 N2  401 true
+     24.1s 3-1 N2  401 true
+     26.3s 3-2 N3  403 true
+     27.0s 3-1 N3  403 true
+     29.0s 3-2 N4  403 true
+     29.3s 3-1 N4  403 true
+     31.4s 3-2 N1  401 true
+     32.3s 3-1 N1  401 true
+     33.9s 3-2 N2  401 true
+     34.8s 3-1 N2  401 true
+     36.6s 3-2 N3  403 true
+     37.5s 3-1 N3  403 true
+     39.2s 3-2 N4  403 true
+     40.0s 3-1 N4  403 true

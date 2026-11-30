@@ -1,0 +1,3 @@
+plans/23120229_Load_20261130.jmx:  1 guiclass="StatVisualizer" testclass="ResultCollector"
+plans/23120229_Spike_20261130.jmx:  1 guiclass="ViewResultsFullVisualizer" testclass="ResultCollector"
+plans/23120229_Stress_20261130.jmx:  1 guiclass="SummaryReport" testclass="ResultCollector"

@@ -1,0 +1,10 @@
+﻿2026-11-30T19:31:12.5632014+07:00 | 1. JMeter đã dừng (pos 19:29:20, neg-vrt xong); tiến trình JMeter: 0
+2026-11-30T19:31:12.6261688+07:00 | 2. Bằng chứng lockout (pos, neg_login=1): N1 401x10/403x14, N3 403x23, N4 403x23 (pos/check-steps.txt)
+2026-11-30T19:31:12.7213511+07:00 | 3. Trước reset: login ĐÚNG perf_neg01 -> HTTP 200 (kỳ vọng 403)
+2026-11-30T19:31:13.2486019+07:00 | 1. Tiến trình JMeter đang chạy: 0
+2026-11-30T19:31:16.5306969+07:00 | 2. stop.ps1 xong; cổng 3000 LISTEN: False
+2026-11-30T19:31:24.3167460+07:00 | 3. start.ps1 xong; backend PID 4764 khởi động lúc 2026-11-30T19:31:18.8879136+07:00
+2026-11-30T19:31:24.4082951+07:00 | 4. GET /api/products -> 5 sản phẩm (kỳ vọng 5 sau seed)
+2026-11-30T19:31:24.4411863+07:00 | 4. reset_sut.ps1 exit 0
+2026-11-30T19:31:24.5066613+07:00 | 5. Sau reset: đăng ký lại perf_neg01 -> 'User registered successfully'; login đúng -> HTTP 200 (kỳ vọng 200)
+6. Ghi chú (AI, 19:3x): bước 3 trả 200 thay vì 403 như quy trình P03b-2 dự kiến. Mẫu N đầu tiên 19:27:20.9 (khóa perf_neg01 đặt ở lần sai #2 ngay sau đó, ~180 s → hết ~19:30:2x); các lần sai khi đang khóa trả 403 nhưng KHÔNG gia hạn khóa (hành vi P00); mẫu N cuối 19:29:17.9, run kết thúc 19:29:20 nên đến 19:31:12 khóa đã hết hạn. Kết luận: kiểm 'còn khóa' phải làm trong vòng ~180 s sau lần khóa cuối, hoặc dùng bằng chứng 403 trong .jtl. Quy trình reset (bước 4–5) vẫn đúng.

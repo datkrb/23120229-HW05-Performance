@@ -1,0 +1,3 @@
+jtl total 197 failed 74 | vrt rows 74 vrt success values Counter({'false': 74})
+same failed set (timeStamp,label): True
+[(('02 GET /api/products?search', 'search: expected [] for keyword [iPhone] but got a non-empty'), 37), (('03 GET /api/products/:id', 'Test failed: text expected to contain /"name":"[^"]+"/'), 37)]
