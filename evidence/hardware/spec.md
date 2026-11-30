@@ -14,7 +14,7 @@ Thu thập ngày 2026-11-30 16:17 (Asia/Saigon, +07:00) bằng PowerShell CIM (`
 | Power plan | Acer (GUID c6248ef2-…) | `powercfg /getactivescheme` |
 | Node.js (backend SUT) | v22.21.0 | `node -v` |
 | Java (chạy JMeter) | Oracle Java 24.0.1 (build 24.0.1+9-30) | `java -version` |
-| JMeter | Apache JMeter 5.6.3 — xem mục cài đặt bên dưới | `jmeter.bat --version` |
+| JMeter | Apache JMeter **5.6.3** tại `D:\KI7\tools\apache-jmeter-5.6.3` (binary zip archive.apache.org, SHA-512 khớp), chạy bằng Java 24.0.1 trong PATH | `jmeter.bat --version` (2026-11-30 17:07) |
 | SUT | EShop backend Express + SQLite tại `http://localhost:3000` (cùng máy với JMeter); web `:5173`, admin `:5174` cũng chạy do `start.ps1` | `eshop-sut/start.ps1` |
 
 ## Đối chiếu hostname với các HW trước (đề §11)
