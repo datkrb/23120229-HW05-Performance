@@ -1,0 +1,29 @@
+# HW05 — Performance Testing (JMeter)
+# Kết quả chính thức (.jtl, HTML report trong results/) ĐƯỢC theo dõi — không ignore *.jtl / report/.
+
+# Scratch / thử nghiệm (script & output tạm nằm ở ../_tools/HW05/work, ngoài repo này)
+_scratch/
+scratch/
+work/
+tmp/
+*.tmp
+
+# JMeter runtime rác khi chạy từ thư mục repo (log chạy chính thức sẽ được đổi tên và lưu trong results/)
+/jmeter.log
+*.jmx.bak
+*.jmx.backup
+
+# Python / Node
+__pycache__/
+*.pyc
+node_modules/
+
+# Bí mật
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini

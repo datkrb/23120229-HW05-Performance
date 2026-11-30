@@ -1,0 +1,70 @@
+# HW05 — Submission manifest
+
+Lập bởi chat B (thực hiện) bước P00, 2026-11-30 (Asia/Saigon). Nguồn: đề `2026.HW05.Performance Testing_En (1).pdf` (9 trang, đọc toàn văn; "tr." = trang vật lý PDF), `___2026.Homework.Policies.md`, phân tích của chat A `docs/assignment-analysis.md` (đã đối chiếu lại). Trạng thái: `todo` / `in-progress` / `done` / `SV` (việc sinh viên tự làm) / `blocked`.
+
+Student ID `23120229`. Công cụ: JMeter 5.6.3 (Java 24). Workflow duy nhất: login → search → product detail → add to cart → checkout → my-orders (chờ sinh viên xác nhận không trùng nhóm).
+
+## 1. Bản đồ yêu cầu
+
+| # | Yêu cầu | Nguồn §/trang | Sản phẩm | Loại | Trạng thái |
+|---|---|---|---|---|---|
+| R01 | Chọn 3 nhóm endpoint read-heavy / auth-heavy / transactional, không trùng workflow với thành viên nhóm | §5 tr.3–4 | Bảng mapping trong report | bắt buộc | in-progress — đề xuất đã có; **SV xác nhận với nhóm** |
+| R02 | AI thiết kế **từng bước** (không một prompt chung) 3 test plan Load / Stress / Spike | §2 tr.1, §6 T1 tr.4 | 3 `.jmx` + snapshot bản AI đầu + AI log | bắt buộc | todo (P02–P03) |
+| R03 | Cả 3 plan cùng một workflow end-to-end, phủ đủ 3 nhóm endpoint; lý giải ngắn cách phủ | §6 T1 tr.4 | report | bắt buộc | todo |
+| R04 | AI hỗ trợ chọn tham số thực tế (think-time, ramp-up, số thread/VU) cho từng kịch bản | §6 T1 tr.4 | report + `.jmx` | bắt buộc | todo — có baseline 1 VU ở P00 làm căn cứ |
+| R05 | Data-driven bằng CSV (credentials, product id, order payload) | §6 T1 tr.4 | `data/*.csv` | bắt buộc | todo — pool user tạo qua `POST /api/register` (đã xác minh) |
+| R06 | 3 listener/report view **khác loại**, không lặp (vd View Results Tree, Summary Report, Aggregate Report) | §6 T1 tr.4 | trong 3 `.jmx` | bắt buộc | todo |
+| R07 | Tên plan `{StudentID}_{ScenarioType}_{YYYYMMDD}` (vd `23120229_Load_20261130`) | §6 T1 tr.4, §11 tr.7, §14 tr.8 | tên tệp `.jmx` | bắt buộc, TA kiểm | todo |
+| R08 | Human review & sửa plan AI; báo AI sai/thiếu gì (ramp-up/think-time, thread count, assertion yếu, **thiếu xử lý lockout**) và vì sao | §6 T1 tr.4–5 | report + diff | bắt buộc | todo |
+| R09 | Chạy cả 3 kịch bản; **mỗi run** có ảnh tool + resource usage của process backend | §6 T1 tr.5 | `evidence/runs/` | bắt buộc | todo — ảnh "cùng khung" có thể cần SV |
+| R10 | Hardware report: ảnh dxdiag/screenfetch + bảng spec; hostname khớp HW trước | §6 T1 tr.5, §11 tr.7 | `evidence/hardware/` | bắt buộc, TA kiểm | **done** (P00) — khớp HW04; HW03 chưa thấy chuỗi hostname |
+| R11 | Khi Stress/Spike gây lockout đăng nhập, reset giữa các run và ghi các bước | §6 T1 tr.5 | report + log reset | bắt buộc | in-progress — cơ chế đã đo ở P00 (mục 3) |
+| R12 | Raw `.jtl` đầy đủ (không chỉ summary) + thư mục HTML report | §6 T1 tr.5, §11 tr.7, §14 tr.8 | `results/` | bắt buộc, TA kiểm | todo — hạ tầng đã smoke |
+| R13 | Soak/endurance ~10–15 phút ở tải bền vững; ngưỡng bằng số cụ thể (max stable RPS, memory ceiling) | §6 T1 tr.5 | `.jtl` + số liệu | bắt buộc | todo |
+| R14 | Video YouTube unlisted ≥ 6 phút (có thể tách mỗi kịch bản 1 clip), tool + resource monitor cùng khung, **giọng Việt của SV** | §6 T1 tr.5, §11 tr.7 | link | bắt buộc, TA kiểm | **SV** |
+| R15 | Bug/performance issue thật lên GitHub Issues có ảnh; perf issue khuyến khích | §6 T1 tr.5 | `bug-report.md` + issue | bắt buộc nếu có bug thật | todo — đăng issue cần SV cho phép |
+| R16 | Task 2: AI phân tích `.jtl` + đề xuất ngưỡng | §6 T2 tr.5 | snapshot output AI | bắt buộc | todo |
+| R17 | Task 2: review — mỗi chỗ AI đọc sai chỉ số phải trích **giá trị đúng từ raw `.jtl`** | §6 T2 tr.5 | bảng misinterpretation | bắt buộc | todo |
+| R18 | Task 2: AI đề xuất tối ưu (index, connection pool, SQLite WAL…) → phân loại feasible / hallucinated có lý do | §6 T2 tr.5–6 | bảng phân loại | bắt buộc | todo |
+| R19 | Task 3: mô hình continuous performance testing (theo dõi commit → quyết định chạy → gắn cờ p95 regression), flow chart, trade-off chi phí / báo động giả | §6 T3 tr.6 | mục kết luận | bắt buộc | todo |
+| R20 | Agent Skill áp dụng quy trình perf + phân tích log, tái dùng cho endpoint khác; nộp kèm video demo trên **một nhóm endpoint trọn vẹn** | §7 tr.6, §15 tr.9 (10 điểm) | skill + link video | khuyến khích nhưng chiếm 10đ rubric | todo; video **SV** |
+| R21 | Khai báo công cụ (JMeter, AI, resource monitor) trong AI Audit | §8 tr.6 | `ai-audit.md` | bắt buộc | todo |
+| R22 | AI Audit Report: mỗi tương tác có tên công cụ, ngày giờ, prompt, output | §9 tr.6–7 | `ai-audit.md` (+PDF) + AI log | bắt buộc | in-progress (AI log chat B) |
+| R23 | AI Critique 200–300 từ (AI sai/thiên lệch/thiếu ở đâu, vì sao, nguyên tắc học được) | §10 tr.7 | `ai-critique.md` (+PDF) | bắt buộc | todo |
+| R24 | Commit cho **mỗi bước** (mỗi plan, phân tích AI, đề xuất CPT…) + git log dạng text | §12 tr.7 | `git-log.txt` | bắt buộc | in-progress (repo local đã tạo) |
+| R25 | Main report Markdown + PDF (báo cáo perf + critique) | §2 tr.2, §14 tr.8 | `report.md` + PDF | bắt buộc | todo |
+| R26 | Link **public** GitHub repo (test plan + data) | §14 tr.8 | link | bắt buộc | **SV** (không push ở P00) |
+| R27 | Ảnh resource monitor + hardware spec trong ZIP | §14 tr.8 | `evidence/` | bắt buộc | partial (hardware done) |
+| R28 | README.md: bảng tự đánh giá + test summary (kịch bản đã chạy, nhóm endpoint, ngưỡng endurance có số, số bug/perf issue, link video) | §14 tr.8 | `README.md` | bắt buộc | todo |
+| R29 | ZIP `23120229_HW05_AI_Performance_<000–100>.zip`, nộp Moodle | §14 tr.8 | ZIP | bắt buộc | todo; điểm tự đánh giá **SV** |
+| R30 | Thiếu bất kỳ tài liệu bắt buộc → 0 điểm; không nộp trễ; chép (kể cả prompt) → 0 | §17 tr.9 | QA trước nộp | bắt buộc | todo |
+| R31 | Oral defense ngẫu nhiên 30%, 5–7 phút | §13 tr.7 | SV nắm được quy trình | thông tin | **SV** |
+
+Rubric §15 tr.8–9: Load 30 · Stress 20 · Spike 20 · Task 2 10 · Task 3 10 · Agent Skill 10 = 100. Không áp rubric HW02–HW04.
+
+## 2. Đối chiếu phân tích của chat A (sai lệch / bổ sung)
+
+| # | Điểm trong `assignment-analysis.md` | Kết quả kiểm lại (P00) |
+|---|---|---|
+| D1 | Bản đồ yêu cầu thiếu dòng **main report Markdown + PDF** và dòng **link public GitHub repo** (§14 tr.8) | Bổ sung R25, R26. |
+| D2 | Không nhắc §17 (thiếu tài liệu bắt buộc = 0 điểm) và §13 oral defense | Bổ sung R30, R31. |
+| D3 | "Lockout code +2, khóa 180 s → khóa sau 2 lần sai" (đọc code) | **Xác nhận thực nghiệm**: sai 2 lần → lần đăng nhập đúng kế tiếp nhận 403; mở khóa sau ~180 s (xem mục 3). Đề tr.5 viết "3-fail login lockout" (theo SRS); hành vi thật là 2-fail. |
+| D4 | "Checkout tin `total_amount` từ client, không xóa giỏ" | Xác nhận: `GET /api/cart` sau checkout vẫn còn item (đã có issue #15, #5 trong `datkrb/SUT_Issue`). Hệ quả perf: giỏ in-memory tăng mãi qua các vòng lặp. |
+| D5 | "Chỉ có 2 user seed → cần pool user riêng qua register" | Xác nhận `POST /api/register` trả 200 + `id`, không validate mật khẩu, **cho đăng ký trùng email** (issue #41 đã có). Đăng nhập email trùng lấy bản ghi đầu tiên. |
+| D6 | Không nêu | `GET /api/products/:id` id chẵn trả `price` dạng **chuỗi**, id không tồn tại trả **200 `{}`** → assertion chi tiết sản phẩm cần kiểm `id`/`name`, không chỉ status 200. |
+| D7 | Không nêu | Response login trả nguyên object `user` gồm **mật khẩu plaintext** — bug candidate bảo mật (không trùng issue hiện có); ngoài trọng tâm perf. |
+| D8 | "Hostname khớp HW trước" | Tìm thấy trong HW04 (Playwright `Host`); không có chuỗi hostname trong tệp văn bản HW03. |
+
+## 3. Lockout — kết quả đo thực nghiệm (P00)
+
+Chi tiết: `../_tools/HW05/work/lockout-probe/lockout-probe.md` (+ `.json`). Xem thêm `working-context.md`.
+
+## 4. Sản phẩm hiện có
+
+| Tệp | Bước | Ghi chú |
+|---|---|---|
+| `submission-manifest.md` | P00 | tệp này |
+| `docs/slide-notes.md` | P00 | trang slide đã đọc |
+| `evidence/hardware/spec.md`, `dxdiag.txt`, `dxdiag-system.png` | P00 | hardware report |
+| `working-context.md` | P00 | bàn giao |
+| `ai-log/execution/chat-b/` | P00 | AI log chat B |
