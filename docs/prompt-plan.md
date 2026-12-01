@@ -15,11 +15,15 @@ Tài liệu điều phối của chat A, không phải AI log. Trạng thái ghi
 | P04 | `prompts/P04-EXECUTE.md` | Commit quyết định SV, áp dụng, chạy chính thức Load → Stress → Spike (reset có log, monitor backend/JVM/máy, `.jtl` + HTML lọc), lockout Stress, recovery Spike, summary số liệu script, ảnh, bug candidate | completed (A OK 2026-12-01, commit 3c5aa05…9c6286b; Load đạt 5/5, Stress gãy ~400 VU, Spike recovery 0.7 s; ảnh cùng khung + đăng bug chờ SV) |
 | P05 | `prompts/P05-SOAK.md` | Soak 12–15 phút ở mức chọn từ số Stress; max stable RPS, memory ceiling + xu hướng; checklist SV | completed (A OK 2026-12-01, commit 82cd93b…7f980c0; 150 VU không bền vững, mem 119.45 MB) |
 | P05b | `prompts/P05b-SOAK-100VU-LFS.md` | SV quyết định K5 chạy soak 100 VU, K6 Git LFS cho `.jtl` | completed (K6 LFS xong; K5 do SV tự chạy 2026-12-01 09:11–09:27, 238 607 mẫu, 264.5 req/s, 0 lỗi; ảnh SV 09:26:54) |
-| P05c | `prompts/P05c-SOAK100-ANALYSIS-BUGPREP.md` | Phân tích soak 100 vs 150 VU, kết luận ngưỡng; chuẩn bị 3 issue + script đăng (A đăng) | sent 2026-12-01 (SendMessage) |
-| P06 | `prompts/P06-AI-ANALYSIS.md` | Task 2: lượt AI phân tích `.jtl` (snapshot nguyên văn) → đối chiếu giá trị từ script → bảng misinterpretation + feasible/hallucinated | draft (chưa viết) |
-| P07 | `prompts/P07-CPT.md` | Task 3: mô hình continuous perf testing, flow chart Mermaid, trade-off | draft (chưa viết) |
-| P08 | `prompts/P08-BUGS-DOCS.md` | Bug report (+ đăng Issues nếu SV cho phép), report.md, audit, critique, README, kịch bản video, git-log | draft (chưa viết) |
-| P09 | `prompts/P09-PDF-ZIP.md` | PDF, QA, script đóng gói `23120229_HW05_AI_Performance_<grade>.zip` | draft (chưa viết) |
+| P05c | `prompts/P05c-SOAK100-ANALYSIS-BUGPREP.md` | Phân tích soak 100 vs 150 VU, kết luận ngưỡng; chuẩn bị 3 issue + script đăng (A đăng) | completed (A OK 2026-12-01, commit f80fd6d…30a7fee; cả 2 mức soak chưa ổn định 15 phút theo K4, mem 119.45 MB) |
+| (A) đăng issue | — | Chat A chạy `_tools/HW05/publish_issues.py` dry-run → push-assets (nhánh `hw05-23120229-evidence`, commit a9e52d8) → verify (5 PNG) → publish | completed 2026-12-01 09:51 +07:00: #44, #45, #46 (readback OK) |
+| P05d | (gửi trực tiếp) | B điền URL issue, chụp trang công khai, commit | completed (commit 5c6ae3f, a40bfb0; phát hiện autolink #1–#3 trong #44) |
+| (A) sửa #44 | — | SV đồng ý "Sửa #44"; A PATCH body bản `.fix-autolink.md`, readback khớp | completed 2026-12-01 09:58 +07:00 (`_tools/HW05/work/issues/fix-44-receipt.json`) |
+| P05e | (gửi trực tiếp) | B ghi nhận sửa #44, chụp lại, thêm lỗi AI vào findings, thêm kiểm `#\d` vào dry-run + skill | completed (A OK 2026-12-01, commit 70d69c5; timeline #1–#3 còn cross-reference) |
+| P06 | `prompts/P06-AI-ANALYSIS.md` | Task 2: subagent ngữ cảnh trắng (SV chọn) phân tích `.jtl` cô lập + đề xuất tối ưu → bảng misinterpretation có giá trị đúng từ `.jtl` + feasible/hallucinated + checklist SV | completed (A OK 2026-12-01, commit 344cb9f…400a90a; 35 claim: 26 đúng/6 sai-lệch/3 KKC; 14 tối ưu, 2 hallucinated; chờ SV `review/t2-human-review.md`) |
+| P07 | `prompts/P07-CPT.md` | Task 3: mô hình CPT (trigger, gating theo diff, p95 gate + chống nhiễu), số nhiễu từ dữ liệu thật, demo mô phỏng trên commit/`.jtl` thật, flow chart Mermaid + PNG, trade-off, checklist SV | completed (A OK 2026-12-01, commit 10b4c6b…4793a13; Mermaid chưa kiểm renderer; chờ SV `review/t3-human-review.md`) |
+| P08 | `prompts/P08-DOCS.md` | report.md, ai-audit (AI-02/03/05), nháp critique, README self-assessment trống, bug-report, git-log, kịch bản 2 video, user-handoff; `[CHỜ SV]` cho quyết định chưa có | completed (A OK 2026-12-01, commit 525bade…859165a; 42 `[CHỜ SV]`; H8 tên SV khác trong commit 29d55a0 chờ SV quyết) |
+| P09 | `prompts/P09-HISTORY-PDF-ZIP.md` | SV quyết định: viết lại lịch sử xóa tên SV khác (H8) trước push đầu + map hash; PDF + ZIP bản xem trước | completed (A OK 2026-12-01, HEAD fbe8843; 0 blob còn tên, LFS fsck OK; 5 PDF; ZIP xem trước 17.58 MB; 43 `[CHỜ SV]`) |
 
 Việc của sinh viên: xác nhận workflow với nhóm; video giọng thật + YouTube; repo public/push (nếu không giao); review & ký; chọn điểm.
 
