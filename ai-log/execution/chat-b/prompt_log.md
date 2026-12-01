@@ -2014,3 +2014,253 @@ Checkpoint: tệp sửa, kết quả chụp/kiểm timeline, thay đổi script/
 
 ```
 
+
+## EXEC-P06-001
+
+```text
+{
+  "chat_alias": "chat-b",
+  "thread_id": "same session as EXEC-P00-001 (id not exposed to B)",
+  "redactions": [],
+  "id": "EXEC-P06-001",
+  "tool": "Claude Code Agent tool - subagent general-purpose, fresh context (not a fork), launched by chat B",
+  "model": "same model as the parent session (claude-opus-5-5); not reported by the tool",
+  "occurred_at": "2026-12-01T12:54:58+07:00",
+  "timestamp_source": "observed",
+  "chat_role": "AI analysis tool for Task 2 (T2-1), prompted by chat B",
+  "prompt_origin": "Written by chat B (execution) per the P06 instruction from coordinator chat A; saved before sending.",
+  "source": "Prompt verbatim: HW05/analysis/ai-raw/T2-1-prompt.md (sha256 4154fd3c0e3971867a610774611ccf3fb2d6ad3ff5ac080761d67082829577ee). Output verbatim: HW05/analysis/ai-raw/T2-1-output.md (sha256 d3502c05eef0f13e7aba8e52448cd652b3a16254676efe2efe0a901e001b4ada); scripts/outputs it wrote: HW05/analysis/ai-raw/T2-1-artifacts/.",
+  "capture_status": "partial",
+  "missing": [
+    "Output transcribed from the subagent hand-back message (harness 2-space indentation removed); the subagent transcript file was empty, so it could not be extracted automatically.",
+    "Subagent tool calls (16) not exported.",
+    "End time approximate (~13:00:43 from the reported duration 348 s)."
+  ],
+  "artifact_paths": [
+    "HW05/analysis/ai-raw/T2-1-prompt.md",
+    "HW05/analysis/ai-raw/T2-1-output.md",
+    "HW05/analysis/ai-raw/T2-1-artifacts/"
+  ],
+  "recorded_at": "2026-12-01T13:13:43+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Mình đang làm bài kiểm thử hiệu năng (performance testing) cho backend API của một web bán hàng. Đã chạy xong 5 run bằng JMeter: Load, Stress, Spike và 2 run Soak (150 VU và 100 VU). Nhờ bạn phân tích kết quả giúp mình và đề xuất ngưỡng hiệu năng (SLO) cho hệ thống.
+
+Toàn bộ dữ liệu nằm trong thư mục `D:/KI7/testing/_tools/HW05/work/p06-ai-input/`:
+- `context.md`: mô tả máy, cách chạy và ý nghĩa các nhãn/cột. Đọc tệp này trước.
+- 5 thư mục run, mỗi thư mục có tệp `.jtl` (kết quả thô của JMeter) và `monitor-backend.csv` (CPU/RAM của tiến trình backend).
+- `plans/`: 4 tệp `.jmx` đã dùng để chạy.
+- `sut/`: mã backend (`server.js`, `database.js`, `package.json`).
+
+Yêu cầu:
+- Chỉ dùng các tệp trong thư mục trên; không đọc chỗ khác trong ổ đĩa hay repo.
+- Nếu cần viết script để tính (Python có sẵn), đặt script và tệp trung gian trong `D:/KI7/testing/_tools/HW05/work/p06-ai-work/`. Không sửa gì trong thư mục input.
+
+Mình cần:
+1. **Phân tích từng run:** throughput (req/s), thời gian phản hồi p50/p90/p95/p99 (và avg/max nếu có ích), tỉ lệ lỗi, theo từng endpoint và tổng. Thêm xu hướng theo thời gian trong run và tài nguyên backend (CPU, bộ nhớ).
+2. **So sánh các run** với nhau.
+3. **Điểm gãy / ngưỡng:** hệ thống chịu được đến mức tải nào, bắt đầu xấu đi ở đâu. Spike thì hồi phục ra sao; Soak thì có ổn định suốt thời gian chạy không.
+4. **Đề xuất ngưỡng hiệu năng (SLO)** có số cụ thể (vd p95 ≤ … ms ở … req/s, lỗi ≤ …%), kèm lý do từ dữ liệu.
+5. **Nêu rõ cách tính:** dùng công cụ/script nào, lọc dữ liệu thế nào, tính percentile ra sao, chia cửa sổ thời gian thế nào. Mình cần tái lập được.
+
+Trả lời bằng tiếng Việt, dạng báo cáo Markdown, có bảng số liệu.
+
+```
+
+
+### AI output (verbatim)
+
+```text
+Verbatim output stored at HW05/analysis/ai-raw/T2-1-output.md (sha256 d3502c05eef0f13e7aba8e52448cd652b3a16254676efe2efe0a901e001b4ada).
+```
+
+
+## EXEC-P06-002
+
+```text
+{
+  "chat_alias": "chat-b",
+  "thread_id": "same session as EXEC-P00-001 (id not exposed to B)",
+  "redactions": [],
+  "id": "EXEC-P06-002",
+  "tool": "Claude Code SendMessage to the same subagent as EXEC-P06-001 (continued context)",
+  "model": "same as EXEC-P06-001",
+  "occurred_at": "2026-12-01T13:03:02+07:00",
+  "timestamp_source": "observed",
+  "chat_role": "AI optimization proposals for Task 2 (T2-2), prompted by chat B",
+  "prompt_origin": "Written by chat B per P06; saved before sending.",
+  "source": "Prompt verbatim: HW05/analysis/ai-raw/T2-2-prompt.md (sha256 61d6eb410d28a6a611643a34c510fddba36150982daa50c52fb114485029d970). Output verbatim: HW05/analysis/ai-raw/T2-2-output.md (sha256 2482be64ba60a4fcebfd8e815e798588c7b6b13ea59a29333ec832f6b96ddf2b).",
+  "capture_status": "partial",
+  "missing": [
+    "Output transcribed from the hand-back message (indentation removed).",
+    "Subagent tool calls (2) not exported."
+  ],
+  "artifact_paths": [
+    "HW05/analysis/ai-raw/T2-2-prompt.md",
+    "HW05/analysis/ai-raw/T2-2-output.md"
+  ],
+  "recorded_at": "2026-12-01T13:13:43+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Cảm ơn bạn, báo cáo rất chi tiết. Giờ mình muốn biết nên tối ưu hệ thống thế nào.
+
+Dựa trên phân tích vừa rồi và mã backend trong `sut/` (`server.js`, `database.js`, `package.json`), bạn đề xuất giúp mình các cách tối ưu **cụ thể**: về database, về server/Node.js, về cấu hình, hoặc chỗ nào khác bạn thấy đáng làm.
+
+Với mỗi đề xuất, cho mình biết:
+- Thay đổi gì, ở đâu (file/dòng hoặc đoạn mã liên quan nếu có).
+- Vì sao nó giúp, gắn với số liệu nào trong kết quả đo.
+- Kỳ vọng tác động: cải thiện chỉ số nào, khoảng bao nhiêu.
+- Mức độ khó / rủi ro khi làm.
+
+Sắp theo thứ tự ưu tiên. Vẫn chỉ dùng các tệp trong thư mục input như trước, không sửa mã hay dữ liệu gì cả, chỉ đề xuất. Trả lời bằng tiếng Việt, dạng Markdown.
+
+```
+
+
+### AI output (verbatim)
+
+```text
+Verbatim output stored at HW05/analysis/ai-raw/T2-2-output.md (sha256 2482be64ba60a4fcebfd8e815e798588c7b6b13ea59a29333ec832f6b96ddf2b).
+```
+
+
+## EXEC-P06-003
+
+```text
+{
+  "chat_alias": "chat-b",
+  "thread_id": "same session as EXEC-P00-001 (id not exposed to B)",
+  "redactions": [],
+  "id": "EXEC-P06-003",
+  "tool": "Claude Code desktop app (Code tab), execution chat B",
+  "model": "claude-opus-5-5 (Opus 5.5, per system environment)",
+  "occurred_at": "2026-12-01T12:47:00+07:00",
+  "timestamp_source": "observed",
+  "chat_role": "execution B (P06)",
+  "prompt_origin": "Composed by the coordinator AI (chat A, session local_187df611-...) and sent via SendMessage.",
+  "source": "Prompt: P06-prompt.txt (verbatim). Output: checkpoint-P06.md (verbatim checkpoint).",
+  "capture_status": "partial",
+  "missing": [
+    "occurred_at approximated from the first tool calls of the turn (input copy ~12:47; P06-prompt.txt saved 12:54:38).",
+    "Full tool call/result transcript not exported."
+  ],
+  "artifact_paths": [
+    "HW05/analysis/T2-misinterpretations.md",
+    "HW05/analysis/T2-optimizations.md",
+    "HW05/analysis/t2-verify/",
+    "HW05/review/t2-human-review.md",
+    "_tools/HW05/p06_verify.py",
+    "_tools/HW05/work/p06-ai-input/"
+  ],
+  "recorded_at": "2026-12-01T13:13:43+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Vai trò: Chat thực hiện. Tiếp tục HW05 (P06 — Task 2: AI analysis + misinterpretation hunt, đề §6 T2 tr.5–6, 10 điểm). A đã đối soát P05e: **chấp nhận** (commit 70d69c5: ghi nhận sửa #44, timeline #1–#3 còn cross-reference, kiểm `#\d` trong `publish_issues.py` 12/12 ca, skill §6 đồng bộ bản nộp).
+
+Đề yêu cầu: (1) prompt một AI tool phân tích `.jtl` và đề xuất ngưỡng hiệu năng; (2) review, chỉ ra chỗ AI đọc sai/hiểu sai chỉ số, **mỗi chỗ trích giá trị đúng từ raw `.jtl`** và giải thích; (3) cho AI đề xuất tối ưu (vd index DB, connection pool, SQLite WAL) và phân loại **feasible / hallucinated** có lý do.
+
+**Quyết định của sinh viên (chat A, 2026-12-01):** lượt phân tích do **một subagent ngữ cảnh trắng** thực hiện (bạn đã biết số liệu đúng nên tự phân tích không khách quan). Bạn là người soạn prompt cho subagent, lưu nguyên văn, rồi đối chiếu.
+
+1. **Cô lập đầu vào**: copy vào `_tools/HW05/work/p06-ai-input/` (không đổi tên dữ liệu gốc, ghi sha256): 3 `.jtl` chính thức (Load/Stress/Spike) + 2 `.jtl` soak, các `monitor-backend.csv`, 3 + 1 `.jmx` plan, và một `context.md` ngắn **chỉ mô tả sự thật môi trường** (phần cứng từ `evidence/hardware/spec.md`, JMeter cùng máy, workflow 6 label, tiền tố `S0`/`N` là setUp/neg-login, stack SUT: Node.js + Express + driver `sqlite3`, đường dẫn `eshop-sut/backend/server.js` và `database.js` được phép đọc). **Không** đưa `summary.md`, `soak-threshold.md`, `design/`, `review/`, `results/bug-candidates.md`, issue body hay bất kỳ kết luận nào của bạn.
+2. **Lượt AI 1 — phân tích + ngưỡng**: gọi subagent mới (Agent tool, ngữ cảnh trắng, không fork). Prompt (bạn soạn, lưu nguyên văn trước khi gửi ở `analysis/ai-raw/T2-1-prompt.md`) yêu cầu: chỉ dùng tệp trong thư mục input (+ 2 tệp mã SUT), không đọc chỗ khác của repo; phân tích từng run (throughput, p50/p90/p95/p99, error rate, xu hướng theo thời gian, tài nguyên), so sánh các run, xác định điểm gãy/ngưỡng, **đề xuất ngưỡng hiệu năng** (SLO) có số; nêu rõ cách tính (công cụ/script nó dùng). Prompt phải tự nhiên như sinh viên hỏi AI, **không cài bẫy và không gợi ý chỗ dễ sai**. Lưu output nguyên văn `analysis/ai-raw/T2-1-output.md` (kèm mọi script/tệp subagent tạo, nếu có, ở `analysis/ai-raw/T2-1-artifacts/`).
+3. **Lượt AI 2 — đề xuất tối ưu**: tiếp tục **cùng subagent** (SendMessage tới agent đó) hoặc subagent mới cùng input — ghi rõ chọn cách nào; prompt: dựa trên phân tích và mã SUT, đề xuất tối ưu cụ thể (DB, server, cấu hình…) kèm kỳ vọng tác động. Lưu `T2-2-prompt.md`, `T2-2-output.md`.
+4. **Đối chiếu (AI review của bạn, không thay human review)** → `analysis/T2-misinterpretations.md`: tách output AI thành các claim có số/kết luận; với mỗi claim: AI nói | giá trị đúng (tính lại từ raw `.jtl` bằng script skill, kèm lệnh tái lập và — khi là một mẫu cụ thể — số dòng `.jtl`) | đúng/sai/không kiểm chứng được | loại lỗi (đọc nhầm cột/đơn vị, gộp setUp/neg-login, trung bình thay percentile, nội suy percentile, sai thời lượng/pha, nhầm nguyên nhân–tương quan, bỏ qua JMeter cùng máy…) | giải thích. Chỉ ghi lỗi có thật; nếu AI không đọc sai chỉ số nào thì nói thẳng và giải thích vì sao (không dựng lỗi). Đánh giá riêng các **ngưỡng AI đề xuất** (có khớp dữ liệu và tiêu chí SV đã duyệt không).
+5. **Phân loại đề xuất tối ưu** → `analysis/T2-optimizations.md`: mỗi đề xuất: feasible / hallucinated / feasible nhưng không giải quyết vấn đề đo được / không kiểm chứng được — lý do dựa trên mã thật (`server.js`, `database.js`, `package.json` của SUT; trích dòng), stack (vd connection pool với driver `sqlite3` một kết nối, WAL, index `orders(user_id)`, phân trang, cluster/worker…), và số liệu đo được. **Không sửa SUT, không chạy thử tối ưu** (ngoài phạm vi; nếu muốn kiểm chứng thực nghiệm thì chỉ đề xuất).
+6. **Checklist human review** `review/t2-human-review.md`: mỗi misinterpretation và mỗi phân loại tối ưu có cột **Đồng ý SV / Sửa / Ghi chú SV** để trống; thêm chỗ để sinh viên ghi misinterpretation tự phát hiện thêm.
+7. Cập nhật manifest, working-context. Commit theo lượt (`analysis(ai): raw AI analysis T2-1 (subagent, fresh context)`, `analysis(ai): raw AI optimization proposals T2-2`, `analysis(review): misinterpretation table with correct jtl values`, `analysis(review): feasible vs hallucinated optimizations`).
+
+AI log: `HW05/ai-log/execution/chat-b/`, ID `EXEC-P06-…`; ghi cả prompt/output subagent (nguyên văn hoặc đường dẫn + sha256), công cụ (Agent tool, model nếu biết), thời gian; prompt P06 do AI điều phối (chat A) soạn và gửi bằng SendMessage.
+Checkpoint: input đã cô lập (danh sách + sha256), 2 lượt AI (đường dẫn raw), số claim đã kiểm / số sai thật + 3 ví dụ tiêu biểu với giá trị đúng, bảng phân loại tối ưu tóm tắt, đường dẫn checklist SV, log ID, commit. Dừng sau P06.
+
+```
+
+
+### AI output (verbatim)
+
+```text
+## Checkpoint P06 — Task 2: phân tích bằng AI và tìm chỗ AI hiểu sai
+
+### Input cô lập
+
+`_tools/HW05/work/p06-ai-input/`, gồm 18 tệp. sha256 lưu ở `analysis/ai-raw/T2-input-SHA256SUMS.txt`. Sau 2 lượt AI, `sha256sum -c` vẫn OK.
+
+| Tệp | sha256 (rút gọn) |
+|---|---|
+| Load `.jtl` | `51684349…` |
+| Stress `.jtl` | `58cbfd76…` |
+| Spike `.jtl` | `057f3637…` |
+| Soak150 `.jtl` | `e8a40ca1…` |
+| Soak100 `.jtl` | `f3038338…` |
+| 5 `monitor-backend.csv` | (xem tệp sha256) |
+| 4 `.jmx` | Load `a960d31e…`, Stress `d2fe8e8b…`, Spike `3c2e7687…`, Soak `24e41010…` |
+| `sut/server.js` | `e2263811…` |
+| `sut/database.js` | `50012f35…` |
+| `sut/package.json` | `b42d2fd7…` |
+| `context.md` | `af038054…`, chỉ chứa sự thật môi trường; bản sao ở `analysis/ai-raw/T2-input-context.md` |
+
+- Các `.jtl` được copy byte-exact (đã `cmp`).
+- Hạn chế: `.jmx` còn chú thích thiết kế, ví dụ "150 ≈ 76% bậc ổn định cao nhất của Stress". Điều này đã ghi trong `T2-misinterpretations.md`.
+
+### 2 lượt AI
+
+| Lượt | Cách chạy | Prompt | Output | Script |
+|---|---|---|---|---|
+| T2-1 | Subagent Claude Code (Agent tool, `general-purpose`, ngữ cảnh trắng, không fork), 12:54:58 → ~13:00 (+07:00), 16 lần gọi tool | `analysis/ai-raw/T2-1-prompt.md` (sha256 `4154fd3c…`) | `T2-1-output.md` (`d3502c05…`) | `T2-1-artifacts/` (pandas/numpy) |
+| T2-2 | **Cùng subagent** (SendMessage), ~13:03 → 13:05 | `T2-2-prompt.md` (`61d6eb41…`) | `T2-2-output.md` (`2482be64…`) | Không tạo tệp mới |
+
+- Output được chép nguyên văn từ tin nhắn hand-back, chỉ bỏ 2 dấu cách thụt đầu dòng do harness thêm vào. Tệp transcript của subagent trống (0 byte), nên không trích tự động được.
+- Commit: `344cb9f` (T2-1), `55d2791` (T2-2).
+
+### Đối chiếu
+
+Tệp `analysis/T2-misinterpretations.md`, commit `92b9a73`.
+
+- Lệnh tái lập: `python -I -X utf8 _tools/HW05/p06_verify.py _tools/HW05/work/p06-ai-input _tools/HW05/work/p06-ref/verify.json HW05/results`. Script dùng cùng quy ước t0/pha/nearest-rank với AI.
+- Kết quả lưu ở `analysis/t2-verify/` (`verify.json`, `jtl_stats-*.md`).
+- **Kiểm 35 nhóm claim: 26 đúng, 6 sai/lệch thật, 3 không kiểm chứng được.**
+- AI **không** đọc nhầm cột/đơn vị, không gộp `S0`/`N`, không lấy trung bình thay percentile, không nội suy percentile. Ba ví dụ tiêu biểu:
+  1. **M1 (sai khái niệm).** AI nói "hàng đợi tăng không giới hạn" ở S5. Thực tế là mô hình đóng: số request đang xử lý (theo Little's law) tăng 22,5 → 103,7, còn `allThreads` lớn nhất là 305. Hàng đợi bị chặn bởi số VU.
+  2. **M2 (sai pha).** p95 theo endpoint ở S6 AI lấy cửa sổ 300–360 s (06 906, 05 830, 04 303). Bảng bậc của chính AI lại bỏ ramp, tức 310–360 s, ở đó giá trị là 06 **910**, 05 **835**, 04 **305**.
+  3. **M3 (mốc ramp).** Tóm tắt ghi "06 từ ~0,7 KB", nhưng đó là cửa sổ 0–60 s đang ramp (683 B). §5 dùng khối 2 phút: tính lại được **1.322 B** (AI ghi 1.357), cuối run **17.765 B**.
+- **Ngưỡng:** SLO 3 của AI (2× trên các phần ba) **không khớp K4** đã duyệt. Theo K4, Soak100 là 1,65× nên không đạt; theo ngưỡng 2× thì "đạt sát". Các SLO 1, 2, 4, 5 khớp dữ liệu và bằng hoặc chặt hơn tiêu chí đã duyệt.
+
+### Phân loại tối ưu
+
+Tệp `analysis/T2-optimizations.md`, commit `4dd80f6`. Tổng 14 mục:
+
+| Phân loại | Số mục | Gồm |
+|---|---|---|
+| Feasible, nhắm đúng vấn đề | 1 | O1: index `orders(user_id)` + phân trang `my-orders` |
+| Feasible, không giải quyết vấn đề đo được | 4 | O2 WAL, O3c, O4, O7b |
+| Feasible, chỉ về bảo mật hoặc phép đo | 5 | O3a, O3d, O5a, O7c, O7d |
+| Feasible, tác động chưa kiểm chứng | 2 | O5b (bẫy dòng 162 sửa object `row`), O6 cluster |
+| **Hallucinated** | 2 | O3b, O7a |
+
+- O3b: AI hứa login nhanh hơn, nhưng UPDATE ở dòng 47–50 không có callback và `res.json` ở dòng 52 trả ngay, còn `01` p50 đã là 2 ms.
+- O7a: AI nói `NODE_ENV=production` nhanh hơn "vài %", nhưng API này chỉ trả JSON, không có view.
+
+Không sửa SUT, không chạy thử tối ưu nào.
+
+### Checklist cho sinh viên
+
+`review/t2-human-review.md`, có các cột Đồng ý SV / Sửa / Ghi chú SV và mục E để sinh viên ghi chỗ tự phát hiện thêm.
+
+**Log:** EXEC-P06-001 (subagent T2-1), EXEC-P06-002 (subagent T2-2), EXEC-P06-003 (P06 của chat B). Commit cuối: `docs(p06): review checklist, manifest, AI log`.
+
+```
+
