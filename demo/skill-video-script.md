@@ -1,5 +1,7 @@
 # Kịch bản video demo Agent Skill (đề §7) — sinh viên quay
 
+> **LƯU TRỮ — KHÔNG DÙNG.** Không nộp video — sinh viên quyết định 2026-12-01 (chat A ghi nhận; hệ quả ghi ở `report.md` §11). Tệp giữ lại để truy vết.
+
 Đề §7 yêu cầu video cho thấy **end to end** cách dùng skill trên **một nhóm endpoint trọn vẹn**. Skill: `skills/api-performance-testing-jmeter/` (bản nộp; bản làm việc ở `_tools/skills/api-performance-testing-jmeter/`). AI soạn kịch bản này; **AI không quay, không upload**.
 
 ## Nhóm endpoint đề xuất: coupon
@@ -13,7 +15,7 @@ Lý do chọn nhóm này:
 
 Phương án thay thế: nhóm hồ sơ người dùng `POST /api/login` → `GET /api/users/me` → `PUT /api/users/me`.
 
-[CHỜ SV: chọn nhóm]
+(không dùng)
 
 ## Chuẩn bị
 
@@ -42,4 +44,4 @@ Phương án thay thế: nhóm hồ sơ người dùng `POST /api/login` → `GE
 
 - `p95_regression.py` trả exit code 1 khi có REGRESSION. Nên chiếu exit code trên terminal để thấy skill dùng được làm gate CI.
 - Nếu probe cho thấy contract khác README, nói rõ trong video; skill nhấn mạnh probe vì lý do này.
-- Sau khi upload unlisted, dán link vào `README.md` ([CHỜ SV: link video skill]).
+- Sau khi upload unlisted, dán link vào `README.md` (không dùng).

@@ -1,5 +1,7 @@
 # Kịch bản video demo HW05 (sinh viên quay, giọng Việt của sinh viên)
 
+> **LƯU TRỮ — KHÔNG DÙNG.** Không nộp video — sinh viên quyết định 2026-12-01 (chat A ghi nhận; hệ quả ghi ở `report.md` §11). Tệp giữ lại để truy vết.
+
 AI (chat B) soạn kịch bản này ở bước P08; **AI không quay, không upload**. Yêu cầu của đề (§6 T1 tr.5, §11):
 - YouTube **unlisted**, tổng **≥ 6 phút** (được tách mỗi kịch bản 1 clip).
 - **Tool và resource monitor trong cùng khung hình.**
@@ -93,7 +95,7 @@ D:\KI7\tools\apache-jmeter-5.6.3\bin\jmeter.bat -n -t plans\23120229_Spike_20261
 
 **Lời gợi ý:**
 > "Em chạy soak 15 phút ở hai mức. Ở 150 người dùng, p95 tăng từ 26 lên 267 mili giây, nên không bền vững. Ở 100 người dùng, khoảng 273 request mỗi giây, p95 chỉ tăng từ 15 lên 26 mili giây. Theo tiêu chí tương đối 1,5 lần thì mức này vẫn chưa đạt, nhưng nếu so với ngưỡng tuyệt đối 50 mili giây thì vẫn đạt. Memory ceiling của backend là khoảng 119 MB."
-> [CHỜ SV: nói cách đọc mình chọn ở K7]
+> (không dùng)
 > "Em nghi nguyên nhân là API my-orders trả về toàn bộ đơn hàng, không phân trang, nên response to dần theo thời gian. Em đã báo issue số 45."
 
 ## 7. Task 2 và Task 3 (~50 s)
@@ -111,6 +113,6 @@ D:\KI7\tools\apache-jmeter-5.6.3\bin\jmeter.bat -n -t plans\23120229_Spike_20261
 
 ## Sau khi quay
 
-- Upload YouTube, chế độ **Unlisted**. Dán link vào `README.md` (`[CHỜ SV: link]`).
+- Upload YouTube, chế độ **Unlisted**. Dán link vào `README.md` (không dùng).
 - Commit các ảnh trong `evidence/runs/<plan>/`.
 - Thư mục `_tools/HW05/work/video/` là dữ liệu tạm, không nộp.

@@ -1,5 +1,7 @@
 # Human review — Task 3 (Continuous Performance Testing)
 
+> **Ghi chú P11:** cột đề xuất/kết luận của AI trong bảng là **đề xuất AI**. Sinh viên chỉ cần ghi *Chấp nhận* hoặc *Sửa: …* vào cột của sinh viên; AI không điền cột quyết định.
+
 **Sinh viên điền.** AI (chat B) chỉ tạo khung, không điền các cột của sinh viên.
 
 Nguồn cần đọc:

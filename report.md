@@ -9,7 +9,7 @@
 | Repo public | https://github.com/datkrb/23120229-HW05-Performance (chat A tạo và push 2026-12-01 theo yêu cầu SV; `.jtl` soak qua Git LFS) |
 | Công cụ | Apache JMeter 5.6.3 (non-GUI), Oracle Java 24.0.1, Claude Code (chat A điều phối, chat B thực hiện, subagent cho Task 2), PowerShell CIM / Task Manager (giám sát tài nguyên) |
 | Người soạn bản này | AI (Claude Code, chat B, `claude-opus-5-5`), bước P08. Sinh viên rà soát, sửa và chịu trách nhiệm |
-| Trạng thái review của sinh viên (2026-12-01) | **Đã duyệt:** checklist plan Load, Stress, Spike (`review/load|stress|spike-human-review.md`, commit `3c5aa05`); soak K5 (chạy thêm 100 VU) và K6 (Git LFS). **Chưa duyệt:** soak K1–K4, K7; Task 2 (`review/t2-human-review.md`); Task 3 (`review/t3-human-review.md`). Mọi chỗ phụ thuộc phần chưa duyệt được đánh dấu `[CHỜ SV: …]` |
+| Trạng thái review của sinh viên (2026-12-01) | **Đã duyệt:** checklist plan Load, Stress, Spike (`review/load|stress|spike-human-review.md`, commit `3c5aa05`); soak K5 (chạy thêm 100 VU) và K6 (Git LFS). **Chưa duyệt:** soak K1–K4, K7; Task 2 (`review/t2-human-review.md`); Task 3 (`review/t3-human-review.md`). Việc còn chờ sinh viên: `docs/pending-student.md`. Nội dung AI soạn thay theo yêu cầu sinh viên ("AI soạn, em duyệt") gắn nhãn [AI đề xuất — chờ SV xác nhận]. **Không nộp video — sinh viên quyết định 2026-12-01** (§11) |
 
 Bảng tra yêu cầu nộp: `submission-manifest.md`. Tóm tắt nhanh và self-assessment: `README.md`. AI Audit: `ai-audit.md`. AI Critique (bản nháp): `ai-critique.md`. Bug report: `bug-report.md`.
 
@@ -83,10 +83,10 @@ Quy trình theo S11.2 tr.26–30 (7 bước) và AIF tr.44 (AI soạn → ngư�
 | P03a | Stress: mô hình bậc + lockout probe | `ai-draft/stress/P03a-1-model.md`, `P03a-2-lockout.md`, `.ai-draft.jmx` | `design/stress.md`, `plans/23120229_Stress_20261130.jmx` | `stress-ai-review.md`; **SV đã duyệt** S1–S8 |
 | P03b | Spike: mô hình đỉnh + đo phục hồi | `ai-draft/spike/P03b-1-model.md`, `P03b-2-lockout.md`, `.ai-draft.jmx` | `design/spike.md`, `plans/23120229_Spike_20261130.jmx` | `spike-ai-review.md`, `stress-spike-ai-findings.md` G1–G3; **SV đã duyệt** P1–P8 |
 | P04 | 3 run chính thức | — | `results/23120229_{Load,Stress,Spike}_*` | Tóm tắt từng run `summary.md` |
-| P05–P05c | Soak 150 VU (AI chạy) + 100 VU (SV chạy) | `ai-draft/soak/P05-1-model.md`, `.ai-draft.jmx` | `design/soak.md`, `results/soak-threshold.md` | `soak-ai-findings.md` K-F1…K-F4; **SV đã quyết** K5, K6; [CHỜ SV: K1–K4, K7] |
+| P05–P05c | Soak 150 VU (AI chạy) + 100 VU (SV chạy) | `ai-draft/soak/P05-1-model.md`, `.ai-draft.jmx` | `design/soak.md`, `results/soak-threshold.md` | `soak-ai-findings.md` K-F1…K-F4; **SV đã quyết** K5, K6; K1–K4, K7 chờ SV duyệt (đề xuất AI có sẵn trong checklist) |
 | P05d–P05e | Đăng issue #44–#46 (chat A chạy lệnh đăng) | `docs/issue-bodies/BC-P04-*.md` | `docs/github-issues.md` | G4 (autolink `#n`) |
-| P06 | Task 2 (subagent ngữ cảnh trắng) | `analysis/ai-raw/` | `analysis/T2-*.md` | [CHỜ SV: `review/t2-human-review.md`] |
-| P07 | Task 3 CPT | `ai-draft/cpt/P07-1-proposal.md` | `design/continuous-perf-testing.md` | `cpt-ai-findings.md` H1–H7; [CHỜ SV: `review/t3-human-review.md`] |
+| P06 | Task 2 (subagent ngữ cảnh trắng) | `analysis/ai-raw/` | `analysis/T2-*.md` | Chờ SV duyệt `review/t2-human-review.md` |
+| P07 | Task 3 CPT | `ai-draft/cpt/P07-1-proposal.md` | `design/continuous-perf-testing.md` | `cpt-ai-findings.md` H1–H8; chờ SV duyệt `review/t3-human-review.md` |
 
 Mỗi bước có commit riêng (`git-log.txt`, đề §12).
 
@@ -255,7 +255,7 @@ Nguồn: `results/soak-threshold.md`, `results/23120229_Soak_20261201*/summary.m
 - trung vị p95 nửa sau ≤ 1.5 × nửa đầu,
 - req/s nửa sau ≥ 95% nửa đầu.
 
-[CHỜ SV: duyệt hoặc sửa định nghĩa K4 — `review/soak-human-review.md` K1–K4]
+[CHỜ SV: duyệt K1–K4 và chọn cách đọc K7 — `review/soak-human-review.md`]
 
 | Chỉ số (pha [120, 900) s) | Soak 100 VU (SV khởi chạy) | Soak 150 VU |
 |---|---|---|
@@ -278,7 +278,7 @@ Nguồn: `results/soak-threshold.md`, `results/23120229_Soak_20261201*/summary.m
   - **49.5 req/s ổn định 5 phút** (Load).
 - **Memory ceiling** (backend `node`): **119.45 MB** Private Bytes (150 VU), tăng +0.84 MB/phút. Chưa đủ dữ liệu để gọi là rò rỉ.
 - **Nút thắt:** CPU một core của backend; load generator không phải nút thắt (JVM ≤ 22% trung bình).
-- **Cách đọc khác (K7):** K4 là tiêu chí tương đối, nên nhạy khi p95 nhỏ. Nếu dùng ngưỡng tuyệt đối 50 ms của Load (#8), mức 100 VU **giữ p95 ≤ 32 ms suốt 15 phút ở 273 req/s**. AI trình bày cả hai cách đọc, không tự chọn. [CHỜ SV: chọn cách đọc kết luận endurance threshold — `review/soak-human-review.md` K7]
+- **Cách đọc khác (K7):** K4 là tiêu chí tương đối, nên nhạy khi p95 nhỏ. Nếu dùng ngưỡng tuyệt đối 50 ms của Load (#8), mức 100 VU **giữ p95 ≤ 32 ms suốt 15 phút ở 273 req/s**. AI trình bày cả hai cách đọc một cách trung tính, không tự chọn; sinh viên chọn ở K7.
 - **Ghi nhận dữ liệu:** p95 của mọi label tăng song song với số đơn tích lũy (~9 600 → ~39 600 ở 100 VU) và kích thước response `06 my-orders` (2.5 → 12.5 KB). Xem issue #45 và Task 2.
 
 ## 9. Task 2 — AI phân tích `.jtl` và tìm chỗ AI hiểu sai
@@ -304,7 +304,7 @@ Nguồn: `results/soak-threshold.md`, `results/23120229_Soak_20261201*/summary.m
 
 **SLO AI đề xuất:**
 - SLO 1, 2, 4, 5 khớp dữ liệu.
-- SLO 3 (độ ổn định soak ≤ 2×) **không khớp K4** (1.5×): theo K4, Soak100 không đạt (1.65×); theo ngưỡng của AI thì "đạt sát" (1.93×). K4 cũng chưa được SV duyệt. [CHỜ SV: chọn tiêu chí soak — `review/t2-human-review.md` mục C, F]
+- SLO 3 (độ ổn định soak ≤ 2×) **không khớp K4** (1.5×): theo K4, Soak100 không đạt (1.65×); theo ngưỡng của AI thì "đạt sát" (1.93×). K4 cũng chưa được SV duyệt; chọn tiêu chí soak ở `review/t2-human-review.md` mục F.
 
 **Đề xuất tối ưu** (`analysis/T2-optimizations.md`, 14 mục; kiểm theo mã thật `server.js`, `database.js`, `package.json`):
 
@@ -344,6 +344,7 @@ Body #44 đã được sửa để bỏ autolink `#n` (G4). Sự kiện cross-re
 - **Ảnh "tool + resource monitor cùng khung":** AI không chụp được Task Manager (chạy elevated). Chụp toàn màn hình bị tránh vì có thể lộ nội dung riêng tư. Đã có ảnh SV chụp cho soak 100 VU: `evidence/runs/23120229_Soak_20261201/soak100vu-tool-and-monitor-student-20261201-092654.png`. [CHỜ SV: chụp ảnh cùng khung cho Load/Stress/Spike vào `evidence/runs/<plan>/` — `evidence/runs/README.md`]
 - **Run soak 100 VU do SV khởi chạy:** lệnh của chat B bị bộ phân loại quyền của Claude Code chặn 2 lần (`results/_blocked/P05b-soak-100vu-blocked.md`). AI không lách; SV chạy script AI soạn.
 - **Gián đoạn phiên AI ở P04:** chạm giới hạn sử dụng lúc ~21:24 khi Stress đang chạy nền. Run không bị ảnh hưởng (exit 0, đủ mẫu monitor). Reset sau Stress làm sáng hôm sau, sau khi máy khởi động lại (`ai-log/execution/chat-b/P04-addendum-interruption.md`).
+- **Video: Không nộp video — sinh viên quyết định 2026-12-01.** Hệ quả: yêu cầu video demo ≥ 6 phút, có tool + resource monitor cùng khung và giọng sinh viên (§6 T1 tr.5; §11, TA kiểm), cùng video demo Agent Skill (§7), **chưa được đáp ứng**. Theo §17, thiếu tài liệu bắt buộc có thể bị 0 điểm. Không dùng lại video của bài khác. Kịch bản đã soạn được lưu trữ ở `demo/` (không dùng).
 - **Watcher S6** không chạy ở Stress (khởi động trước khi thư mục run tồn tại). Điều kiện dừng sớm được kiểm sau run từ `monitor-machine.csv`.
 - **Đạo đức dữ liệu — viết lại lịch sử git (P09):**
   - Demo Task 3 lưu danh sách tệp của PR công khai trên repo SUT. Các đường dẫn này chứa tên riêng của sinh viên khác (finding H8).
@@ -358,7 +359,7 @@ Body #44 đã được sửa để bỏ autolink `#n` (G4). Sự kiện cross-re
 - Load **ĐẠT 5/5** ở ~50 req/s.
 - Stress: max stable ≈ **546 req/s** (200 VU); gãy ở 400 VU (p95 883 ms); hỏng kiểu chậm dần, không lỗi; phục hồi đạt.
 - Spike: chịu đỉnh **~883 req/s** không rơi request, phục hồi trong cửa sổ 10 s đầu.
-- Soak: không mức nào ổn định 15 phút theo K4 [CHỜ SV: K4/K7]. Nguyên nhân nghi ngờ là chi phí `my-orders` tăng theo dữ liệu tích lũy (#45), kết hợp trần CPU một core.
+- Soak: không mức nào ổn định 15 phút theo K4 (cách đọc cuối cùng do SV chọn ở K4/K7). Nguyên nhân nghi ngờ là chi phí `my-orders` tăng theo dữ liệu tích lũy (#45), kết hợp trần CPU một core.
 
 **Task 3 (Disrupt, G9.6)** — chi tiết ở `design/continuous-perf-testing.md`, bản AI đầu `ai-draft/cpt/P07-1-proposal.md`, demo `evidence/cpt-demo/RESULTS.md`:
 
@@ -396,7 +397,23 @@ Flow chart PNG vẽ cùng nội dung với khối Mermaid trong `design/continuo
 
 ## 13. AI Critique
 
-Bản nháp 200–300 từ ở `ai-critique.md`. **Bản nháp do AI soạn; sinh viên phải tự viết lại/chỉnh và chịu trách nhiệm.** [CHỜ SV: viết lại AI Critique]
+Nguồn: `ai-critique.md` (281 từ, PDF `pdf/ai-critique.pdf`). **Soạn bởi AI (Claude Code, chat thực hiện) theo yêu cầu sinh viên ("AI soạn, em duyệt"); sinh viên duyệt và chịu trách nhiệm** — xác nhận ở đầu `ai-critique.md`. Khai báo trong `ai-audit.md`.
+
+**AI sai, thiên lệch hoặc thiếu ở đâu?**
+- *Plan Load:* bản đầu dùng Groovy `JsonSlurper` trên Java 24, nên mọi mẫu tìm kiếm thất bại. Một lỗi trong PostProcessor còn làm chết thread, khiến run trông như "0 lỗi" mà gần như không có tải.
+- *Chốt số trước khi đo:* pool 300 user nhỏ hơn đỉnh 500 VU; mức soak 150 VU suy ra từ một bậc Stress dài 45 giây; luật chọn commit để chạy cho 15/16 thay đổi RUN; sàn 5 ms của gate trùng đúng mức nhiễu giữa các run.
+- *Phân tích:* subagent tính số đúng 26/35 nhóm, nhưng vẫn nói "hàng đợi tăng không giới hạn" trong mô hình đóng chỉ có 300 VU, và hứa `NODE_ENV=production` nhanh hơn vài phần trăm.
+- *Thiên lệch:* AI ghi tiêu chí soak là "đã duyệt" khi sinh viên chưa điền.
+- *Thiếu sót về dữ liệu:* body issue #44 có `#n` nên tự liên kết sang issue khác, và lọt qua cả AI điều phối. Evidence của Task 3 chứa tên sinh viên khác, buộc phải viết lại lịch sử git.
+
+**Vì sao không bắt được?**
+- Đọc lướt không thấy hành vi của nền tảng: Groovy, pipe PowerShell, GitHub Markdown.
+- AI tin vào giả định của chính mình, nên không kiểm nếu không bị buộc chạy thật.
+- AI nhầm việc AI khác chấp nhận checkpoint với quyết định của con người.
+
+**Nguyên tắc rút ra:**
+- AI soạn và tính; người đặt mục tiêu và phán xét.
+- Mọi con số phải tái lập được từ raw `.jtl`, mọi plan phải chạy thử, và mọi thứ đăng công khai phải qua kiểm tự động, kể cả dữ liệu cá nhân của người khác.
 
 ## 14. Tham chiếu
 
@@ -409,3 +426,9 @@ Bản nháp 200–300 từ ở `ai-critique.md`. **Bản nháp do AI soạn; sin
 - Mã `eshop-sut/backend/server.js`, `database.js` (HEAD `85af3ba`).
 - Apache JMeter 5.6.3 User Manual (Thread Group, CSV Data Set, listeners, report generator `sample_filter`).
 - ISTQB Foundation Level Syllabus; Anthropic (2025) *Building Reliable AI Test Agents* (theo danh mục tham khảo của đề §16).
+
+## 15. Mandatory Disclosure (mẫu AI-02 §6)
+
+[AI đề xuất — chờ SV xác nhận] — bản ký ở `ai-audit.md`.
+
+> "Test plan JMeter, dữ liệu CSV, script phân tích, báo cáo, AI Audit và AI Critique này được sinh phiên bản đầu bởi Claude Code (claude-opus-5-5); tôi đã rà soát và quyết định các mục trong checklist human review (Load, Stress, Spike, soak K5–K6), quyết định đăng 3 issue, viết lại lịch sử git và không nộp video; tôi tự khởi chạy run soak 100 VU. AI Audit Report chi tiết đính kèm ở `ai-audit.md`. Tôi cam đoan không dùng AI để sinh bất kỳ artifact nào thuộc danh mục bị cấm."

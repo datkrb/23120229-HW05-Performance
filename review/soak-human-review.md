@@ -1,5 +1,7 @@
 # Soak — Checklist human review cho sinh viên (23120229)
 
+> **Ghi chú P11:** cột đề xuất/kết luận của AI trong bảng là **đề xuất AI**. Sinh viên chỉ cần ghi *Chấp nhận* hoặc *Sửa: …* vào cột của sinh viên; AI không điền cột quyết định.
+
 Lập bởi AI (Claude Code, chat B thực hiện) ngày 2026-12-01, bước P05. **Cột "Quyết định SV" và "Ghi chú SV" để trống cho sinh viên điền** — AI không điền thay. Sau khi sinh viên điền và commit, chat thực hiện áp dụng ở bước sau.
 
 ## Cần mở và kiểm gì

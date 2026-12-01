@@ -16,6 +16,19 @@ Báo cáo chính: `report.md` (PDF ở bước sau). AI Audit: `ai-audit.md`. AI
 
 [CHỜ SV: điền cột Self-Assessed Grade; tổng điểm dùng cho tên ZIP `23120229_HW05_AI_Performance_<grade>.zip`]
 
+### Gợi ý điểm của AI (chỉ để tham khảo — **không** phải điểm tự đánh giá; cột Self-Assessed ở trên vẫn để trống)
+
+| Tiêu chí | Tối đa | Gợi ý AI | Lý do |
+|---|---|---|---|
+| Load | 30 | 24 | Plan, tham số, CSV, assertion, listener, run, `.jtl`, dashboard, review của SV đầy đủ, ĐẠT 5/5. Trừ: không có video (§6 T1, §11); chưa có ảnh tool + monitor cùng khung cho Load |
+| Stress | 20 | 16 | Đủ bậc, điểm gãy, kiểu hỏng, phục hồi, lockout + reset, issue #46. Trừ: không video, chưa có ảnh cùng khung |
+| Spike | 20 | 16 | Đỉnh 883 req/s, recovery có số, 0 lỗi. Trừ: không video, chưa có ảnh cùng khung |
+| Task 2 | 10 | 9 | Subagent ngữ cảnh trắng, 35 nhóm claim có giá trị đúng từ `.jtl`, phân loại 14 đề xuất. Trừ: SV chưa duyệt checklist T2 |
+| Task 3 | 10 | 9 | Mô hình có demo trên dữ liệu thật, flow chart, trade-off có số. Trừ: khối Mermaid chưa kiểm bằng renderer; SV chưa duyệt T3 |
+| Agent Skill | 10 | 5 | Skill có script đã kiểm, tái dùng qua P02–P07. Trừ nặng: thiếu video demo end-to-end trên một nhóm endpoint (§7) |
+| **Tổng** | **100** | **79** | Rủi ro lớn hơn: §17 "missing any required document results in 0 points" — video là tài liệu bắt buộc theo §14 |
+
+
 ## Test summary
 
 **SUT:** EShop backend (Express + SQLite), `eshop-sut` HEAD `85af3ba`, `http://localhost:3000`, chạy cùng laptop với JMeter (hostname **LAPTOP-S2UJ5VI8**, Ryzen 5 5500U 6C/12T, 16 GB).
@@ -44,7 +57,7 @@ Raw `.jtl` và dashboard HTML ở `results/<plan>/`. Bằng chứng tài nguyên
   - **49.5 req/s ổn định 5 phút** (Load).
 - Theo ngưỡng tuyệt đối 50 ms, mức 100 VU giữ p95 ≤ 32 ms suốt 15 phút ở 273 req/s.
 - **Memory ceiling:** backend `node` **119.45 MB** Private Bytes (+0.84 MB/phút).
-- [CHỜ SV: chọn cách đọc K4/K7 — `review/soak-human-review.md`]
+- Cách đọc cuối cùng (K4 tương đối hay ngưỡng tuyệt đối) do sinh viên chọn ở `review/soak-human-review.md` K7; hai cách đọc trình bày trung tính ở `report.md` §8
 
 **Bug / performance issue:** **3**, đều đăng ở `datkrb/SUT_Issue` (`bug-report.md`):
 - [#44](https://github.com/datkrb/SUT_Issue/issues/44): lockout FR-02 (khóa sau 2 lần sai, 180 s).
@@ -58,8 +71,8 @@ Raw `.jtl` và dashboard HTML ở `results/<plan>/`. Bằng chứng tài nguyên
 **Agent Skill:** `skills/api-performance-testing-jmeter/`.
 
 **Link (sinh viên điền):**
-- Video demo kịch bản (YouTube unlisted, ≥ 6 phút): [CHỜ SV: link]
-- Video demo Agent Skill: [CHỜ SV: link]
+- Video demo kịch bản (YouTube unlisted, ≥ 6 phút): **Không nộp video — sinh viên quyết định 2026-12-01.** Yêu cầu §6 T1/§11 chưa đáp ứng (xem `report.md` §11)
+- Video demo Agent Skill: **Không nộp video — sinh viên quyết định 2026-12-01.** Yêu cầu demo §7 chưa đáp ứng
 - Repo GitHub public (plan + data): **https://github.com/datkrb/23120229-HW05-Performance** — chat A tạo và push ngày 2026-12-01 theo yêu cầu của sinh viên (kèm Git LFS cho 2 `.jtl` soak)
 
 ## Tái lập
