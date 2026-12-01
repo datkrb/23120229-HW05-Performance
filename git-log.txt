@@ -1,6 +1,81 @@
-# HW05 git log (git log --stat), 95 commit, HEAD fd98c3eec6963a80bf4ef08c66d34b742141e856
-# Xuất lúc 2026-12-01T14:48:31+07:00 bằng _tools/HW05/export_git_log.py
+# HW05 git log (git log --stat), 100 commit, HEAD a0aa36846fb8e00b2d4b52ede0b45ec7e8dc8557
+# Xuất lúc 2026-12-01T15:03:10+07:00 bằng _tools/HW05/export_git_log.py
 
+commit a0aa36846fb8e00b2d4b52ede0b45ec7e8dc8557
+Author: datkrb
+Date:   2026-12-01T15:03:09+07:00
+
+    docs(ai-log): P10 prompt, checkpoint and EXEC-P10-001
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/P10-prompt.txt    | 11 ++++
+ ai-log/execution/chat-b/checkpoint-P10.md | 35 ++++++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl  |  1 +
+ ai-log/execution/chat-b/prompt_log.md     | 94 +++++++++++++++++++++++++++++++
+ 4 files changed, 141 insertions(+)
+commit e90a2d129e319ed2c35d0e78a3fdf3e3fdc2dcb1
+Author: datkrb
+Date:   2026-12-01T15:02:50+07:00
+
+    docs(pdf): re-render after repo link (P10)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ pdf/README.pdf      | Bin 109519 -> 110201 bytes
+ pdf/ai-audit.pdf    | Bin 166034 -> 167347 bytes
+ pdf/ai-critique.pdf | Bin 105680 -> 105680 bytes
+ pdf/bug-report.pdf  | Bin 1175353 -> 1175353 bytes
+ pdf/report.pdf      | Bin 316696 -> 317421 bytes
+ 5 files changed, 0 insertions(+), 0 deletions(-)
+commit 67fa99b2fa24b0cf9dca7d6038eefea7c2d57358
+Author: datkrb
+Date:   2026-12-01T15:02:45+07:00
+
+    docs(repo): fill public repo link (created and pushed by chat A at student's request); public page screenshots
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ README.md                      |   2 +-
+ ai-audit.md                    |   2 +-
+ evidence/repo/lfs-1.png        | Bin 0 -> 75323 bytes
+ evidence/repo/lfs-2.png        | Bin 0 -> 76523 bytes
+ evidence/repo/repo-public.json |  29 +++++++++++++++++++++++++++++
+ evidence/repo/repo-public.png  | Bin 0 -> 470173 bytes
+ report.md                      |   1 +
+ submission-manifest.md         |   2 +-
+ user-handoff.md                |   2 +-
+ working-context.md             |   1 +
+ 10 files changed, 35 insertions(+), 4 deletions(-)
+commit c3aa4d0411dc523c12db3c628ca30dad8403ac8f
+Author: datkrb
+Date:   2026-12-01T14:57:41+07:00
+
+    docs(hw05): coordinator prompts P06-P09 and plan status (chat A)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ docs/prompt-plan.md                 | 14 +++++++++-----
+ docs/prompts/P06-AI-ANALYSIS.md     | 16 ++++++++++++++++
+ docs/prompts/P07-CPT.md             | 20 ++++++++++++++++++++
+ docs/prompts/P08-DOCS.md            | 18 ++++++++++++++++++
+ docs/prompts/P09-HISTORY-PDF-ZIP.md | 19 +++++++++++++++++++
+ 5 files changed, 82 insertions(+), 5 deletions(-)
+commit fbe88430e61a65d6bbe13f5db7956d11406f4449
+Author: datkrb
+Date:   2026-12-01T14:48:31+07:00
+
+    docs(git-log): regenerate (P09)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ git-log.txt | 31 +++++++++++++++++++++++++++++--
+ 1 file changed, 29 insertions(+), 2 deletions(-)
 commit fd98c3eec6963a80bf4ef08c66d34b742141e856
 Author: datkrb
 Date:   2026-12-01T14:48:30+07:00
