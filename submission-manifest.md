@@ -31,12 +31,12 @@ Student ID `23120229`. Công cụ: JMeter 5.6.3 (Java 24). Workflow duy nhất: 
 | R21 | Khai báo công cụ (JMeter, AI, resource monitor) trong AI Audit | §8 tr.6 | `ai-audit.md` | bắt buộc | **done (chờ SV ký)** — `ai-audit.md` mục Khai báo (Claude Code chat A/B/subagent, JMeter, Task Manager) |
 | R22 | AI Audit Report: mỗi tương tác có tên công cụ, ngày giờ, prompt, output | §9 tr.6–7 | `ai-audit.md` (+PDF) + AI log | bắt buộc | **done (chờ SV ký)** — `ai-audit.md` bảng 20 tương tác chat B (sinh từ `prompt_log.jsonl` bằng `_tools/HW05/make_audit_table.py`); PDF ở P09 |
 | R23 | AI Critique 200–300 từ (AI sai/thiên lệch/thiếu ở đâu, vì sao, nguyên tắc học được) | §10 tr.7 | `ai-critique.md` (+PDF) | bắt buộc | **bản nháp AI** — `ai-critique.md` (295 từ); [CHỜ SV: viết lại] |
-| R24 | Commit cho **mỗi bước** (mỗi plan, phân tích AI, đề xuất CPT…) + git log dạng text | §12 tr.7 | `git-log.txt` | bắt buộc | **done (tái tạo ở P09)** — commit mỗi bước; `git-log.txt` xuất bằng `_tools/HW05/export_git_log.py` |
-| R25 | Main report Markdown + PDF (báo cáo perf + critique) | §2 tr.2, §14 tr.8 | `report.md` + PDF | bắt buộc | **done (MD; PDF ở P09)** — `report.md`, có `[CHỜ SV]` ở phần chờ duyệt |
+| R24 | Commit cho **mỗi bước** (mỗi plan, phân tích AI, đề xuất CPT…) + git log dạng text | §12 tr.7 | `git-log.txt` | bắt buộc | **done (tái tạo ở P09 sau khi viết lại lịch sử)** — `git-log.txt`; hash cũ → mới: `docs/commit-hash-map.md` |
+| R25 | Main report Markdown + PDF (báo cáo perf + critique) | §2 tr.2, §14 tr.8 | `report.md` + PDF | bắt buộc | **done (bản xem trước)** — `report.md` + `pdf/report.pdf` (P09, `_tools/HW05/render_pdfs.py`); render lại sau khi SV điền `[CHỜ SV]` |
 | R26 | Link **public** GitHub repo (test plan + data) | §14 tr.8 | link | bắt buộc | **SV** — [CHỜ SV: tạo repo public + push kèm LFS, hoặc cho phép chat A]; xem `user-handoff.md` mục 4 trước khi push |
 | R27 | Ảnh resource monitor + hardware spec trong ZIP | §14 tr.8 | `evidence/` | bắt buộc | **partial** — hardware xong; ảnh cùng khung còn thiếu Load/Stress/Spike (R09) |
 | R28 | README.md: bảng tự đánh giá + test summary (kịch bản đã chạy, nhóm endpoint, ngưỡng endurance có số, số bug/perf issue, link video) | §14 tr.8 | `README.md` | bắt buộc | **done (chờ SV)** — `README.md`: bảng self-assessment (cột SV trống), test summary, tái lập; link video/repo `[CHỜ SV]` |
-| R29 | ZIP `23120229_HW05_AI_Performance_<000–100>.zip`, nộp Moodle | §14 tr.8 | ZIP | bắt buộc | todo (P09) — điểm tự đánh giá **SV** |
+| R29 | ZIP `23120229_HW05_AI_Performance_<000–100>.zip`, nộp Moodle | §14 tr.8 | ZIP | bắt buộc | **bản xem trước** (P09) — `_tools/HW05/package_submission.py --grade 000` → `_tools/HW05/work/p09-preview/` (1 ZIP ~17.6 MB ≤ 20 MB, 968 tệp, QA sạch); bản nộp: `--grade NNN --final` sau khi SV điền xong (script từ chối nếu còn `[CHỜ SV]`) |
 | R30 | Thiếu bất kỳ tài liệu bắt buộc → 0 điểm; không nộp trễ; chép (kể cả prompt) → 0 | §17 tr.9 | QA trước nộp | bắt buộc | in-progress — `user-handoff.md` liệt kê việc còn thiếu; QA cuối ở P09 |
 | R31 | Oral defense ngẫu nhiên 30%, 5–7 phút | §13 tr.7 | SV nắm được quy trình | thông tin | **SV** |
 
