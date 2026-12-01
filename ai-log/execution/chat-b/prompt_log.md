@@ -2554,3 +2554,182 @@ Cuối cùng là commit AI log và `git-log.txt`.
 
 ```
 
+
+## EXEC-P09-001
+
+```text
+{
+  "id": "EXEC-P09-001",
+  "chat_alias": "chat-b",
+  "thread_id": "same session as EXEC-P00-001 (id not exposed to B)",
+  "redactions": [],
+  "tool": "Claude Code desktop app (Code tab), execution chat B",
+  "model": "claude-opus-5-5 (Opus 5.5, per system environment)",
+  "occurred_at": "2026-12-01T14:36:00+07:00",
+  "timestamp_source": "observed",
+  "chat_role": "execution B (P09)",
+  "prompt_origin": "Composed by the coordinator AI (chat A, session local_187df611-...) and sent via SendMessage.",
+  "source": "Prompt: P09-prompt.txt (verbatim). Output: checkpoint-P09.md (verbatim checkpoint).",
+  "capture_status": "partial",
+  "missing": [
+    "occurred_at approximated from the first tool calls of the turn.",
+    "Full tool call/result transcript not exported."
+  ],
+  "artifact_paths": [
+    "HW05/docs/commit-hash-map.md",
+    "HW05/pdf/",
+    "_tools/HW05/p09_rewrite_history.py",
+    "_tools/HW05/p09_scan_names.py",
+    "_tools/HW05/render_pdfs.py",
+    "_tools/HW05/print_pdfs.js",
+    "_tools/HW05/package_submission.py",
+    "_tools/HW05/work/p09-history/backup-before-rewrite.bundle (outside repo)",
+    "_tools/HW05/work/p09-preview/ (outside repo)"
+  ],
+  "recorded_at": "2026-12-01T14:47:51+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Vai trò: Chat thực hiện. Tiếp tục HW05 (P09). A đã đối soát P08: **chấp nhận** (commit 525bade → 859165a): report/audit/critique-nháp/README/bug-report/git-log/kịch bản 2 video/handoff; 42 `[CHỜ SV]`; đính chính K4 và summary soak; phát hiện H8 (tên sinh viên khác trong đường dẫn PR công khai) và ẩn danh bản hiện tại — tốt.
+
+**Quyết định của sinh viên (chat A, 2026-12-01):** (1) H8: **viết lại lịch sử** repo `HW05/` trước lần push đầu để xóa tên khỏi commit cũ; (2) **làm P09 ngay** (PDF + ZIP bản xem trước) trong lúc SV điền các mục `[CHỜ SV]`.
+
+Phần 1 — viết lại lịch sử (repo **chưa từng push**):
+1. Sao lưu trước: `git bundle create` toàn bộ refs vào `_tools/HW05/work/p09-history/backup-before-rewrite.bundle` (ngoài repo, không đưa vào bài nộp) + ghi `git rev-parse` các ref, `git lfs ls-files -l`.
+2. Viết lại chỉ để thay nội dung chứa tên ở các tệp evidence CPT (vd `evidence/cpt-demo/upstream-prs.json`, `results.json`, và mọi tệp khác trong lịch sử có chứa các tên đó — xác định bằng tìm kiếm trên **mọi blob của mọi commit**, không chỉ HEAD) bằng **đúng** quy tắc ẩn danh của `anonymize_cpt_evidence.py`. Giữ nguyên: thứ tự commit, message, tác giả, **author/committer date** (không backdate/không đổi ngày), các tệp khác, con trỏ LFS (không smudge/không đổi đối tượng LFS). Công cụ: `git filter-repo` nếu có sẵn; nếu không, `git filter-branch --index-filter` hoặc fast-export/fast-import bằng script — không cài gói mới nếu chưa hỏi. Ghi lệnh chính xác.
+3. Kiểm sau khi viết lại: (a) không blob nào trong mọi commit còn tên (in số lần khớp = 0, không in tên ra log/tài liệu); (b) cây HEAD mới giống hệt HEAD cũ (diff rỗng, trừ khi HEAD cũ còn tên); (c) `git lfs fsck` OK, `git lfs ls-files` khớp danh sách cũ; (d) số commit, message, tác giả, ngày từng commit khớp bản cũ (so bảng); (e) xóa ref sao lưu nội bộ của filter (vd `refs/original/`), `reflog expire` + `gc` chỉ sau khi (a)–(d) đạt — bundle ngoài repo vẫn giữ để khôi phục nếu cần.
+4. Tạo `docs/commit-hash-map.md` (hash cũ → hash mới, message) để truy vết, vì AI log nguyên văn, prompt-plan, report… đang dẫn hash cũ. **Không sửa nội dung nguyên văn của AI log**; nếu chính AI log/snapshot nguyên văn có chứa tên thì thay phần đó bằng nhãn redaction rõ ràng (vd `[REDACTED: tên sinh viên khác]`) và ghi lý do theo quy tắc redaction của skill — báo trong checkpoint. Tài liệu không nguyên văn (report, manifest, working-context, README, audit, git-log) cập nhật hash mới hoặc thêm chú thích dẫn tới bảng map.
+5. Ghi sự kiện viết lại lịch sử vào report (mục giới hạn/đạo đức dữ liệu), H8, ai-audit, working-context; tái tạo `git-log.txt`.
+
+Phần 2 — P09 PDF + ZIP (bản xem trước):
+6. Script render PDF `_tools/HW05/render_pdfs.py` (tái dùng `_tools/HW04/render_pdfs.py` nếu hợp): `report.md`, `ai-audit.md`, `ai-critique.md` (+ README/bug-report nếu đề §14 cần) → `HW05/pdf/`; ảnh nhúng hiển thị, bảng không tràn trang, Mermaid: dùng PNG đã có. Xem từng trang (render PNG preview) và sửa lỗi bố cục; ghi QA.
+7. Script đóng gói `_tools/HW05/package_submission.py --grade NNN` (tái dùng HW04): theo đúng danh sách §14 (main report MD+PDF, link repo, 3 plan theo quy ước tên (+ soak plan), 3 `.jtl` raw + 3 HTML report (+ soak), ảnh resource/hardware, link video, critique + audit MD+PDF, git-log.txt, bug report + ảnh issue, README, skill + tài liệu hỗ trợ, CSV data). Tên `23120229_HW05_AI_Performance_<grade>.zip`. Ràng buộc Moodle trong `___2026.Homework.Policies.md` (≤ 20 tệp, ≤ 20 MB/tệp — đọc lại bản gốc): nếu vượt thì tách ZIP con hợp lý (vd ZIP results) và ghi rõ; `.jtl` lấy **nội dung thật** (smudge LFS), không phải con trỏ. Loại trừ `_tools`, backup bundle, DB, cache, `ai-draft`? (giữ `ai-draft/` nếu là bằng chứng AI-first — đề xuất và ghi lý do). Kiểm không có token/mật khẩu thật/tên người khác trong gói (quét).
+8. Chạy thử với điểm tạm (vd `--grade 000`) ra **bản xem trước** ở `_tools/HW05/work/p09-preview/` (không phải bản nộp, không đặt trong `HW05-submission/`); báo kích thước, số tệp, danh sách `[CHỜ SV]` còn lại trong gói. Bản nộp thật chỉ tạo khi SV điền xong và chọn điểm.
+
+Không push, không tạo repo GitHub, không upload.
+AI log: ID `EXEC-P09-…`; prompt do AI điều phối (chat A) soạn và gửi bằng SendMessage.
+Checkpoint: (1) lệnh viết lại + kết quả kiểm (a)–(e) (chỉ số đếm, không in tên), đường dẫn bundle, bảng map, có redaction AI log hay không; (2) PDF tạo được + QA, cấu trúc ZIP xem trước (số tệp, kích thước từng tệp), các `[CHỜ SV]` còn lại, lệnh tạo bản nộp cuối; log ID; commit. Dừng sau P09.
+
+```
+
+
+### AI output (verbatim)
+
+````text
+## Checkpoint P09 — viết lại lịch sử (H8), PDF, ZIP xem trước
+
+### (1) Viết lại lịch sử repo `HW05` (sinh viên quyết định; repo chưa từng push)
+
+**Sao lưu** (ngoài repo, không nộp) ở `_tools/HW05/work/p09-history/`:
+- `backup-before-rewrite.bundle` (`git bundle create … --all`, verify OK, 7.7 MB);
+- `refs-before.txt` (`refs/heads/main 859165a…`);
+- `lfs-before.txt` (`git lfs ls-files -l`).
+- Bundle **không chứa đối tượng LFS**. Các đối tượng này không bị đụng tới, vẫn nằm ở `.git/lfs/objects`.
+
+**Tìm blob chứa tên** trên **mọi blob của mọi commit** (`git rev-list --objects --all` + `git cat-file --batch`), bằng `_tools/HW05/p09_scan_names.py`. Script chỉ in đường dẫn và số lần khớp, không in tên.
+- Mẫu ban đầu bắt cả chữ tiếng Việt không dấu (ví dụ "chuyển") và byte ngẫu nhiên trong PNG, nên đã thu hẹp về token tên trong đường dẫn PR cộng với 228 đường dẫn thô.
+- Kết quả: **3 blob**:
+  - `evidence/cpt-demo/upstream-prs.json` (bản thô ở P07);
+  - `evidence/cpt-demo/results.json` (bản thô ở P07);
+  - `evidence/cpt-demo/scripts/anonymize_cpt_evidence.py` (chứa token tên trong regex).
+- Commit message và tên tệp: 0 khớp.
+
+**Công cụ và lệnh:**
+- Không có `git filter-repo`.
+- `filter-branch` không dùng được vì working tree có thay đổi chưa commit của chat A, mà P09 không cho stash. Vì vậy dùng fast-export/fast-import qua `_tools/HW05/p09_rewrite_history.py`:
+  1. `git -C HW05 fast-export --all --show-original-ids --signed-tags=strip`
+  2. Thay nội dung 3 blob theo `original-oid`. Hai tệp JSON dùng `walk()` của `anonymize_cpt_evidence.py`. Script được thay bằng bản mới: đọc token tên từ tệp cục bộ ngoài repo; kiểm `anon()` của bản mới khác bản cũ trên 551 đường dẫn: 0.
+  3. `git init --bare rewritten.git && git -C rewritten.git fast-import --quiet`
+  4. `git fetch rewritten.git main:refs/rewrite/main`
+  5. `git update-ref refs/original/main <cũ>`, rồi `git update-ref refs/heads/main 7c2c5d7 859165a`
+  6. Chép script mới vào working tree và `git add` đúng tệp đó (index khớp HEAD mới; không chạm tệp của chat A).
+
+**Kết quả kiểm:**
+
+| Mục | Kết quả |
+|---|---|
+| (a) Blob còn tên | Quét repo tạm rồi repo thật sau gc: **0** khớp (1016 blob có đường dẫn) |
+| (b) Cây HEAD mới so với cũ | Chỉ khác `evidence/cpt-demo/scripts/anonymize_cpt_evidence.py` (HEAD cũ còn tên); con trỏ `.jtl` soak cùng blob |
+| (c) LFS | `git lfs fsck` OK; `git lfs ls-files -l` khớp danh sách cũ |
+| (d) Commit | 88/88; tác giả, email, author date, committer date, message khớp 88/88; 70 commit trước `29d55a0` giữ nguyên hash; 18 commit đổi hash |
+| (e) Dọn dẹp | Xóa `refs/original/main`, `refs/rewrite/main`; `git reflog expire --expire=now --all`; `git gc --prune=now`. 0 object rác; blob cũ `5240792…` và script cũ `c0a2829…` không còn. Đã xóa stream export và repo tạm (chứa bản thô); **chỉ giữ bundle** |
+
+**Bảng map:** `docs/commit-hash-map.md`, 18 dòng cũ → mới, ví dụ `29d55a0 → 0590080`, `859165a → 7c2c5d7`.
+
+**Redaction AI log:** **không cần**. Quét mọi blob, kể cả `ai-log/` và `analysis/ai-raw/`, cho 0 khớp. AI log nguyên văn không bị sửa.
+
+**Tài liệu cập nhật** (commit `efa5d2d`):
+- `review/cpt-ai-findings.md` H8;
+- `report.md` §11 (đạo đức dữ liệu);
+- `ai-audit.md` (AI-05 mục 2);
+- `user-handoff.md` mục 4 (xong);
+- `working-context.md`;
+- `docs/commit-hash-map.md`.
+
+`docs/prompt-plan.md` (tệp của chat A, chưa commit) còn hash cũ, nên tôi không sửa.
+
+### (2) PDF + ZIP xem trước
+
+**PDF** (`_tools/HW05/render_pdfs.py` + `print_pdfs.js`, Chromium headless qua Playwright của HW04) → `HW05/pdf/`:
+
+| PDF | Trang | Ghi chú |
+|---|---|---|
+| `report.pdf` | 11 | Có flow chart PNG |
+| `ai-audit.pdf` | 6 | |
+| `ai-critique.pdf` | 1 | |
+| `bug-report.pdf` | 7 | Phụ lục 4 ảnh trang issue, gồm #44 trước/sau khi sửa |
+| `README.pdf` | 2 | |
+
+- QA: 0 ký tự lỗi; 0 trang có chữ vượt lề phải; ảnh nhúng tải được (0 ảnh hỏng); link tương đối 0 hỏng.
+- Đã xem preview từng trang của report, trang bảng audit và trang bug report. Bảng audit 9 cột ban đầu bị ngắt dòng ở ID/Verdict → rút gọn cột (công cụ, giờ, tên tệp) + CSS `nowrap` → đọc được.
+- Footer ghi "BẢN XEM TRƯỚC — còn N mục [CHỜ SV]".
+- Bảng audit tái tạo: **21 hàng** (thêm EXEC-P08): VALID 5, INVALID 0, INCOMPLETE 16.
+
+**ZIP xem trước** (`python _tools/HW05/package_submission.py --grade 0 --no-render`) → `_tools/HW05/work/p09-preview/`:
+
+- Tệp: `23120229_HW05_AI_Performance_000.zip` (**17.56 MB ≤ 20 MB, 1 tệp upload**, 968 thành viên), `SHA256SUMS.txt`, `.contents.txt`, `package-qa.json`.
+- Nội dung (kích thước nén):
+
+  | Thành phần | Kích thước nén |
+  |---|---|
+  | `results/` 5 run (`.jtl` thật + HTML report + monitor CSV) | 1.18 / 2.82 / 1.66 / 4.12 / 3.09 MB |
+  | `evidence/` | 1.87 MB |
+  | `pdf/` | 1.59 MB |
+  | `ai-log/` | 0.21 MB |
+  | `ai-draft/` | 0.05 MB |
+  | Còn lại: plans, data, design, analysis, review, skills, demo, docs, tài liệu gốc | phần nhỏ |
+
+- **Giữ** `ai-draft/`: là bằng chứng AI-first, gồm bản AI đầu nguyên văn để so với bản cuối, phục vụ yêu cầu đề §6 T1 "report what the AI got wrong".
+- **Loại** `_tools/`, bundle, DB, cache; `jmeter.log` ở gốc vốn đã bị `.gitignore`.
+- **QA:**
+  - 0 link gãy (31 link); 0 bí mật; 0 chuỗi giống JWT; 0 email cá nhân (đã bỏ qua metadata thư viện JS do dashboard JMeter tự đóng gói); 0 tên sinh viên khác; 0 `.jtl` là con trỏ LFS.
+  - `[CHỜ SV]` còn **43** trong 6 tài liệu nộp: `report.md` 13 (1 là ví dụ ở bảng đầu), `ai-audit.md` 20, `README.md` 5, `ai-critique.md` 1, hai kịch bản video 2 + 2.
+- **Lệnh tạo bản nộp cuối** (sau khi SV điền xong và chọn điểm; script **từ chối** nếu còn `[CHỜ SV]` trong tài liệu nộp):
+
+  ```
+  python _tools/HW05/package_submission.py --grade NNN --final
+  ```
+
+  → `D:/KI7/testing/HW05-submission/`. Trước đó: chạy lại `python -I -X utf8 _tools/HW05/fill_audit_table.py` (thêm hàng P09) và `python -I -X utf8 _tools/HW05/export_git_log.py`.
+
+**Log:** EXEC-P09-001.
+
+**Commit:**
+
+| Commit | Nội dung |
+|---|---|
+| `efa5d2d` | Ghi nhận viết lại lịch sử |
+| `ca5921a` | PDF |
+| `e61b35d` | Audit + PDF |
+| `9f395a5` | Manifest |
+
+Cuối cùng là commit log và `git-log.txt`.
+
+Không push, không tạo repo, không upload.
+
+````
+
