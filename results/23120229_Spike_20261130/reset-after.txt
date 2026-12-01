@@ -1,0 +1,4 @@
+﻿2026-12-01T08:05:02.4409929+07:00 | 1. Tiến trình JMeter đang chạy: 0
+2026-12-01T08:05:05.9333710+07:00 | 2. stop.ps1 xong; cổng 3000 LISTEN: False
+2026-12-01T08:05:13.9874569+07:00 | 3. start.ps1 xong; backend PID 7156 khởi động lúc 2026-12-01T08:05:08.2911826+07:00
+2026-12-01T08:05:14.0677482+07:00 | 4. GET /api/products -> 5 sản phẩm (kỳ vọng 5 sau seed)

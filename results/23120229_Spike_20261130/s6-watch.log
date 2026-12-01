@@ -1,0 +1,2 @@
+2026-12-01T07:59:08+07:00 | start watch D:\KI7\testing\HW05\results\23120229_Spike_20261130, max 500 s; thresholds CPU>=95% x30 samples, RAM<1000 MB, summary+ Err>=50%
+2026-12-01T08:04:54+07:00 | end watch after 69 checks; triggered: không
