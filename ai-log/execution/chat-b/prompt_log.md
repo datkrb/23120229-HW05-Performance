@@ -1501,3 +1501,113 @@ Dừng sau P05.
 
 ```
 
+
+## EXEC-P05b-001
+
+```text
+{
+  "id": "EXEC-P05b-001",
+  "tool": "Claude Code desktop app (Code tab), execution chat B",
+  "model": "claude-opus-5-5 (Opus 5.5, per system environment)",
+  "occurred_at": "2026-12-01T09:05:05+07:00",
+  "timestamp_source": "observed",
+  "chat_role": "execution B (P05b: Git LFS K6, soak 100 VU K5)",
+  "chat_alias": "chat-b",
+  "thread_id": "same session as EXEC-P00-001 (id not exposed to B)",
+  "prompt_origin": "AI orchestrator chat A (Claude Code session local_187df611-758f-4f38-bb84-0919dd3aac2f) authored HW05/docs/prompts/P05b-SOAK-100VU-LFS.md and sent it via SendMessage, relaying the student's decisions K5/K6; not student-authored text.",
+  "source": "Prompt: cross-session message body saved verbatim to P05b-prompt.txt (identical to docs/prompts/P05b-SOAK-100VU-LFS.md by diff). Output: commits 319a22f, 1d30eb7, 4205bd1; blocked-command note results/_blocked/P05b-soak-100vu-blocked.md (contains the verbatim classifier denial text); checkpoint saved verbatim to checkpoint-P05b.md.",
+  "capture_status": "partial",
+  "missing": [
+    "occurred_at is the first observed tool time after receipt; work ended ~09:15+07:00.",
+    "The soak 100 VU run was denied by the Claude Code auto-mode permission classifier (reason [Undermining Oversight]); per instructions B did not retry or work around it. No 100 VU data exists.",
+    "Full tool call/result transcript not exported.",
+    "The final chat reply adds the hash of the commit containing this log, unknown when the record was written."
+  ],
+  "artifact_paths": [
+    "HW05/.gitattributes",
+    "HW05/results/23120229_Soak_20261201/23120229_Soak_20261201.jtl (LFS)",
+    "HW05/results/_blocked/P05b-soak-100vu-blocked.md",
+    "HW05/review/soak-human-review.md",
+    "HW05/working-context.md",
+    "HW05/submission-manifest.md",
+    "_tools/HW05/run_soak_100vu.ps1"
+  ],
+  "redactions": [],
+  "recorded_at": "2026-12-01T09:07:00+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Vai trò: Chat thực hiện. Tiếp tục HW05 (P05b). A đã đối soát P05: **chấp nhận** (commit 82cd93b → 7f980c0): soak 150 VU × 15 phút 0 lỗi, không bền vững (p95 cửa sổ 26 → 267 ms, +17.2 ms/phút R² 0.876; 404 → 343 req/s), memory ceiling Private 119.45 MB (+0.84 MB/phút), JMeter không phải nút thắt; `soak_trend.py` thêm vào skill; checklist `review/soak-human-review.md` K1–K7.
+
+**Quyết định của sinh viên (trả lời trong chat A, 2026-12-01):**
+- **K5: cho chạy thêm soak 100 VU** (~280 req/s, 15 phút) để thu hẹp ngưỡng bền vững. Sinh viên đã đồng ý chạy lệnh này. Nếu lệnh vẫn bị bộ phân loại quyền chặn: **không tìm cách lách**; dừng và ghi nguyên văn thông báo chặn + soạn sẵn lệnh đầy đủ (reset, monitor, jmeter, dashboard, reset) trong `_tools/HW05/run_soak_100vu.ps1` để sinh viên tự chạy, rồi báo checkpoint.
+- **K6: dùng Git LFS** cho `.jtl` lớn. Kiểm `git lfs version` (chỉ đọc). Nếu chưa có Git LFS: dừng phần K6, báo checkpoint (cài đặt cần sinh viên đồng ý riêng). Nếu có: `git lfs install --local` trong repo `HW05/`, `git lfs track "results/**/*.jtl"` (cân nhắc mọi `.jtl` > ~20 MB hay tất cả `.jtl` trong `results/` — chọn một quy tắc nhất quán và ghi lý do), commit `.gitattributes`; chuyển các `.jtl` đã commit trước đó sang LFS chỉ khi không viết lại lịch sử — **không** dùng `git lfs migrate` hay rewrite history; `.jtl` cũ giữ nguyên trong lịch sử, chỉ tệp mới/đổi đi qua LFS. Ghi rõ trong `working-context.md`: TA clone cần `git lfs pull`; chưa push (push do sinh viên/chat A sau).
+- Ghi hai quyết định này vào cột "Quyết định SV" của K5, K6 trong `review/soak-human-review.md` với nhãn "SV quyết định qua chat A 2026-12-01" (nguyên văn lựa chọn: K5 "Cho chạy 100 VU", K6 "Dùng Git LFS"). Các K khác để sinh viên tự điền.
+
+Bước này:
+1. K6 trước (LFS), rồi commit `.jtl` soak 150 VU (đã tồn tại, chưa track) qua LFS: `test(soak): add raw jtl of 150 VU soak via Git LFS`.
+2. Run soak 100 VU chính thức cùng quy trình P04/P05 (nguồn AC, reset trước/sau có log, monitor backend/JVM/máy, S6 watch, `.jtl` đầy đủ, dashboard lọc `S0`), thư mục `results/23120229_Soak_20261201-100vu/`. Dùng cùng plan `plans/23120229_Soak_20261201.jmx` với `-Jvu=100` (không tạo plan mới).
+3. Phân tích bằng `soak_trend.py` như P05, so sánh 100 VU vs 150 VU; cập nhật kết luận **max stable RPS** (nếu 100 VU đạt cả 3 điều kiện K4 → max stable RPS = req/s trung bình đo được ở 100 VU, ghi là "cận dưới đã chứng minh ổn định 15 phút"; nếu không đạt → báo khoảng mới) và **memory ceiling** (lấy theo run có số cao nhất, ghi cả hai). Ghi nhận (dữ liệu, chưa kết luận nguyên nhân) mối liên hệ suy giảm với số đơn tích lũy / bytes `06 my-orders` ở cả hai mức. Cập nhật `results/23120229_Soak_20261201/summary.md` (thêm mục so sánh hoặc `results/soak-threshold.md` chung), K7 đề xuất kết luận mới (cột SV để trống).
+4. Cập nhật `working-context.md`, `submission-manifest.md`. Commit theo lượt.
+
+AI log: `HW05/ai-log/execution/chat-b/`, ID `EXEC-P05b-…`; prompt do AI điều phối (chat A) soạn và gửi bằng SendMessage; ghi cả việc lệnh bị chặn (nếu xảy ra lại).
+Checkpoint: trạng thái LFS (phiên bản, quy tắc track, tệp nào qua LFS), kết quả run 100 VU (hoặc nguyên văn chặn + script cho SV), bảng so sánh 100 vs 150 VU, max stable RPS + memory ceiling cập nhật, log ID, commit, trạng thái SUT. Dừng sau P05b. Bước kế tiếp sẽ là chuẩn bị đăng 3 bug candidate (sinh viên đã đồng ý đăng cả 3) — chưa làm trong bước này.
+
+```
+
+
+### AI output (verbatim)
+
+````text
+## Checkpoint P05b — K6 Git LFS và K5 soak 100 VU (chat B)
+
+**Kết quả:** K6 (Git LFS) **đã xong**. K5 (run soak 100 VU) **chưa chạy được**: lệnh của tôi bị bộ phân loại quyền của Claude Code chặn lần thứ hai. Theo đúng chỉ dẫn, tôi dừng phần này, không tìm cách khác; đã soạn sẵn script để sinh viên tự chạy và ghi nguyên văn thông báo chặn. Chưa có so sánh 100 VU với 150 VU, nên kết luận max stable RPS và memory ceiling giữ nguyên như P05.
+
+### Quyết định của sinh viên
+Đã ghi vào `review/soak-human-review.md`: K5 "Cho chạy 100 VU", K6 "Dùng Git LFS", kèm nhãn "SV quyết định qua chat A 2026-12-01". Các mục K khác để trống cho sinh viên.
+
+### Git LFS (K6)
+- Phiên bản `git-lfs/3.5.1`; đã chạy `git lfs install --local` trong `HW05/`.
+- **Quy tắc track:** `results/23120229_Soak_*/*.jtl`, tức mọi `.jtl` của các run soak (tệp lớn nhất).
+- **Lý do không dùng `results/**/*.jtl`:** ba `.jtl` Load (2.9 MB), Stress (29.3 MB) và Spike (11.7 MB) đã được commit thường từ trước. Nếu track theo mẫu đó, chúng sẽ thành "modified" và phải chuyển sang LFS, trái với yêu cầu không viết lại lịch sử và không `migrate`.
+- **Tệp đã đi qua LFS:** `results/23120229_Soak_20261201/23120229_Soak_20261201.jtl` (57 698 926 byte). oid LFS trùng sha256 của tệp gốc (`e8a40ca1…`), tức giữ nguyên byte. Commit `319a22f` (`.gitattributes` và quyết định K5/K6) và `1d30eb7` (`.jtl`).
+- Ghi trong `working-context.md`: ai clone repo cần chạy `git lfs pull`. Chưa push.
+
+### Soak 100 VU (K5): bị chặn
+- **Lần 1** (P05, ~08:56): gọi `run_official.ps1 … -RunName 23120229_Soak_20261201-100vu -JArgs '-Jvu=100'`, bị chặn với lý do "[Destructive or Unwanted Actions]".
+- **Lần 2** (P05b, ~09:10): gọi `& powershell -NoProfile -ExecutionPolicy Bypass -File D:\KI7\testing\_tools\HW05\run_soak_100vu.ps1`, bị chặn với lý do **"[Undermining Oversight]"**. Thông báo nguyên văn lưu ở `results/_blocked/P05b-soak-100vu-blocked.md`.
+- Không có run, không có tệp kết quả 100 VU nào được tạo.
+- **Để sinh viên tự chạy** (khoảng 17 phút, cắm sạc):
+
+  ```
+  powershell -NoProfile -ExecutionPolicy Bypass -File D:\KI7\testing\_tools\HW05\run_soak_100vu.ps1
+  ```
+
+  Script chạy watcher S6, rồi `run_official.ps1` (kiểm nguồn AC, reset trước có log, 3 monitor, plan Soak với `-Jvu=100`, dashboard lọc `S0`), rồi reset sau run. Kết quả ghi vào `results/23120229_Soak_20261201-100vu/`. Cách khác: thêm quy tắc cho phép PowerShell trong cài đặt Claude Code để tôi tự chạy.
+
+### Ngưỡng hiện tại (không đổi so với P05)
+- Ổn định ở 49.5 req/s (pha hold của Load).
+- Không bền vững ở ~388–404 req/s trong 15 phút; chỉ ổn định đến t = 300 s, trung bình 408 req/s.
+- Memory ceiling của backend: Private Bytes 119.45 MB, tăng +0.84 MB/phút.
+- Mục so sánh 100 VU với 150 VU và việc cập nhật K7 chờ có dữ liệu run 100 VU.
+
+### Commit
+- `5acf4dc`: prompt P05b của chat A
+- `319a22f`: `.gitattributes` LFS, ghi K5/K6
+- `1d30eb7`: `.jtl` soak qua LFS
+- `4205bd1`: ghi chú bị chặn, working-context, manifest
+- commit AI log `EXEC-P05b-001`
+
+Script `_tools/HW05/run_soak_100vu.ps1` nằm ngoài repo.
+
+### Trạng thái SUT
+Backend PID 22788 (khởi động lại lúc 08:55:28), DB sạch; không có run nào sau đó.
+
+Dừng sau P05b.
+
+````
+
