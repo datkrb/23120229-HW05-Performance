@@ -6,6 +6,7 @@
 | Môn | CS423 / CSC13003 — Kiểm chứng Phần mềm |
 | Bài | HW05 — Performance Testing (đề `2026.HW05.Performance Testing_En (1).pdf`) |
 | Thời gian làm | 2026-11-30 → 2026-12-01, Asia/Saigon (+07:00) |
+| Repo public | https://github.com/datkrb/23120229-HW05-Performance (chat A tạo và push 2026-12-01 theo yêu cầu SV; `.jtl` soak qua Git LFS) |
 | Công cụ | Apache JMeter 5.6.3 (non-GUI), Oracle Java 24.0.1, Claude Code (chat A điều phối, chat B thực hiện, subagent cho Task 2), PowerShell CIM / Task Manager (giám sát tài nguyên) |
 | Người soạn bản này | AI (Claude Code, chat B, `claude-opus-5-5`), bước P08. Sinh viên rà soát, sửa và chịu trách nhiệm |
 | Trạng thái review của sinh viên (2026-12-01) | **Đã duyệt:** checklist plan Load, Stress, Spike (`review/load|stress|spike-human-review.md`, commit `3c5aa05`); soak K5 (chạy thêm 100 VU) và K6 (Git LFS). **Chưa duyệt:** soak K1–K4, K7; Task 2 (`review/t2-human-review.md`); Task 3 (`review/t3-human-review.md`). Mọi chỗ phụ thuộc phần chưa duyệt được đánh dấu `[CHỜ SV: …]` |

@@ -27,7 +27,7 @@
 
 | Công cụ | Vai trò | Model |
 |---|---|---|
-| Claude Code, desktop app — **chat A** (AI điều phối) | Phân tích đề, **soạn và gửi prompt** từng bước (P00–P08) cho chat B qua SendMessage, đối soát checkpoint, chạy lệnh đăng issue khi sinh viên đồng ý. Tài liệu điều phối ở `docs/` (`docs/prompts/P0x-*.md`, `docs/prompt-plan.md`, `docs/assignment-analysis.md`). **Không phải AI log**; theo quy ước hai chat, chat A không có AI log riêng | không ghi nhận trong artifact của chat B |
+| Claude Code, desktop app — **chat A** (AI điều phối) | Phân tích đề, **soạn và gửi prompt** từng bước (P00–P10) cho chat B qua SendMessage, đối soát checkpoint, chạy lệnh đăng issue khi sinh viên đồng ý, **tạo repo public https://github.com/datkrb/23120229-HW05-Performance và push** (2026-12-01, theo yêu cầu "Bạn tạo và push" của sinh viên). Tài liệu điều phối ở `docs/` (`docs/prompts/P0x-*.md`, `docs/prompt-plan.md`, `docs/assignment-analysis.md`). **Không phải AI log**; theo quy ước hai chat, chat A không có AI log riêng | không ghi nhận trong artifact của chat B |
 | Claude Code, desktop app — **chat B** (thực hiện, lập báo cáo này) | Thực hiện mọi bước kỹ thuật và tài liệu; tự ghi AI log | `claude-opus-5-5` (Opus 5.5, theo thông tin môi trường của phiên) |
 | Claude Code **subagent** `general-purpose` (Agent tool, ngữ cảnh trắng, chat B gọi) | Task 2: phân tích `.jtl` + SLO (T2-1), đề xuất tối ưu (T2-2, cùng subagent) | cùng model với phiên cha; công cụ không báo riêng |
 | Apache JMeter 5.6.3, Java 24.0.1, Python 3.11, PowerShell 5.1, Playwright (headless) | Công cụ chạy tải, tính số liệu, giám sát, chụp trang/ảnh. **Không phải AI** | — |

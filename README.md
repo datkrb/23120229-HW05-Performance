@@ -60,7 +60,7 @@ Raw `.jtl` và dashboard HTML ở `results/<plan>/`. Bằng chứng tài nguyên
 **Link (sinh viên điền):**
 - Video demo kịch bản (YouTube unlisted, ≥ 6 phút): [CHỜ SV: link]
 - Video demo Agent Skill: [CHỜ SV: link]
-- Repo GitHub public (plan + data): [CHỜ SV: link]
+- Repo GitHub public (plan + data): **https://github.com/datkrb/23120229-HW05-Performance** — chat A tạo và push ngày 2026-12-01 theo yêu cầu của sinh viên (kèm Git LFS cho 2 `.jtl` soak)
 
 ## Tái lập
 

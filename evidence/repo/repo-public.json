@@ -1,0 +1,29 @@
+{
+  "taken_at": "2026-12-01T15:02:14+07:00",
+  "mode": "headless chromium, not logged in, read-only GET",
+  "repo": "https://github.com/datkrb/23120229-HW05-Performance",
+  "shots": [
+    {
+      "file": "repo-public.png",
+      "url": "https://github.com/datkrb/23120229-HW05-Performance",
+      "status": 200,
+      "public_label": true,
+      "has_readme": true,
+      "title": "GitHub - datkrb/23120229-HW05-Performance: HW05 Performance Testing (JMeter) - EShop SUT - 23120229 · GitHub"
+    },
+    {
+      "file": "lfs-1.png",
+      "url": "https://github.com/datkrb/23120229-HW05-Performance/blob/main/results/23120229_Soak_20261201/23120229_Soak_20261201.jtl",
+      "status": 200,
+      "stored_with_git_lfs": true,
+      "size_text": "55 MB"
+    },
+    {
+      "file": "lfs-2.png",
+      "url": "https://github.com/datkrb/23120229-HW05-Performance/blob/main/results/23120229_Soak_20261201-100vu/23120229_Soak_20261201-100vu.jtl",
+      "status": 200,
+      "stored_with_git_lfs": true,
+      "size_text": "38.4 MB"
+    }
+  ]
+}

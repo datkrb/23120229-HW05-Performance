@@ -12,7 +12,7 @@ Lập bởi AI (chat B), bước P08, 2026-12-01. Xếp theo thứ tự ưu tiê
 | 6 | **Chụp ảnh "tool + resource monitor cùng khung"** cho Load, Stress, Spike | `evidence/runs/<plan>/` | Checklist ở `evidence/runs/README.md` và `demo/video-script.md` §0, §3–§5. Soak 100 VU đã có ảnh |
 | 7 | **Quay video demo kịch bản** (≥ 6 phút, giọng Việt, tool + monitor cùng khung) → YouTube **unlisted** | `demo/video-script.md` | Dán link vào `README.md` |
 | 8 | **Quay video demo Agent Skill** (đề §7) → YouTube unlisted | `demo/skill-video-script.md` | Chọn nhóm endpoint (đề xuất: coupon); dán link vào `README.md` |
-| 9 | **Repo GitHub public** (plan + data, đề §14) | — | Tạo repo, push nhánh `main` **kèm Git LFS** (`git lfs push --all origin` trước khi push thường), hoặc cho phép chat A làm. Dán link vào `README.md`. Lưu ý mục 4 trước khi push |
+| 9 | ~~Repo GitHub public~~ **xong (P10)** | https://github.com/datkrb/23120229-HW05-Performance | SV yêu cầu chat A tạo và push (2026-12-01); link đã điền vào `README.md`, `report.md`. Các commit mới sau đó do chat A push |
 | 10 | **Điền self-assessment** | `README.md` mục Self-assessment | Tổng điểm dùng cho tên ZIP `23120229_HW05_AI_Performance_<grade>.zip` |
 | 11 | **Hoàn tất AI Audit / Disclosure / Privacy** | `ai-audit.md` | Gồm: họ tên, lớp; kết luận §5 (viết lại); Mandatory Disclosure (phần X/Y/W); AI-03 (cấp độ AI, ngày, phần tự viết); tick các mục AI-05 còn trống; ký |
 | 12 | **Thông tin cá nhân trong báo cáo** | `report.md` (bảng đầu) | Họ tên, lớp |
