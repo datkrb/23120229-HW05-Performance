@@ -1,0 +1,2 @@
+monitoring pid 2916 (node) every 1 s -> D:\KI7\testing\HW05\results\23120229_Stress_20261130\monitor-backend.csv
+stopped: duration reached; samples=445

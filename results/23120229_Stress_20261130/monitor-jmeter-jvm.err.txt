@@ -1,0 +1,3 @@
+note: 2 matches (20520, 10736); chose leaf child PID 10736 (parent 20520)
+monitoring pid 10736 (java) every 1 s -> D:\KI7\testing\HW05\results\23120229_Stress_20261130\monitor-jmeter-jvm.csv
+stopped: process exited; samples=422

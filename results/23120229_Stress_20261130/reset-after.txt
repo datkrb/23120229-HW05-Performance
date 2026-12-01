@@ -1,0 +1,9 @@
+﻿2026-12-01T07:57:54.9034477+07:00 | 0. Ghi chú: run kết thúc 2026-11-30T21:29:29+07:00; chat B tạm dừng (giới hạn sử dụng) trước khi reset; máy KHỞI ĐỘNG LẠI lúc 2026-12-01T07:55:20.5000000+07:00 nên backend (PID 2916) đã dừng, cổng 3000 không LISTEN. DB SQLite trên đĩa vẫn giữ trạng thái cuối run cho tới khi start.ps1 seed lại.
+2026-12-01T07:57:54.9630907+07:00 | 1. Không kiểm được 'user neg còn khóa' bằng login đúng (quá 180 s kể từ lần khóa và backend không chạy) → bằng chứng lockout lấy từ .jtl (summary.md mục Neg-login).
+2026-12-01T07:57:55.0787315+07:00 | 2. Tiến trình JMeter: 0
+2026-12-01T07:57:55.5780556+07:00 | 1. Tiến trình JMeter đang chạy: 0
+2026-12-01T07:57:59.6496064+07:00 | 2. stop.ps1 xong; cổng 3000 LISTEN: False
+2026-12-01T07:58:08.0261626+07:00 | 3. start.ps1 xong; backend PID 11848 khởi động lúc 2026-12-01T07:58:02.1316456+07:00
+2026-12-01T07:58:08.1063179+07:00 | 4. GET /api/products -> 5 sản phẩm (kỳ vọng 5 sau seed)
+2026-12-01T07:58:08.1394122+07:00 | 3. reset_sut.ps1 exit 0
+2026-12-01T07:58:08.2825648+07:00 | 4. Sau reset: đăng ký lại perf_neg01 -> 'User registered successfully'; login đúng -> HTTP 200 (kỳ vọng 200)
