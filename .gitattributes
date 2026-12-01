@@ -3,3 +3,6 @@
 results/**/*.csv -text
 results/**/*.log -text
 results/**/html-report/** -text
+# P05b (quyết định SV K6): .jtl của các run soak đi qua Git LFS (tệp lớn nhất, 57.7 MB). .jtl Load/Stress/Spike đã commit
+# thường từ trước — giữ nguyên trong lịch sử, KHÔNG migrate/rewrite. Clone xong cần: git lfs pull
+results/23120229_Soak_*/*.jtl filter=lfs diff=lfs merge=lfs -text
