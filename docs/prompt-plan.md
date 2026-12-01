@@ -29,3 +29,6 @@ Việc của sinh viên: xác nhận workflow với nhóm; video giọng thật 
 
 
 Quyết định SV 2026-12-01: **đăng cả 3 bug candidate BC-P04-1..3** lên `datkrb/SUT_Issue` (sinh viên trả lời "Đăng cả 3" trong chat A). Cách làm theo HW04: chat B soạn nội dung + ảnh + script (tái dùng `_tools/HW04/publish_p05.py`), chat A chạy lệnh đăng; chat B điền URL và chụp trang issue. Thực hiện sau khi P05 xong (không chen vào run soak).
+
+| (A) repo public | — | SV: "Bạn tạo và push". A tạo `datkrb/23120229-HW05-Performance` (public) qua API, `git lfs push --all`, `git push -u origin main` | completed 2026-12-01: main = c3aa4d0, LFS 2 đối tượng 98 MB |
+| P10 | (gửi trực tiếp) | B điền link repo, chụp trang, git-log/PDF/ZIP xem trước; commit để A push | completed (67fa99b…9c46943; A push 2026-12-01) |
