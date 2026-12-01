@@ -1,6 +1,6 @@
 {
  "fetched_at": "2026-12-01T13:16:17+0700",
- "source": "GET api.github.com/repos/ttbhanh/eshop-sut/pulls (public, no token); author fields intentionally not stored",
+ "source": "GET api.github.com/repos/ttbhanh/eshop-sut/pulls (public, no token); author fields intentionally not stored; đường dẫn ngoài SUT đã ẩn danh bởi anonymize_cpt_evidence.py (P08)",
  "pulls": [
   {
    "number": 1,
