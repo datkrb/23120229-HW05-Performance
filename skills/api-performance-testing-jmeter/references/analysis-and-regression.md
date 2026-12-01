@@ -35,6 +35,14 @@ Nêu tiêu chí **trước** khi đọc số, ví dụ (điều chỉnh theo đ�
 
 Báo bằng số cụ thể kèm lệnh/tệp nguồn. Ghi giới hạn (chung máy, thời lượng ngắn hơn soak thực tế).
 
+## 3a. Lệnh soak
+
+```
+python scripts/soak_trend.py run.jtl --exclude-prefix S0 --from-s 120 --to-s 900 --window 60 --monitor monitor-backend.csv --md soak.md --json soak.json
+```
+
+Ổn định = mọi cửa sổ error SUT < 1% **và** trung vị p95 nửa sau ≤ 1.5× nửa đầu **và** req/s nửa sau ≥ 95% nửa đầu (ngưỡng đổi bằng tham số). Không ổn định → báo "ổn định tới t" và req/s đến đó. Bộ nhớ: max + độ dốc hồi quy MB/phút trên cùng pha; một run soak chỉ kết luận cho mức tải đã chạy.
+
 ## 3b. Thời gian phục hồi sau đột biến (Spike)
 
 ```
