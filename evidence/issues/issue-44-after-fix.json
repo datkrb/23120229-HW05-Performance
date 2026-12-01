@@ -1,0 +1,27 @@
+{
+  "taken_at": "2026-12-01T09:59:59+07:00",
+  "mode": "headless chromium, not logged in, read-only GET",
+  "shots": [
+    {
+      "file": "issue-44.png",
+      "id": "BC-P04-1",
+      "url": "https://github.com/datkrb/SUT_Issue/issues/44",
+      "title": "[HW05][FR-02] Khóa tài khoản sau 2 lần đăng nhập sai và khóa ~180 giây (SRS: ≥ 3 lần, 30 giây) · Issue #44 · datkrb/SUT_Issue",
+      "images": [
+        {
+          "alt": "BC-P04-1 — 8 mẫu đăng nhập sai đầu tiên trong .jtl Stress",
+          "src": "https://raw.githubusercontent.com/datkrb/SUT_Issue/a9e52d8ea666e59bef97f4d5fef2c5358cdef6ce/evidence/HW05_23120229/HW05-BC1-1-jtl-lockout.png",
+          "w": 980,
+          "h": 271
+        },
+        {
+          "alt": "BC-P04-1 — thời gian khóa đo thật",
+          "src": "https://raw.githubusercontent.com/datkrb/SUT_Issue/a9e52d8ea666e59bef97f4d5fef2c5358cdef6ce/evidence/HW05_23120229/HW05-BC1-2-lock-duration.png",
+          "w": 980,
+          "h": 667
+        }
+      ],
+      "images_ok": true
+    }
+  ]
+}

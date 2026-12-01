@@ -26,4 +26,4 @@ Không ghi nhận: sai khác tìm kiếm chữ hoa có dấu (D7) — không dù
 | BC-P04-2 | https://github.com/datkrb/SUT_Issue/issues/45 |
 | BC-P04-3 | https://github.com/datkrb/SUT_Issue/issues/46 |
 
-Chi tiết và ảnh trang công khai: `docs/github-issues.md`, `evidence/issues/issue-4{4,5,6}.png`. Lưu ý: body #44 tạo liên kết nhầm tới #1–#3 (xem `docs/github-issues.md`).
+Chi tiết và ảnh trang công khai: `docs/github-issues.md`, `evidence/issues/issue-4{4,5,6}.png`. Lưu ý: body #44 ban đầu tạo liên kết nhầm tới #1–#3; đã sửa body 2026-12-01 02:58:45Z (sự kiện cross-reference cũ vẫn còn) — `docs/github-issues.md`.

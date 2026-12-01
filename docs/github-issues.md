@@ -1,6 +1,6 @@
 # HW05 — Công bố GitHub Issues (`datkrb/SUT_Issue`)
 
-**Trạng thái (2026-12-01): ĐÃ ĐĂNG** — 3 issue mới #44–#46, đọc lại (readback) thành công; ảnh hiển thị trên trang công khai (kiểm P05d).
+**Trạng thái (2026-12-01): ĐÃ ĐĂNG** — 3 issue mới #44–#46, đọc lại (readback) thành công; ảnh hiển thị trên trang công khai (kiểm P05d); body #44 đã sửa lỗi autolink (02:58:45Z).
 
 ## Đã đăng
 
@@ -10,9 +10,16 @@
 - Biên nhận: `_tools/HW05/work/issues/receipts.json` (URL, api id, `readback_verified: true`, sha256 body — trùng sha256 ở dry-run), `_tools/HW05/work/issues/assets-verified.json`.
 - Ảnh trang issue công khai (chat B, P05d, Chromium headless không đăng nhập, chỉ GET): `evidence/issues/issue-44.png`, `issue-45.png`, `issue-46.png`; kiểm ảnh trong body: `evidence/issues/issues-screenshots.json` (5/5 ảnh `naturalWidth > 0`).
 
-### Lỗi trong body đã đăng (AI soạn) — chờ quyết định
+### Lỗi trong body đã đăng (AI soạn) — đã sửa body #44
 
-Body BC-P04-1 viết "lần sai #2", "sai #1 → sai #2 → sai #3" → GitHub tự tạo liên kết tới issue **#1, #2, #3** và ghi sự kiện *cross-referenced* từ #44 vào dòng thời gian của 3 issue đó (kiểm qua API công khai: mỗi issue 1 sự kiện lúc 2026-12-01T02:51:23Z). Bản sửa không dùng `#n`: `docs/issue-bodies/BC-P04-1.fix-autolink.md`. Sửa body #44 là thao tác ghi lên GitHub → **sinh viên/chat A quyết định**; sự kiện cross-reference đã ghi có thể vẫn còn sau khi sửa body.
+Body BC-P04-1 ban đầu viết "lần sai #2", "sai #1 → sai #2 → sai #3" → GitHub tự liên kết tới issue **#1, #2, #3** và ghi sự kiện *cross-referenced* từ #44 vào dòng thời gian của 3 issue đó (2026-12-01T02:51:23Z).
+
+**Đã sửa (2026-12-01, người dùng đồng ý "Có, sửa #44"):** body #44 được PATCH bằng `docs/issue-bodies/BC-P04-1.fix-autolink.md` (thay `#n` bằng "lần/thứ n"; tiêu đề, marker, ảnh giữ nguyên).
+- Lần PATCH thực tế áp nội dung lúc **2026-12-01T02:58:45Z** do **một phiên khác** (biên nhận `evidence/issues/fix-44-receipt.json`, `hash_refs_left: []` — tệp không do chat B tạo; nhiều khả năng chat A).
+- Chat B chạy `_tools/HW05/fix_issue44.py` ~10 s sau với **cùng nội dung** → không thay đổi gì (`evidence/issues/edit-44.json`: sha256 body trước = sau = `d3c17a80…`, = sha256 tệp sửa; `updated_at` vẫn 02:58:45Z).
+- Kiểm sau sửa: API trả body không còn `#n`; trang công khai (tải chống cache) hiển thị "lần sai thứ 2", 2/2 ảnh hiển thị → `evidence/issues/issue-44-after-fix.png` + `.json`. Ảnh chụp lần đầu không chống cache vẫn ra nội dung cũ (cache trang cho khách) nên không dùng.
+- **Còn lại:** sự kiện *cross-referenced* từ #44 trong dòng thời gian #1, #2, #3 **vẫn còn** sau khi sửa body (kiểm API công khai: mỗi issue 1 sự kiện) — GitHub không xóa sự kiện này khi sửa body.
+- `evidence/issues/issue-44.png` là ảnh trước khi sửa (giữ làm lịch sử).
 
 ## Trạng thái trước khi đăng (P05c)
 
