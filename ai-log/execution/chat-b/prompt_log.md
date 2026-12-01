@@ -2264,3 +2264,158 @@ Không sửa SUT, không chạy thử tối ưu nào.
 
 ```
 
+
+## EXEC-P07-001
+
+```text
+{
+  "id": "EXEC-P07-001",
+  "chat_alias": "chat-b",
+  "thread_id": "same session as EXEC-P00-001 (id not exposed to B)",
+  "redactions": [],
+  "tool": "Claude Code desktop app (Code tab), execution chat B",
+  "model": "claude-opus-5-5 (Opus 5.5, per system environment)",
+  "occurred_at": "2026-12-01T13:13:00+07:00",
+  "timestamp_source": "observed",
+  "chat_role": "execution B (P07)",
+  "prompt_origin": "Composed by the coordinator AI (chat A, session local_187df611-...) and sent via SendMessage.",
+  "source": "Prompt: P07-prompt.txt (verbatim). Output: checkpoint-P07.md (verbatim checkpoint). AI first draft verbatim: HW05/ai-draft/cpt/P07-1-proposal.md.",
+  "capture_status": "partial",
+  "missing": [
+    "occurred_at approximated from the first tool calls of the turn.",
+    "Full tool call/result transcript not exported.",
+    "Public GitHub REST API reads (PR file lists of ttbhanh/eshop-sut, no token) were made by chat B; author fields not stored."
+  ],
+  "artifact_paths": [
+    "HW05/ai-draft/cpt/P07-1-proposal.md",
+    "HW05/design/continuous-perf-testing.md",
+    "HW05/design/cpt-flow.png",
+    "HW05/design/cpt-flow.svg",
+    "HW05/evidence/cpt-demo/",
+    "HW05/review/cpt-ai-findings.md",
+    "HW05/review/t3-human-review.md",
+    "_tools/HW05/cpt_simulate.py",
+    "_tools/HW05/cpt_flow_svg.py"
+  ],
+  "recorded_at": "2026-12-01T13:25:52+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Vai trò: Chat thực hiện. Tiếp tục HW05 (P07 — Task 3: Continuous Performance Testing proposal, đề §6 T3 tr.6, G9.6 Disrupt, 10 điểm). A đã đối soát P06: **chấp nhận** (commit 344cb9f → 400a90a): input cô lập có sha256, prompt T2-1 tự nhiên không gài bẫy, output subagent lưu nguyên văn; 35 nhóm claim: 26 đúng / 6 sai-lệch có giá trị đúng tính lại từ `.jtl` + lệnh / 3 không kiểm chứng; 14 đề xuất tối ưu, 2 hallucinated (vd O7a `NODE_ENV=production` "vài %"); O3b sai cơ chế vì `db.run` không callback — tốt. Checklist `review/t2-human-review.md` chờ SV.
+
+Đề T3: trong phần kết luận, đề xuất **mô hình continuous performance testing** (1) theo dõi commit của SUT, (2) quyết định có chạy perf test không, (3) gắn cờ **p95 regression**; có **flow chart** và thảo luận **trade-off (chi phí, false alarm)**.
+
+Bước này (lượt AI thiết kế, lưu nguyên văn trước khi sửa vào `ai-draft/cpt/P07-1-proposal.md`):
+1. **Mô hình** → `design/continuous-perf-testing.md`, gắn với SUT và hạ tầng thật của bài:
+   - Trigger: theo dõi commit/PR của `eshop-sut` (webhook hoặc polling — nêu ưu nhược; repo SUT thuộc người khác nên mô tả cách theo dõi read-only).
+   - **Quyết định chạy** (gating): phân loại thay đổi theo đường dẫn/diff (vd `backend/server.js`, `database.js`, `package*.json` → chạy; chỉ `frontend-*`, docs → bỏ qua), mức test theo rủi ro (smoke perf ngắn mỗi commit backend; Load đầy đủ hằng đêm/trước release; Stress/Spike/Soak định kỳ/thủ công), tiêu chí bỏ qua và ghi lý do.
+   - Môi trường & trạng thái: reset SUT (như `reset_sut.ps1`), pool user, máy chạy cố định; lưu ý JMeter cùng máy làm tăng nhiễu.
+   - **Phát hiện p95 regression**: dùng `p95_regression.py` của skill; baseline là gì (run gần nhất đạt / trung vị N run), ngưỡng (% + ms tuyệt đối + `min-samples`), xử lý nhiễu (chạy lặp, khoảng tin cậy/bootstrap hoặc so trung vị nhiều lần), quy tắc xác nhận (vd fail 2 lần liên tiếp hoặc chạy lại xác nhận trước khi báo), theo label.
+   - Đầu ra: comment/issue tự động, artifact `.jtl` + dashboard, cập nhật baseline có kiểm soát (không tự nâng baseline khi regression).
+2. **Căn cứ số liệu thật của bài** (không bịa): đo **nhiễu** giữa các run có thể so được hiện có (vd calibration bậc 100 VU vs Load hold vs dry-run; p95 rất nhỏ 2–10 ms → ngưỡng % dễ báo động giả, cần sàn ms); hiện tượng suy giảm theo dữ liệu tích lũy ở soak (p95 trôi theo thời gian dù không đổi code → nguồn false alarm nếu không reset/so cùng pha). Nếu cần số nhiễu mới thì chỉ dùng dữ liệu đã có hoặc đề xuất cách đo; **không chạy thêm run tải** trong bước này.
+3. **Demo mô phỏng** (không cần CI thật): script `_tools/HW05/cpt_simulate.py` (hoặc đặt trong skill nếu tái dùng được — cập nhật bản nộp) mô phỏng pipeline trên dữ liệu thật: (a) bộ phân loại diff chạy trên vài commit thật của `eshop-sut` (`git log --name-only`, đọc bằng `-c safe.directory=…`, không sửa repo SUT) → quyết định chạy/bỏ qua; (b) gate p95 trên cặp `.jtl` thật (vd Load vs calibration 100 VU — kỳ vọng không regression; Load vs Stress-bậc-6 hoặc cặp giả lập đã có ở P01 — kỳ vọng regression) → output/exit code. Ghi kết quả thật vào `_tools/HW05/work/p07-cpt-demo/RESULTS.md`.
+4. **Flow chart**: Mermaid trong Markdown (render được), từ commit → phân loại → quyết định → reset môi trường → chạy → so baseline → xác nhận → báo/cập nhật baseline. Kiểm render (vd mermaid-cli nếu có sẵn, hoặc render trong trình duyệt headless) và lưu PNG `design/cpt-flow.png` để dùng trong PDF. Không cài gói mới nếu chưa hỏi; nếu không render được thì ghi lại.
+5. **Trade-off** (bảng + đoạn ngắn): chi phí (thời gian máy, thời gian chạy theo mức test, phần cứng riêng vs chung), độ trễ phản hồi, **false alarm vs bỏ sót** (ngưỡng chặt/lỏng, số lần lặp), tính đại diện (laptop vs production), bảo trì baseline/dữ liệu test, rủi ro bảo mật khi theo dõi repo bên ngoài. Có số ước lượng dựa trên thời lượng run thật của bài.
+6. **AI review** + checklist `review/t3-human-review.md` (cột SV trống). Lỗi AI có thật (nếu có) bổ sung vào findings.
+7. Cập nhật manifest, working-context. Commit theo lượt (`design(cpt): …`, `feat(cpt): simulate pipeline on real commits and jtl`, `review(cpt): …`).
+
+AI log: ID `EXEC-P07-…`; prompt do AI điều phối (chat A) soạn và gửi bằng SendMessage.
+Checkpoint: tóm tắt mô hình (trigger, gating, ngưỡng, xác nhận), số nhiễu đo từ dữ liệu có sẵn, kết quả demo (commit nào chạy/bỏ qua, gate pass/fail), trạng thái render flow chart, bảng trade-off tóm tắt, đường dẫn checklist SV, log ID, commit. Dừng sau P07.
+
+```
+
+
+### AI output (verbatim)
+
+```text
+## Checkpoint P07 — Task 3: Continuous Performance Testing
+
+### Mô hình (`design/continuous-perf-testing.md`)
+
+- **Trigger:** polling read-only bằng `git ls-remote` mỗi 15 phút, theo dõi `main` và `refs/pull/*` của `ttbhanh/eshop-sut`. Không dùng webhook vì không có quyền trên repo này. Có SHA mới thì `git diff --name-only` trong clone riêng của runner.
+- **Gating:** RUN khi diff chạm runtime closure (các tệp `require` từ `server.js`, hiện là `server.js` + `database.js`), `backend/package*.json` hoặc cấu hình chạy.
+  - `database.sqlite` bị SKIP vì backend DROP và seed lại DB khi khởi động. Các tệp khác cũng SKIP, có ghi lý do.
+  - Nếu danh sách tệp không đầy đủ thì RUN thận trọng.
+- **Mức test:**
+
+  | Mức | Khi nào | Thời gian |
+  |---|---|---|
+  | L1 smoke | Mỗi thay đổi | ~4 phút |
+  | L2 Load | Nightly, chỉ khi `main` đổi | ~7,5 phút |
+  | L3 Stress + Spike | Hằng tuần, hoặc khi deps/DB đổi | ~13 phút |
+  | L4 Soak + độ dốc | Trước release | ~16 phút |
+
+- **Gate p95:** `p95_regression.py` theo label, so cùng pha. Baseline là trung vị 3 run đã chấp nhận, cộng một baseline neo theo release. REGRESSION khi > 20% **và** > 10 ms, với ≥ 200 mẫu/label. L4 gate thêm theo độ dốc.
+- **Xác nhận:** reset rồi chạy lại L1; chỉ báo khi 2/2 REGRESSION cùng label, nếu không thì ghi `flaky`. Issue tạo ở repo của mình; không bao giờ tự nâng baseline khi có regression.
+
+### Nhiễu đo từ dữ liệu có sẵn
+
+p95 theo label 01–06 (ms), ba run cùng hình tải ~50 req/s và không đổi code:
+
+| Run | p95 |
+|---|---|
+| Calibration bậc 100 VU | 9/8/7/5/10/8 |
+| Load giữ tải | 4/3/3/2/6/3 |
+| Spike nền | 7/6/6/3/9/6 |
+
+- Lệch giữa các run lên tới **+5 ms**.
+- CI bootstrap trong một run không chứa 0 dù code không đổi, nên bootstrap không đo được nhiễu giữa các run.
+- Dữ liệu tích lũy (cùng code, cùng tải) gây trôi:
+
+  | Cặp | p95 06 | Gắn cờ |
+  |---|---|---|
+  | D1: Stress bậc 1 → pha hạ tải | 5 → 12 ms | Ngưỡng 5 ms: có |
+  | D2: Soak 100 VU, 2 phút đầu → 2 phút cuối | 13 → 33 ms | Ngưỡng 10 ms: có, 5 label |
+
+### Demo (`_tools/HW05/cpt_simulate.py` → `_tools/HW05/work/p07-cpt-demo/RESULTS.md`, bản sao ở `evidence/cpt-demo/`)
+
+**(a) Gating** trên 2 commit local và 14 PR công khai (danh sách tệp lấy bằng GET API, không token, không lưu tên tác giả):
+
+| | Bản AI đầu | Bản cuối |
+|---|---|---|
+| Số RUN / 16 thay đổi | **15** | **10** |
+
+- Bản cuối RUN: `85af3ba`, PR 1, 5, 6, 7, 8, 9, 24; PR 26, 27 chạy thận trọng vì API cắt danh sách ở 100 tệp.
+- Bản cuối SKIP: `2f9bf2b`, PR 2, 3, 4, 10, 25.
+
+**(b) Gate p95** trên 8 cặp `.jtl` thật, exit code theo từng bộ ngưỡng:
+
+| Cặp | Chỉ % (20%) | 20% + 5 ms (bản đầu) | 20% + 10 ms (chọn) |
+|---|---|---|---|
+| Nhiễu N1, N3, N4 | 1 (cả 6 label) | 0 (N1 biên 0) | 0 |
+| Nhiễu N2 | 0 | 0 | 0 |
+| D1 | 1 | 1 | 0 |
+| D2 | 1 | 1 | 1 (cần reset và so cùng pha) |
+| Đối chứng dương R1 (quá tải) | 1 | 1 | 1 |
+| Đối chứng dương R2 (checkout ×3) | 1 | 1 | 1 |
+
+### Flow chart
+
+- Mermaid nằm trong `design/continuous-perf-testing.md`, **chưa render cục bộ**: máy không có mermaid-cli, Graphviz hay matplotlib, và P07 không cho cài thêm.
+- PNG `design/cpt-flow.png` (kèm `.svg`) vẽ cùng nội dung bằng `_tools/HW05/cpt_flow_svg.py` và chụp bằng Playwright có sẵn. Đã xem ảnh: đủ 17 nút, có nhánh INVALID, xác nhận và flaky.
+
+### Trade-off (§7)
+
+| Khía cạnh | Số liệu |
+|---|---|
+| Chi phí máy | ~2 L1/tháng theo lịch sử, ≈ 8–16 phút/tháng; nightly không gating ≈ 225 phút/tháng |
+| False alarm | Chỉ %: 3/3 cặp nhiễu bị gắn cờ; 20% + 10 ms: 0/4 cặp nhiễu, 2/2 đối chứng dương bị bắt |
+| Đổi lại | Không thấy regression < 10 ms; L1 không thấy suy giảm theo dữ liệu, nên cần L4 |
+
+Ngoài ra §7 bàn thêm: độ trễ phản hồi (≤ ~25 phút), tính đại diện (laptop chỉ để so tương đối), bảo trì baseline, bảo mật (chỉ tự động `main`, runner không có credential).
+
+### Review
+
+- **Lỗi bản AI đầu:** H1–H7 (`review/cpt-ai-findings.md`). Gồm gating quá rộng, sàn 5 ms, `min-samples` 20, gộp `ls-remote` với hạn mức REST, thiếu baseline neo, thiếu gate soak, flow chart thiếu bước kiểm run hợp lệ.
+- **Checklist cho sinh viên:** `review/t3-human-review.md`.
+
+**Log:** EXEC-P07-001.
+
+**Commit:** `10b4c6b` (bản AI đầu), `29d55a0` (demo), `69d95f9` (design), `c4b5a3f` (review), cộng commit log.
+
+```
+
