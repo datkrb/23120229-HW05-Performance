@@ -149,7 +149,7 @@ Chỉ tick mục có căn cứ trong repo. Mục chưa tick là để sinh viên
 **2. While I am using AI**
 - [ ] I did not enter personal data of classmates, customers, or patients. — **Chưa tick được:**
   - Demo P07 có đọc danh sách tệp PR công khai của repo SUT; đường dẫn chứa tên riêng của sinh viên khác.
-  - Bản evidence đã ẩn danh (`58715b2`), nhưng commit `29d55a0` còn tên (`review/cpt-ai-findings.md` H8).
+  - Bản evidence đã ẩn danh (P08). Ở P09, theo quyết định của SV, lịch sử repo đã được viết lại: quét mọi blob của mọi commit cho 0 khớp. Bảng hash: `docs/commit-hash-map.md`; finding H8.
   - Email của sinh viên không được gửi ra dịch vụ ngoài nào.
   - [CHỜ SV: quyết định]
 - [x] I did not paste copyrighted reading materials wholesale into the AI. — slide chỉ trích ý và số trang (`docs/slide-notes.md`)

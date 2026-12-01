@@ -344,6 +344,11 @@ Body #44 đã được sửa để bỏ autolink `#n` (G4). Sự kiện cross-re
 - **Run soak 100 VU do SV khởi chạy:** lệnh của chat B bị bộ phân loại quyền của Claude Code chặn 2 lần (`results/_blocked/P05b-soak-100vu-blocked.md`). AI không lách; SV chạy script AI soạn.
 - **Gián đoạn phiên AI ở P04:** chạm giới hạn sử dụng lúc ~21:24 khi Stress đang chạy nền. Run không bị ảnh hưởng (exit 0, đủ mẫu monitor). Reset sau Stress làm sáng hôm sau, sau khi máy khởi động lại (`ai-log/execution/chat-b/P04-addendum-interruption.md`).
 - **Watcher S6** không chạy ở Stress (khởi động trước khi thư mục run tồn tại). Điều kiện dừng sớm được kiểm sau run từ `monitor-machine.csv`.
+- **Đạo đức dữ liệu — viết lại lịch sử git (P09):**
+  - Demo Task 3 lưu danh sách tệp của PR công khai trên repo SUT. Các đường dẫn này chứa tên riêng của sinh viên khác (finding H8).
+  - Bản evidence đã được ẩn danh ở P08. Sau đó, theo quyết định của sinh viên, lịch sử repo `HW05` được viết lại trước lần push đầu tiên (`git fast-export` → thay 3 blob → `git fast-import`).
+  - Giữ nguyên thứ tự, message, tác giả và ngày của 88/88 commit, cùng các con trỏ LFS. Quét mọi blob của mọi commit cho 0 khớp.
+  - 18 commit từ P07 trở đi đổi hash; tài liệu viết trước P09 dẫn hash cũ, tra ở `docs/commit-hash-map.md`.
 
 ## 12. Kết luận và Task 3 — mô hình Continuous Performance Testing
 
