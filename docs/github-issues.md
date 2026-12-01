@@ -14,11 +14,13 @@
 
 Body BC-P04-1 ban đầu viết "lần sai #2", "sai #1 → sai #2 → sai #3" → GitHub tự liên kết tới issue **#1, #2, #3** và ghi sự kiện *cross-referenced* từ #44 vào dòng thời gian của 3 issue đó (2026-12-01T02:51:23Z).
 
-**Đã sửa (2026-12-01, người dùng đồng ý "Có, sửa #44"):** body #44 được PATCH bằng `docs/issue-bodies/BC-P04-1.fix-autolink.md` (thay `#n` bằng "lần/thứ n"; tiêu đề, marker, ảnh giữ nguyên).
-- Lần PATCH thực tế áp nội dung lúc **2026-12-01T02:58:45Z** do **một phiên khác** (biên nhận `evidence/issues/fix-44-receipt.json`, `hash_refs_left: []` — tệp không do chat B tạo; nhiều khả năng chat A).
-- Chat B chạy `_tools/HW05/fix_issue44.py` ~10 s sau với **cùng nội dung** → không thay đổi gì (`evidence/issues/edit-44.json`: sha256 body trước = sau = `d3c17a80…`, = sha256 tệp sửa; `updated_at` vẫn 02:58:45Z).
-- Kiểm sau sửa: API trả body không còn `#n`; trang công khai (tải chống cache) hiển thị "lần sai thứ 2", 2/2 ảnh hiển thị → `evidence/issues/issue-44-after-fix.png` + `.json`. Ảnh chụp lần đầu không chống cache vẫn ra nội dung cũ (cache trang cho khách) nên không dùng.
-- **Còn lại:** sự kiện *cross-referenced* từ #44 trong dòng thời gian #1, #2, #3 **vẫn còn** sau khi sửa body (kiểm API công khai: mỗi issue 1 sự kiện) — GitHub không xóa sự kiện này khi sửa body.
+**Đã sửa (2026-12-01, sinh viên đồng ý "Sửa #44" trong chat A và "Có, sửa #44" trong chat B).** Lý do: link `#n` dẫn người đọc sang issue không liên quan và tạo sự kiện cross-reference trên các issue đó.
+- **Người chạy: chat A** (xác nhận trong prompt P05e), từ `D:/KI7/testing`, helper `_tools/HW04/gh_api.py`, token GCM chỉ trong bộ nhớ. Các bước: kiểm body sửa không còn `#\d` → `PATCH /repos/datkrb/SUT_Issue/issues/44` với nội dung `docs/issue-bodies/BC-P04-1.fix-autolink.md` → đọc lại. Biên nhận: `evidence/issues/fix-44-receipt.json` (`updated_at` **2026-12-01T02:58:45Z**, `readback_equal: true`, `hash_refs_left: []`, sha256 `d3c17a80…`). Tiêu đề, marker và ảnh giữ nguyên.
+- Chat B cũng chạy `_tools/HW05/fix_issue44.py` khoảng 10 s sau, với **cùng nội dung**, nên không thay đổi gì: sha256 body trước = sau = `d3c17a80…`, `updated_at` không đổi (`evidence/issues/edit-44.json`).
+- **Tệp body:** `docs/issue-bodies/BC-P04-1.md` = bản **đăng lần đầu** (02:51:22Z, giữ để truy vết; sha256 khớp `receipts.json`). `docs/issue-bodies/BC-P04-1.fix-autolink.md` = **bản hiện đang trên GitHub**. `publication-batch.json` vẫn trỏ bản đầu vì đó là lô đã đăng. Nếu chạy lại `dry-run`, script sẽ từ chối bản đầu (kiểm `#số`, xem dưới).
+- **Kiểm sau sửa (chat B):** API trả body không còn `#n`. Trang công khai (tải chống cache, 2026-12-01 09:59:59 +07:00) hiển thị "lần sai thứ 2", 2/2 ảnh `naturalWidth > 0` → `evidence/issues/issue-44-after-fix.png` + `.json`. Ảnh chụp đầu tiên không chống cache vẫn ra nội dung cũ (trang cho khách bị cache) nên không dùng.
+- **Timeline #1/#2/#3** (API công khai, chỉ đọc, 2026-12-01 10:03:19 +07:00, `evidence/issues/timeline-1-3-after-fix.json`): mỗi issue **vẫn còn đúng 1** sự kiện `cross-referenced` từ #44 (02:51:23Z). GitHub không xóa sự kiện này khi sửa body. Các issue này còn có cross-reference từ issue cũ (#28, #33, #35, #39–#41, 2026-11-09/15); không thuộc HW05 và không đánh giá ở đây.
+- **Phòng lại:** `_tools/HW05/publish_issues.py` thêm hàm `issue_refs()`. `dry-run` và `publish` (khi tạo mới) giờ từ chối body có `#số` ngoài code; có thêm lệnh offline `check-refs`. Kết quả kiểm: `evidence/issues/check-refs-p05e.txt` (bản đầu BC-P04-1 → 5 chỗ, exit 1; bản sửa, BC-P04-2, BC-P04-3 → 0 chỗ; 12/12 ca của `_tools/HW05/test_issue_refs.py` OK).
 - `evidence/issues/issue-44.png` là ảnh trước khi sửa (giữ làm lịch sử).
 
 ## Trạng thái trước khi đăng (P05c)

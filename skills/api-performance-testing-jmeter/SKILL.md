@@ -17,7 +17,7 @@ Lý do skill nhấn mạnh "số liệu chuẩn từ raw `.jtl`": dashboard và 
 | Prompt từng bước để AI thiết kế plan | [references/prompt-templates.md](references/prompt-templates.md) |
 | Review plan AI, ghi diff và lý do AI sai | [references/review-checklist.md](references/review-checklist.md) |
 | Chạy non-GUI, giám sát tài nguyên, reset giữa run | [references/execution.md](references/execution.md) |
-| Đọc chỉ số, ngưỡng soak, review phân tích AI, regression p95 | [references/analysis-and-regression.md](references/analysis-and-regression.md) |
+| Đọc chỉ số, ngưỡng soak, review phân tích AI, regression p95, báo bug/đăng issue (kiểm autolink `#số`) | [references/analysis-and-regression.md](references/analysis-and-regression.md) |
 | Dựng plan mới từ khung có sẵn | [assets/workflow-template.jmx](assets/workflow-template.jmx) |
 
 Script trong `scripts/` (Python 3.9+ thư viện chuẩn; PowerShell 5.1+ trên Windows):

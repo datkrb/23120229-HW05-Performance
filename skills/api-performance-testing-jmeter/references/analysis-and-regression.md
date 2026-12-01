@@ -81,3 +81,9 @@ python scripts/p95_regression.py baseline.jtl candidate.jtl --threshold-pct 20 -
 - Ngưỡng ms tuyệt đối tránh báo động giả: 4 → 6 ms là +50% nhưng vô nghĩa.
 - Kiểm nhiễu: chạy baseline 2–3 lần, so baseline với chính nó; ngưỡng phải lớn hơn biến thiên quan sát được.
 - Mô hình pipeline (AIF tr.23–24): commit → lọc theo đường dẫn thay đổi (chỉ chạy khi backend/route/DB đổi) → smoke tải ngắn trên PR với gate p95 → full load/soak nightly → stress trước release; so với baseline đã lưu, cập nhật baseline khi chấp nhận thay đổi. Trade-off: chi phí/thời gian chạy vs độ nhạy; báo động giả do nhiễu máy chung.
+
+## 6. Báo bug hiệu năng / đăng issue
+
+- Mỗi issue có: phạm vi đo (plan, VU, thời lượng, máy), số liệu lấy từ raw `.jtl` kèm lệnh tái lập, oracle (SRS/ngưỡng đã chốt) và mức lệch. Ghi rõ "nghi ngờ" khi chưa chứng minh nguyên nhân. Kiểm xem issue đã có chưa trước khi đề xuất đăng.
+- Đăng idempotent: đặt marker HTML duy nhất trong body; dry-run chỉ đọc trước; đọc lại sau khi đăng; ảnh gắn theo commit cố định.
+- **Kiểm autolink trước khi đăng (bằng máy, không đọc lướt):** trên GitHub, `#` + số ngoài code (`#\d+`) tự thành link sang issue/PR khác và tạo sự kiện *cross-referenced* trên issue đó; sửa body sau **không xóa** được sự kiện này. `@tên` cũng gửi thông báo cho tài khoản đó. Viết "lần thứ n"/"số n" hoặc để trong `` `code` ``. Đặt kiểm này trong dry-run và chặn lệnh đăng khi có (ví dụ `issue_refs()` trong script đăng của bài). Sự cố thật: cả AI soạn lẫn AI điều phối đọc body trước khi đăng đều bỏ sót "sai #2".

@@ -1,0 +1,11 @@
+Vai trò: Chat thực hiện. Tiếp tục HW05 (P05e — nhỏ). A đã đối soát P05d: **chấp nhận** (commit 5c6ae3f, a40bfb0); phát hiện autolink #1–#3 trong body #44 là đúng và có giá trị.
+
+**Sinh viên đồng ý sửa #44** (trả lời "Sửa #44" trong chat A). Chat A đã chạy (2026-12-01, từ `D:/KI7/testing`, helper `_tools/HW04/gh_api.py`, token GCM chỉ trong bộ nhớ): kiểm body sửa không còn `#\d` → `PATCH /repos/datkrb/SUT_Issue/issues/44` với nội dung `HW05/docs/issue-bodies/BC-P04-1.fix-autolink.md` → readback khớp. Receipt: `_tools/HW05/work/issues/fix-44-receipt.json` (`updated_at` 2026-12-01T02:58:45Z, `readback_equal` true, `hash_refs_left` []). Sự kiện cross-reference đã ghi ở #1–#3 lúc 02:51:23Z có thể vẫn còn (GitHub không xóa).
+
+Bước này:
+1. Ghi vào `docs/github-issues.md` mục sửa #44 (ai chạy, khi nào, lý do, receipt); thay `BC-P04-1.md` bằng nội dung đã sửa hoặc giữ cả hai và ghi tệp nào là bản đang trên GitHub (khuyến nghị: giữ `BC-P04-1.md` là bản đã đăng lần đầu để truy vết, ghi rõ bản hiện hành là `.fix-autolink.md`).
+2. Chụp lại trang #44 công khai (headless, không đăng nhập) → `evidence/issues/issue-44-after-fix.png`; kiểm ảnh body hiển thị; kiểm qua API công khai (chỉ đọc) timeline #1/#2/#3 còn sự kiện cross-reference không và ghi kết quả thật.
+3. Thêm vào `review/stress-spike-ai-findings.md` (hoặc tệp findings phù hợp) một dòng lỗi AI có thật: body issue do AI soạn dùng `#n` gây autolink sang issue không liên quan; nguyên nhân (đặc tính nền tảng GitHub Markdown, model không lường trước); phát hiện bởi chat B sau khi đăng; **chat điều phối A đã đọc body trước khi đăng nhưng cũng không bắt được**; khắc phục; bài học (kiểm `#\d` trước khi đăng — đề xuất thêm kiểm này vào dry-run của `publish_issues.py` và vào skill reference về báo bug, cập nhật bản nộp `HW05/skills/`).
+4. Commit `docs(issues): record #44 body fix (autolinks) and add pre-publish check`.
+AI log: ID `EXEC-P05e-…`; prompt do AI điều phối (chat A) soạn và gửi bằng SendMessage.
+Checkpoint: tệp sửa, kết quả chụp/kiểm timeline, thay đổi script/skill + kiểm tra, log ID, commit. Dừng sau P05e.

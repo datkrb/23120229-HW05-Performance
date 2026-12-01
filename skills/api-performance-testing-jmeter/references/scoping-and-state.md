@@ -39,7 +39,7 @@ Kiểm từng loại, ghi số liệu đo được:
 
 **Đo lockout an toàn:** đăng ký user riêng; sai N lần; sau mỗi số lần sai thử đăng nhập **đúng** để biết đã khóa chưa; khi khóa, poll bằng mật khẩu đúng mỗi 5 s đến khi 200 để đo thời gian khóa (nếu đăng nhập đúng khi đang khóa không làm thay đổi bộ đếm — kiểm điều này). Thêm một kịch bản: chờ hết khóa mà không đăng nhập đúng, rồi sai 1 lần — xem có khóa lại ngay không.
 
-So với oracle (SRS) và ghi như bug candidate nếu lệch; kiểm trùng issue đã có trước khi đề xuất đăng.
+So với oracle (SRS) và ghi như bug candidate nếu lệch; kiểm trùng issue đã có trước khi đề xuất đăng (cách viết và kiểm body trước khi đăng: `analysis-and-regression.md` §6).
 
 ## 4. Chọn cách reset giữa các run
 

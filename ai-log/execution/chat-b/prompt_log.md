@@ -1925,3 +1925,92 @@ Có, sửa #44
 
 ```
 
+
+## EXEC-P05e-001
+
+```text
+{
+  "id": "EXEC-P05e-001",
+  "tool": "Claude Code desktop app (Code tab), execution chat B",
+  "model": "claude-opus-5-5 (Opus 5.5, per system environment)",
+  "occurred_at": "2026-12-01T10:01:00+07:00",
+  "timestamp_source": "observed",
+  "chat_role": "execution B (P05e)",
+  "chat_alias": "chat-b",
+  "thread_id": "same session as EXEC-P00-001 (id not exposed to B)",
+  "prompt_origin": "Composed by the coordinator AI (chat A, session local_187df611-…) and sent via SendMessage.",
+  "source": "Prompt: P05e-prompt.txt (verbatim). Output: checkpoint-P05e.md (verbatim checkpoint).",
+  "capture_status": "partial",
+  "missing": [
+    "occurred_at approximated (timeline check ran 10:03:19 +07:00).",
+    "Full tool call/result transcript not exported."
+  ],
+  "artifact_paths": [
+    "HW05/docs/github-issues.md",
+    "HW05/review/stress-spike-ai-findings.md",
+    "HW05/evidence/issues/timeline-1-3-after-fix.json",
+    "HW05/evidence/issues/check-refs-p05e.txt",
+    "_tools/HW05/publish_issues.py",
+    "_tools/HW05/test_issue_refs.py",
+    "HW05/skills/api-performance-testing-jmeter/references/analysis-and-regression.md"
+  ],
+  "redactions": [],
+  "recorded_at": "2026-12-01T10:05:01+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Vai trò: Chat thực hiện. Tiếp tục HW05 (P05e — nhỏ). A đã đối soát P05d: **chấp nhận** (commit 5c6ae3f, a40bfb0); phát hiện autolink #1–#3 trong body #44 là đúng và có giá trị.
+
+**Sinh viên đồng ý sửa #44** (trả lời "Sửa #44" trong chat A). Chat A đã chạy (2026-12-01, từ `D:/KI7/testing`, helper `_tools/HW04/gh_api.py`, token GCM chỉ trong bộ nhớ): kiểm body sửa không còn `#\d` → `PATCH /repos/datkrb/SUT_Issue/issues/44` với nội dung `HW05/docs/issue-bodies/BC-P04-1.fix-autolink.md` → readback khớp. Receipt: `_tools/HW05/work/issues/fix-44-receipt.json` (`updated_at` 2026-12-01T02:58:45Z, `readback_equal` true, `hash_refs_left` []). Sự kiện cross-reference đã ghi ở #1–#3 lúc 02:51:23Z có thể vẫn còn (GitHub không xóa).
+
+Bước này:
+1. Ghi vào `docs/github-issues.md` mục sửa #44 (ai chạy, khi nào, lý do, receipt); thay `BC-P04-1.md` bằng nội dung đã sửa hoặc giữ cả hai và ghi tệp nào là bản đang trên GitHub (khuyến nghị: giữ `BC-P04-1.md` là bản đã đăng lần đầu để truy vết, ghi rõ bản hiện hành là `.fix-autolink.md`).
+2. Chụp lại trang #44 công khai (headless, không đăng nhập) → `evidence/issues/issue-44-after-fix.png`; kiểm ảnh body hiển thị; kiểm qua API công khai (chỉ đọc) timeline #1/#2/#3 còn sự kiện cross-reference không và ghi kết quả thật.
+3. Thêm vào `review/stress-spike-ai-findings.md` (hoặc tệp findings phù hợp) một dòng lỗi AI có thật: body issue do AI soạn dùng `#n` gây autolink sang issue không liên quan; nguyên nhân (đặc tính nền tảng GitHub Markdown, model không lường trước); phát hiện bởi chat B sau khi đăng; **chat điều phối A đã đọc body trước khi đăng nhưng cũng không bắt được**; khắc phục; bài học (kiểm `#\d` trước khi đăng — đề xuất thêm kiểm này vào dry-run của `publish_issues.py` và vào skill reference về báo bug, cập nhật bản nộp `HW05/skills/`).
+4. Commit `docs(issues): record #44 body fix (autolinks) and add pre-publish check`.
+AI log: ID `EXEC-P05e-…`; prompt do AI điều phối (chat A) soạn và gửi bằng SendMessage.
+Checkpoint: tệp sửa, kết quả chụp/kiểm timeline, thay đổi script/skill + kiểm tra, log ID, commit. Dừng sau P05e.
+
+```
+
+
+### AI output (verbatim)
+
+```text
+## Checkpoint P05e — ghi nhận sửa #44 và thêm kiểm `#số` trước khi đăng
+
+**Tệp sửa (HW05):**
+- `docs/github-issues.md`: ghi người chạy (chat A), thời điểm 02:58:45Z, lý do, biên nhận. `BC-P04-1.md` giữ làm bản đăng lần đầu; `BC-P04-1.fix-autolink.md` là bản đang trên GitHub. Thêm kết quả timeline và phần "phòng lại".
+- `review/stress-spike-ai-findings.md`: viết lại dòng G4 (chat B phát hiện sau khi đăng; chat A đã đọc body trước khi đăng nhưng không bắt được; cách khắc phục; bài học; nguyên nhân).
+- Cập nhật thêm `submission-manifest.md` (R15) và `working-context.md`.
+- Evidence mới: `evidence/issues/timeline-1-3-after-fix.json`, `evidence/issues/check-refs-p05e.txt`.
+
+**Ảnh chụp và timeline:**
+- `evidence/issues/issue-44-after-fix.png` + `.json`: chụp lúc 2026-12-01 09:59:59 +07:00, **sau** bản sửa 02:58:45Z. Headless, không đăng nhập, tải chống cache; 2/2 ảnh `naturalWidth > 0`, trang hiển thị "lần sai thứ 2". Không chụp lại vì nội dung không đổi kể từ lúc đó.
+- Timeline qua API công khai, chỉ đọc, lúc 10:03:19 +07:00: #1, #2, #3 mỗi issue **vẫn còn 1** sự kiện `cross-referenced` từ #44 (02:51:23Z).
+  - Các issue này còn có cross-reference cũ từ #28, #33, #35, #39–#41. Chúng không thuộc HW05 nên không đánh giá.
+
+**Script:**
+- `_tools/HW05/publish_issues.py`:
+  - Thêm hàm `issue_refs()`, bỏ qua code block, inline code, comment HTML, `&#..;`, URL fragment và `##`.
+  - `dry-run` assert body không có `#số`; `publish` raise nếu body định tạo mới có `#số`.
+  - Thêm lệnh offline `check-refs`.
+- Kiểm tra:
+  - `check-refs`: bản đầu BC-P04-1 → 5 chỗ (`#2 #1 #2 #3 #3`), exit 1. Bản sửa, BC-P04-2, BC-P04-3 → 0 chỗ.
+  - `_tools/HW05/test_issue_refs.py`: 12/12 ca OK.
+  - Không chạy `dry-run` qua mạng.
+- Sự cố nhỏ: lần chèn regex đầu tiên bằng heredoc làm mất `\1`/`\b` (thành ký tự điều khiển). Phát hiện nhờ ca kiểm FAIL, đã sửa trước khi commit.
+
+**Skill:**
+- `_tools/skills/api-performance-testing-jmeter/references/analysis-and-regression.md`: thêm §6 "Báo bug hiệu năng / đăng issue", gồm kiểm autolink `#\d+` và `@tên` bằng máy.
+- `SKILL.md`: thêm mục này vào bảng dẫn đường. `references/scoping-and-state.md`: thêm trỏ tới §6.
+- Bản nộp `HW05/skills/` đã đồng bộ (`diff -r` chỉ khác `__pycache__`).
+
+**Log:** EXEC-P05e-001. **Commit:** `docs(issues): record #44 body fix (autolinks) and add pre-publish check`.
+
+```
+
