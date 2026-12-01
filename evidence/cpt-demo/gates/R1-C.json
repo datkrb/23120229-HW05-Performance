@@ -1,0 +1,71 @@
+{
+  "baseline": "D:\\KI7\\testing\\_tools\\HW05\\work\\p07-cpt-demo\\windows\\load-hold.jtl",
+  "candidate": "D:\\KI7\\testing\\_tools\\HW05\\work\\p07-cpt-demo\\windows\\stress-S6.jtl",
+  "threshold_pct": 20.0,
+  "min_abs_ms": 10.0,
+  "min_samples": 20,
+  "labels": {
+    "01 POST /api/login": {
+      "n_base": 2475,
+      "n_cand": 4329,
+      "p95_base": 4,
+      "p95_cand": 842,
+      "delta_ms": 838,
+      "delta_pct": 20950.0,
+      "status": "REGRESSION"
+    },
+    "02 GET /api/products?search": {
+      "n_base": 2478,
+      "n_cand": 4334,
+      "p95_base": 3,
+      "p95_cand": 764,
+      "delta_ms": 761,
+      "delta_pct": 25366.7,
+      "status": "REGRESSION"
+    },
+    "03 GET /api/products/:id": {
+      "n_base": 2477,
+      "n_cand": 4369,
+      "p95_base": 3,
+      "p95_cand": 692,
+      "delta_ms": 689,
+      "delta_pct": 22966.7,
+      "status": "REGRESSION"
+    },
+    "04 POST /api/cart": {
+      "n_base": 2473,
+      "n_cand": 4420,
+      "p95_base": 2,
+      "p95_cand": 299,
+      "delta_ms": 297,
+      "delta_pct": 14850.0,
+      "status": "REGRESSION"
+    },
+    "05 POST /api/checkout": {
+      "n_base": 2475,
+      "n_cand": 4437,
+      "p95_base": 6,
+      "p95_cand": 806,
+      "delta_ms": 800,
+      "delta_pct": 13333.3,
+      "status": "REGRESSION"
+    },
+    "06 GET /api/orders/my-orders": {
+      "n_base": 2479,
+      "n_cand": 4444,
+      "p95_base": 3,
+      "p95_cand": 883,
+      "delta_ms": 880,
+      "delta_pct": 29333.3,
+      "status": "REGRESSION"
+    }
+  },
+  "regressions": [
+    "01 POST /api/login",
+    "02 GET /api/products?search",
+    "03 GET /api/products/:id",
+    "04 POST /api/cart",
+    "05 POST /api/checkout",
+    "06 GET /api/orders/my-orders"
+  ]
+}

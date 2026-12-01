@@ -1,0 +1,64 @@
+{
+  "baseline": "D:\\KI7\\testing\\_tools\\HW05\\work\\p07-cpt-demo\\windows\\calib-100VU.jtl",
+  "candidate": "D:\\KI7\\testing\\_tools\\HW05\\work\\p07-cpt-demo\\windows\\load-hold.jtl",
+  "threshold_pct": 20.0,
+  "min_abs_ms": 0.0,
+  "min_samples": 20,
+  "labels": {
+    "01 POST /api/login": {
+      "n_base": 380,
+      "n_cand": 2475,
+      "p95_base": 9,
+      "p95_cand": 4,
+      "delta_ms": -5,
+      "delta_pct": -55.6,
+      "status": "IMPROVED"
+    },
+    "02 GET /api/products?search": {
+      "n_base": 373,
+      "n_cand": 2478,
+      "p95_base": 8,
+      "p95_cand": 3,
+      "delta_ms": -5,
+      "delta_pct": -62.5,
+      "status": "IMPROVED"
+    },
+    "03 GET /api/products/:id": {
+      "n_base": 376,
+      "n_cand": 2477,
+      "p95_base": 7,
+      "p95_cand": 3,
+      "delta_ms": -4,
+      "delta_pct": -57.1,
+      "status": "IMPROVED"
+    },
+    "04 POST /api/cart": {
+      "n_base": 371,
+      "n_cand": 2473,
+      "p95_base": 5,
+      "p95_cand": 2,
+      "delta_ms": -3,
+      "delta_pct": -60.0,
+      "status": "IMPROVED"
+    },
+    "05 POST /api/checkout": {
+      "n_base": 368,
+      "n_cand": 2475,
+      "p95_base": 10,
+      "p95_cand": 6,
+      "delta_ms": -4,
+      "delta_pct": -40.0,
+      "status": "IMPROVED"
+    },
+    "06 GET /api/orders/my-orders": {
+      "n_base": 372,
+      "n_cand": 2479,
+      "p95_base": 8,
+      "p95_cand": 3,
+      "delta_ms": -5,
+      "delta_pct": -62.5,
+      "status": "IMPROVED"
+    }
+  },
+  "regressions": []
+}

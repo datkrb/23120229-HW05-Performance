@@ -1,0 +1,3452 @@
+{
+ "fetched_at": "2026-12-01T13:16:17+0700",
+ "source": "GET api.github.com/repos/ttbhanh/eshop-sut/pulls (public, no token); author fields intentionally not stored",
+ "pulls": [
+  {
+   "number": 1,
+   "state": "closed",
+   "merged": false,
+   "created_at": "2026-07-14T13:04:51Z",
+   "head_sha": "02360f6f1031f40098c39d37e04f8e1228c7a76f",
+   "base": "main",
+   "files": [
+    {
+     "filename": ".github/…/*.yml",
+     "status": "added",
+     "additions": 115,
+     "deletions": 0
+    },
+    {
+     "filename": ".gitignore",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/auth.js",
+     "status": "added",
+     "additions": 16,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/database.sqlite",
+     "status": "modified",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/package-lock.json",
+     "status": "modified",
+     "additions": 3029,
+     "deletions": 45
+    },
+    {
+     "filename": "backend/package.json",
+     "status": "modified",
+     "additions": 13,
+     "deletions": 1
+    },
+    {
+     "filename": "backend/test/api/backend.api.test.js",
+     "status": "added",
+     "additions": 57,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/test/helpers/backend-server.js",
+     "status": "added",
+     "additions": 73,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/test/run-coverage.js",
+     "status": "added",
+     "additions": 50,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/test/smoke/backend.smoke.test.js",
+     "status": "added",
+     "additions": 29,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/test/unit/auth.test.js",
+     "status": "added",
+     "additions": 14,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/vitest.config.js",
+     "status": "added",
+     "additions": 15,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "state": "closed",
+   "merged": false,
+   "created_at": "2026-07-23T14:17:28Z",
+   "head_sha": "a28a4d76f88603fd7571790866c4c806c1fb3c02",
+   "base": "main",
+   "files": [
+    {
+     "filename": ".github/…/*.yml",
+     "status": "added",
+     "additions": 41,
+     "deletions": 0
+    },
+    {
+     "filename": ".gitignore",
+     "status": "added",
+     "additions": 42,
+     "deletions": 0
+    },
+    {
+     "filename": "EShop_Collection_v1.json",
+     "status": "added",
+     "additions": 208,
+     "deletions": 0
+    },
+    {
+     "filename": "EShop_Collection_v2.json",
+     "status": "added",
+     "additions": 1083,
+     "deletions": 0
+    },
+    {
+     "filename": "EShop_Environment.json",
+     "status": "added",
+     "additions": 13,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/database.sqlite",
+     "status": "modified",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.json",
+     "status": "added",
+     "additions": 6070,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.json",
+     "status": "added",
+     "additions": 19,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.json",
+     "status": "added",
+     "additions": 301,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.js",
+     "status": "added",
+     "additions": 77,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.js",
+     "status": "added",
+     "additions": 111,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.js",
+     "status": "added",
+     "additions": 58,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.js",
+     "status": "added",
+     "additions": 70,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.js",
+     "status": "added",
+     "additions": 76,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "state": "closed",
+   "merged": false,
+   "created_at": "2026-08-07T03:36:55Z",
+   "head_sha": "aebb02e01f1e1778c364462b7923d3bfb9623f7f",
+   "base": "main",
+   "files": [
+    {
+     "filename": ".github/…/*.yml",
+     "status": "added",
+     "additions": 69,
+     "deletions": 0
+    },
+    {
+     "filename": ".gitignore",
+     "status": "added",
+     "additions": 42,
+     "deletions": 0
+    },
+    {
+     "filename": "EShop_Collection_v1.json",
+     "status": "added",
+     "additions": 208,
+     "deletions": 0
+    },
+    {
+     "filename": "EShop_Collection_v2.json",
+     "status": "added",
+     "additions": 1090,
+     "deletions": 0
+    },
+    {
+     "filename": "EShop_Environment.json",
+     "status": "added",
+     "additions": 13,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/database.sqlite",
+     "status": "modified",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.json",
+     "status": "added",
+     "additions": 6070,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.json",
+     "status": "added",
+     "additions": 19,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.json",
+     "status": "added",
+     "additions": 1733,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.js",
+     "status": "added",
+     "additions": 231,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.js",
+     "status": "added",
+     "additions": 291,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.js",
+     "status": "added",
+     "additions": 311,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.js",
+     "status": "added",
+     "additions": 231,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.js",
+     "status": "added",
+     "additions": 95,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "state": "closed",
+   "merged": false,
+   "created_at": "2026-08-09T08:54:00Z",
+   "head_sha": "06cb3bc16ab333ddbb30fe357b2160d9403eb7d4",
+   "base": "main",
+   "files": [
+    {
+     "filename": ".github/…/*.yml",
+     "status": "added",
+     "additions": 69,
+     "deletions": 0
+    },
+    {
+     "filename": ".gitignore",
+     "status": "added",
+     "additions": 42,
+     "deletions": 0
+    },
+    {
+     "filename": "EShop_Collection_v1.json",
+     "status": "added",
+     "additions": 208,
+     "deletions": 0
+    },
+    {
+     "filename": "EShop_Collection_v2.json",
+     "status": "added",
+     "additions": 1090,
+     "deletions": 0
+    },
+    {
+     "filename": "EShop_Environment.json",
+     "status": "added",
+     "additions": 13,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/database.sqlite",
+     "status": "modified",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.json",
+     "status": "added",
+     "additions": 6070,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.json",
+     "status": "added",
+     "additions": 19,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.json",
+     "status": "added",
+     "additions": 1233,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.js",
+     "status": "added",
+     "additions": 231,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.js",
+     "status": "added",
+     "additions": 291,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.js",
+     "status": "added",
+     "additions": 311,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.js",
+     "status": "added",
+     "additions": 231,
+     "deletions": 0
+    },
+    {
+     "filename": "contract_testing/…/*.js",
+     "status": "added",
+     "additions": 95,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "state": "closed",
+   "merged": false,
+   "created_at": "2026-08-21T00:01:00Z",
+   "head_sha": "7c6fb34c4e328bcc0c39d6745dc8211bc03c861f",
+   "base": "main",
+   "files": [
+    {
+     "filename": ".github/…/*.yml",
+     "status": "added",
+     "additions": 75,
+     "deletions": 0
+    },
+    {
+     "filename": ".gitignore",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/database.sqlite",
+     "status": "modified",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/package-lock.json",
+     "status": "modified",
+     "additions": 3029,
+     "deletions": 45
+    },
+    {
+     "filename": "backend/package.json",
+     "status": "modified",
+     "additions": 13,
+     "deletions": 1
+    },
+    {
+     "filename": "backend/test/api/backend.api.test.js",
+     "status": "added",
+     "additions": 57,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/test/helpers/backend-server.js",
+     "status": "added",
+     "additions": 73,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/test/run-coverage.js",
+     "status": "added",
+     "additions": 50,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/test/smoke/backend.smoke.test.js",
+     "status": "added",
+     "additions": 29,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/test/unit/auth.test.js",
+     "status": "added",
+     "additions": 14,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/vitest.config.js",
+     "status": "added",
+     "additions": 15,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.json",
+     "status": "added",
+     "additions": 2459,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.json",
+     "status": "added",
+     "additions": 31,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.json",
+     "status": "added",
+     "additions": 16,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.json",
+     "status": "added",
+     "additions": 6,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.json",
+     "status": "added",
+     "additions": 12,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.js",
+     "status": "added",
+     "additions": 136,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.js",
+     "status": "added",
+     "additions": 8,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "state": "closed",
+   "merged": false,
+   "created_at": "2026-09-16T06:53:49Z",
+   "head_sha": "48ac1159bd844cc1efc92fd4e2d84e15825e0c0d",
+   "base": "main",
+   "files": [
+    {
+     "filename": ".dockerignore",
+     "status": "added",
+     "additions": 14,
+     "deletions": 0
+    },
+    {
+     "filename": ".env.example",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": ".gitignore",
+     "status": "added",
+     "additions": 9,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/database.js",
+     "status": "modified",
+     "additions": 18,
+     "deletions": 2
+    },
+    {
+     "filename": "backend/server.js",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 2
+    },
+    {
+     "filename": "backend/test_profile.js",
+     "status": "modified",
+     "additions": 9,
+     "deletions": 6
+    },
+    {
+     "filename": "compose.yaml",
+     "status": "added",
+     "additions": 62,
+     "deletions": 0
+    },
+    {
+     "filename": "deploy/Dockerfile.backend",
+     "status": "added",
+     "additions": 18,
+     "deletions": 0
+    },
+    {
+     "filename": "deploy/Dockerfile.frontend",
+     "status": "added",
+     "additions": 12,
+     "deletions": 0
+    },
+    {
+     "filename": "deploy/README.md",
+     "status": "added",
+     "additions": 100,
+     "deletions": 0
+    },
+    {
+     "filename": "deploy/nginx.conf",
+     "status": "added",
+     "additions": 21,
+     "deletions": 0
+    },
+    {
+     "filename": "frontend-admin/src/App.jsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "frontend-admin/vite.config.js",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 0
+    },
+    {
+     "filename": "frontend-web/src/context/AuthContext.jsx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "frontend-web/src/pages/Checkout.jsx",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 3
+    },
+    {
+     "filename": "frontend-web/src/pages/ForgotPassword.jsx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "frontend-web/src/pages/Home.jsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "frontend-web/src/pages/ProductDetail.jsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "frontend-web/src/pages/Profile.jsx",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 3
+    },
+    {
+     "filename": "frontend-web/src/pages/Register.jsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "frontend-web/vite.config.js",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 0
+    },
+    {
+     "filename": "setup_guide.md",
+     "status": "modified",
+     "additions": 8,
+     "deletions": 3
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "state": "closed",
+   "merged": false,
+   "created_at": "2026-10-15T14:25:47Z",
+   "head_sha": "c7e7d81aaf4128b02f3c167a23fb32e73f146539",
+   "base": "main",
+   "files": [
+    {
+     "filename": ".gitignore",
+     "status": "added",
+     "additions": 26,
+     "deletions": 0
+    },
+    {
+     "filename": "Plan/…/*.md",
+     "status": "added",
+     "additions": 177,
+     "deletions": 0
+    },
+    {
+     "filename": "Plan/…/*.md",
+     "status": "added",
+     "additions": 92,
+     "deletions": 0
+    },
+    {
+     "filename": "Proposal/…/*.md",
+     "status": "added",
+     "additions": 265,
+     "deletions": 0
+    },
+    {
+     "filename": "Proposal/…/*.md",
+     "status": "added",
+     "additions": 194,
+     "deletions": 0
+    },
+    {
+     "filename": "Proposal/…/*.md",
+     "status": "added",
+     "additions": 134,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 104,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 108,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 88,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 6,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 6,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 3,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/package-lock.json",
+     "status": "modified",
+     "additions": 5114,
+     "deletions": 493
+    },
+    {
+     "filename": "backend/package.json",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 1
+    },
+    {
+     "filename": "backend/server.js",
+     "status": "modified",
+     "additions": 8,
+     "deletions": 3
+    },
+    {
+     "filename": "backend/tests/auth.test.js",
+     "status": "added",
+     "additions": 25,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/tests/coupons.test.js",
+     "status": "added",
+     "additions": 19,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/tests/health.test.js",
+     "status": "added",
+     "additions": 16,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/tests/orders.test.js",
+     "status": "added",
+     "additions": 19,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "number": 8,
+   "state": "closed",
+   "merged": false,
+   "created_at": "2026-10-16T03:07:17Z",
+   "head_sha": "01bdf0281cb56087894f5919af291c01e5198a75",
+   "base": "main",
+   "files": [
+    {
+     "filename": ".github/…/*.yml",
+     "status": "added",
+     "additions": 103,
+     "deletions": 0
+    },
+    {
+     "filename": ".gitignore",
+     "status": "added",
+     "additions": 26,
+     "deletions": 0
+    },
+    {
+     "filename": "Plan/…/*.md",
+     "status": "added",
+     "additions": 177,
+     "deletions": 0
+    },
+    {
+     "filename": "Plan/…/*.md",
+     "status": "added",
+     "additions": 92,
+     "deletions": 0
+    },
+    {
+     "filename": "Proposal/…/*.md",
+     "status": "added",
+     "additions": 265,
+     "deletions": 0
+    },
+    {
+     "filename": "Proposal/…/*.md",
+     "status": "added",
+     "additions": 194,
+     "deletions": 0
+    },
+    {
+     "filename": "Proposal/…/*.md",
+     "status": "added",
+     "additions": 134,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 116,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 127,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 89,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 6,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 6,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 3,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/package-lock.json",
+     "status": "modified",
+     "additions": 5172,
+     "deletions": 493
+    },
+    {
+     "filename": "backend/package.json",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 1
+    },
+    {
+     "filename": "backend/server.js",
+     "status": "modified",
+     "additions": 8,
+     "deletions": 3
+    },
+    {
+     "filename": "backend/tests/auth.test.js",
+     "status": "added",
+     "additions": 25,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/tests/coupon.test.js",
+     "status": "added",
+     "additions": 152,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/tests/coupons.test.js",
+     "status": "added",
+     "additions": 19,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/tests/health.test.js",
+     "status": "added",
+     "additions": 16,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/tests/orders.test.js",
+     "status": "added",
+     "additions": 19,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "state": "closed",
+   "merged": false,
+   "created_at": "2026-10-16T03:47:33Z",
+   "head_sha": "4e419afacd897eea030257e58806e26c48f5280f",
+   "base": "main",
+   "files": [
+    {
+     "filename": ".github/…/*.yml",
+     "status": "added",
+     "additions": 103,
+     "deletions": 0
+    },
+    {
+     "filename": ".gitignore",
+     "status": "added",
+     "additions": 26,
+     "deletions": 0
+    },
+    {
+     "filename": "Plan/…/*.md",
+     "status": "added",
+     "additions": 177,
+     "deletions": 0
+    },
+    {
+     "filename": "Plan/…/*.md",
+     "status": "added",
+     "additions": 92,
+     "deletions": 0
+    },
+    {
+     "filename": "Proposal/…/*.md",
+     "status": "added",
+     "additions": 265,
+     "deletions": 0
+    },
+    {
+     "filename": "Proposal/…/*.md",
+     "status": "added",
+     "additions": 194,
+     "deletions": 0
+    },
+    {
+     "filename": "Proposal/…/*.md",
+     "status": "added",
+     "additions": 134,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 126,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 117,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 89,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 6,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 213,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 6,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 3,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/package-lock.json",
+     "status": "modified",
+     "additions": 5172,
+     "deletions": 493
+    },
+    {
+     "filename": "backend/package.json",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 1
+    },
+    {
+     "filename": "backend/server.js",
+     "status": "modified",
+     "additions": 8,
+     "deletions": 3
+    },
+    {
+     "filename": "backend/tests/auth.test.js",
+     "status": "added",
+     "additions": 25,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/tests/coupons.test.js",
+     "status": "added",
+     "additions": 19,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/tests/health.test.js",
+     "status": "added",
+     "additions": 16,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/tests/orders.test.js",
+     "status": "added",
+     "additions": 19,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "number": 10,
+   "state": "closed",
+   "merged": false,
+   "created_at": "2026-10-18T13:22:59Z",
+   "head_sha": "38bde70f6130ceeef7c057a15a1327c414da020c",
+   "base": "main",
+   "files": [
+    {
+     "filename": ".gitignore",
+     "status": "added",
+     "additions": 4,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*(không đuôi)",
+     "status": "added",
+     "additions": 7,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 93,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 57,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 75,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 70,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 36,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 37,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 79,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.example",
+     "status": "added",
+     "additions": 10,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 76,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 6,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 134,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 56,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 243,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 86,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 43,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 11,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 11,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 62,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 51,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 47,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.txt",
+     "status": "added",
+     "additions": 3,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 278,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 16,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.jpg",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.jpg",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.jpg",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.jpg",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.jpg",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.jpg",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.jpg",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.jpg",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.raw",
+     "status": "added",
+     "additions": 15,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 44,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.csv",
+     "status": "added",
+     "additions": 3,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 46,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.ps1",
+     "status": "added",
+     "additions": 18,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.sh",
+     "status": "added",
+     "additions": 19,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.txt",
+     "status": "added",
+     "additions": 46,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 14,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 124,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 49,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 53,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 33,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 8,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 179,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 33,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 19,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 40,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 38,
+     "deletions": 0
+    },
+    {
+     "filename": "alert/…/*.json",
+     "status": "added",
+     "additions": 767,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/.gitignore",
+     "status": "added",
+     "additions": 24,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/database.sqlite",
+     "status": "modified",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/database.sqlite.bak",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/server_fuzzer_lab.js",
+     "status": "added",
+     "additions": 74,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/test_waf.sh",
+     "status": "added",
+     "additions": 75,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/waf_middleware.js",
+     "status": "added",
+     "additions": 76,
+     "deletions": 0
+    },
+    {
+     "filename": "demo/…/*.py",
+     "status": "added",
+     "additions": 276,
+     "deletions": 0
+    },
+    {
+     "filename": "demo/…/*.py",
+     "status": "added",
+     "additions": 131,
+     "deletions": 0
+    },
+    {
+     "filename": "demo/…/*.json",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "demo/…/*.json",
+     "status": "added",
+     "additions": 25,
+     "deletions": 0
+    },
+    {
+     "filename": "demo/…/*.sh",
+     "status": "added",
+     "additions": 66,
+     "deletions": 0
+    },
+    {
+     "filename": "demo/…/*.txt",
+     "status": "added",
+     "additions": 15,
+     "deletions": 0
+    },
+    {
+     "filename": "demo/…/*.log",
+     "status": "added",
+     "additions": 29,
+     "deletions": 0
+    },
+    {
+     "filename": "demo/…/*.log",
+     "status": "added",
+     "additions": 30,
+     "deletions": 0
+    },
+    {
+     "filename": "demo/…/*.log",
+     "status": "added",
+     "additions": 45,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/…/*.md",
+     "status": "added",
+     "additions": 253,
+     "deletions": 0
+    },
+    {
+     "filename": "tệp-gốc-khác*.req",
+     "status": "added",
+     "additions": 15,
+     "deletions": 0
+    },
+    {
+     "filename": "tệp-gốc-khác*.md",
+     "status": "added",
+     "additions": 70,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "number": 24,
+   "state": "closed",
+   "merged": false,
+   "created_at": "2026-10-22T12:27:40Z",
+   "head_sha": "e6558ea8c7803b5e8675ccb2be064a8849191fc9",
+   "base": "main",
+   "files": [
+    {
+     "filename": ".github/…/*.md",
+     "status": "added",
+     "additions": 123,
+     "deletions": 0
+    },
+    {
+     "filename": ".github/…/*.py",
+     "status": "added",
+     "additions": 263,
+     "deletions": 0
+    },
+    {
+     "filename": ".github/…/*.sh",
+     "status": "added",
+     "additions": 162,
+     "deletions": 0
+    },
+    {
+     "filename": ".github/…/*.js",
+     "status": "added",
+     "additions": 435,
+     "deletions": 0
+    },
+    {
+     "filename": ".github/…/*.py",
+     "status": "added",
+     "additions": 225,
+     "deletions": 0
+    },
+    {
+     "filename": ".github/…/*.yml",
+     "status": "added",
+     "additions": 339,
+     "deletions": 0
+    },
+    {
+     "filename": ".gitignore",
+     "status": "added",
+     "additions": 27,
+     "deletions": 0
+    },
+    {
+     "filename": "Plan/…/*.md",
+     "status": "added",
+     "additions": 137,
+     "deletions": 0
+    },
+    {
+     "filename": "Plan/…/*.md",
+     "status": "added",
+     "additions": 181,
+     "deletions": 0
+    },
+    {
+     "filename": "Plan/…/*.md",
+     "status": "added",
+     "additions": 92,
+     "deletions": 0
+    },
+    {
+     "filename": "Plan/…/*.md",
+     "status": "added",
+     "additions": 307,
+     "deletions": 0
+    },
+    {
+     "filename": "Proposal/…/*.md",
+     "status": "added",
+     "additions": 268,
+     "deletions": 0
+    },
+    {
+     "filename": "Proposal/…/*.md",
+     "status": "added",
+     "additions": 198,
+     "deletions": 0
+    },
+    {
+     "filename": "Proposal/…/*.md",
+     "status": "added",
+     "additions": 134,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 143,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.pdf",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 135,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.pdf",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 93,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.pdf",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 7,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 213,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 106,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 57,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 69,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 109,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.txt",
+     "status": "added",
+     "additions": 98,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.txt",
+     "status": "added",
+     "additions": 36,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 13,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 3,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 110,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 86,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 123,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 16,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 450,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 23,
+     "deletions": 0
+    },
+    {
+     "filename": "Weekly_Reports/…/*.md",
+     "status": "added",
+     "additions": 14,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/coupon-discount.js",
+     "status": "added",
+     "additions": 46,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/database.js",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 1
+    },
+    {
+     "filename": "backend/demos/README.md",
+     "status": "added",
+     "additions": 85,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/demos/flaky-delay.demo.js",
+     "status": "added",
+     "additions": 50,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/demos/jest.flaky.config.cjs",
+     "status": "added",
+     "additions": 7,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/jest.config.js",
+     "status": "added",
+     "additions": 25,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/jest.demo.config.js",
+     "status": "added",
+     "additions": 10,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/package-lock.json",
+     "status": "modified",
+     "additions": 5172,
+     "deletions": 493
+    },
+    {
+     "filename": "backend/package.json",
+     "status": "modified",
+     "additions": 11,
+     "deletions": 1
+    },
+    {
+     "filename": "backend/server.js",
+     "status": "modified",
+     "additions": 33,
+     "deletions": 69
+    },
+    {
+     "filename": "backend/tests/auth.test.js",
+     "status": "added",
+     "additions": 25,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/tests/coupon-discount.unit.test.js",
+     "status": "added",
+     "additions": 126,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/tests/coupon.test.js",
+     "status": "added",
+     "additions": 152,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/tests/coupons.test.js",
+     "status": "added",
+     "additions": 19,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/tests/health.test.js",
+     "status": "added",
+     "additions": 16,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/tests/orders.test.js",
+     "status": "added",
+     "additions": 19,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/tests/shop-flows.test.js",
+     "status": "added",
+     "additions": 140,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/…/*.md",
+     "status": "added",
+     "additions": 113,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/…/*.md",
+     "status": "added",
+     "additions": 233,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/…/*.md",
+     "status": "added",
+     "additions": 88,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/…/*.md",
+     "status": "added",
+     "additions": 56,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/…/*.md",
+     "status": "added",
+     "additions": 82,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/…/*.md",
+     "status": "added",
+     "additions": 213,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/…/*.pptx",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "evidence/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "number": 25,
+   "state": "closed",
+   "merged": false,
+   "created_at": "2026-10-23T15:52:05Z",
+   "head_sha": "f4fd4118adfe39db819ff0d2609b9704bd2d7548",
+   "base": "main",
+   "files": [
+    {
+     "filename": ".github/…/*.yml",
+     "status": "added",
+     "additions": 44,
+     "deletions": 0
+    },
+    {
+     "filename": ".gitignore",
+     "status": "added",
+     "additions": 38,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/.gitignore",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "backend/database.sqlite",
+     "status": "removed",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/…/*.md",
+     "status": "added",
+     "additions": 184,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/…/*.md",
+     "status": "added",
+     "additions": 156,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/…/*.md",
+     "status": "added",
+     "additions": 178,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/…/*.md",
+     "status": "added",
+     "additions": 31,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/…/*.md",
+     "status": "added",
+     "additions": 173,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/…/*.md",
+     "status": "added",
+     "additions": 97,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/…/*.md",
+     "status": "added",
+     "additions": 188,
+     "deletions": 0
+    },
+    {
+     "filename": "frontend-admin/package-lock.json",
+     "status": "modified",
+     "additions": 344,
+     "deletions": 398
+    },
+    {
+     "filename": "package-lock.json",
+     "status": "added",
+     "additions": 98,
+     "deletions": 0
+    },
+    {
+     "filename": "package.json",
+     "status": "added",
+     "additions": 34,
+     "deletions": 0
+    },
+    {
+     "filename": "playwright.config.ts",
+     "status": "added",
+     "additions": 71,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.ts",
+     "status": "added",
+     "additions": 92,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.ts",
+     "status": "added",
+     "additions": 84,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.ts",
+     "status": "added",
+     "additions": 152,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.ts",
+     "status": "added",
+     "additions": 160,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.ts",
+     "status": "added",
+     "additions": 38,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.ts",
+     "status": "added",
+     "additions": 28,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.ts",
+     "status": "added",
+     "additions": 31,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.ts",
+     "status": "added",
+     "additions": 27,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.ts",
+     "status": "added",
+     "additions": 25,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.ts",
+     "status": "added",
+     "additions": 244,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.ts",
+     "status": "added",
+     "additions": 181,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.ts",
+     "status": "added",
+     "additions": 41,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/…/*.ts",
+     "status": "added",
+     "additions": 9,
+     "deletions": 0
+    },
+    {
+     "filename": "tsconfig.json",
+     "status": "added",
+     "additions": 15,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "number": 26,
+   "state": "closed",
+   "merged": false,
+   "created_at": "2026-10-28T16:14:48Z",
+   "head_sha": "3941cd0901458c013408ff14fb2dbfa8800df746",
+   "base": "main",
+   "files": [
+    {
+     "filename": ".gitignore",
+     "status": "added",
+     "additions": 18,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*(không đuôi)",
+     "status": "added",
+     "additions": 10,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*(không đuôi)",
+     "status": "added",
+     "additions": 7,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 110,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.csv",
+     "status": "added",
+     "additions": 12,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 18,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 49,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 501,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 64,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.csv",
+     "status": "added",
+     "additions": 12,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 819,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.http",
+     "status": "added",
+     "additions": 26,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.cjs",
+     "status": "added",
+     "additions": 407,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.cjs",
+     "status": "added",
+     "additions": 174,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 207,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 31,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.csv",
+     "status": "added",
+     "additions": 30,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 791,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 200,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 272,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 274,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.csv",
+     "status": "added",
+     "additions": 30,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 273,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 444,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.png",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 122,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 163,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 140,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 202,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.cjs",
+     "status": "added",
+     "additions": 260,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 123,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.csv",
+     "status": "added",
+     "additions": 4,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 833,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 108,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 440,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 400,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 400,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 225,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 96,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 78,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 17,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 248,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 14,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.json",
+     "status": "added",
+     "additions": 9,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 11,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 135,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 55,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 196,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 101,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 44,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 134,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 141,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 110,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 102,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 154,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 200,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 341,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.py",
+     "status": "added",
+     "additions": 139,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 16,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.jpg",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.jpg",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.jpg",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.jpg",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.jpg",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.jpg",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.jpg",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.jpg",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.raw",
+     "status": "added",
+     "additions": 15,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 44,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.csv",
+     "status": "added",
+     "additions": 3,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 46,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.ps1",
+     "status": "added",
+     "additions": 18,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.sh",
+     "status": "added",
+     "additions": 19,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 28,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.txt",
+     "status": "added",
+     "additions": 17,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 14,
+     "deletions": 0
+    },
+    {
+     "filename": "thư-mục-khác/…/*.md",
+     "status": "added",
+     "additions": 124,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "number": 27,
+   "state": "closed",
+   "merged": false,
+   "created_at": "2026-10-29T03:55:46Z",
+   "head_sha": "995883acf950f9a6ba3a9eae2acebff2860f7546",
+   "base": "main",
+   "files": [
+    {
+     "filename": ".github/…/*.md",
+     "status": "added",
+     "additions": 123,
+     "deletions": 0
+    },
+    {
+     "filename": ".github/…/*.py",
+     "status": "added",
+     "additions": 263,
+     "deletions": 0
+    },
+    {
+     "filename": ".github/…/*.sh",
+     "status": "added",
+     "additions": 162,
+     "deletions": 0
+    },
+    {
+     "filename": ".github/…/*.py",
+     "status": "added",
+     "additions": 139,
+     "deletions": 0
+    },
+    {
+     "filename": ".github/…/*.js",
+     "status": "added",
+     "additions": 435,
+     "deletions": 0
+    },
+    {
+     "filename": ".github/…/*.py",
+     "status": "added",
+     "additions": 225,
+     "deletions": 0
+    },
+    {
+     "filename": ".github/…/*.yml",
+     "status": "added",
+     "additions": 339,
+     "deletions": 0
+    },
+    {
+     "filename": ".gitignore",
+     "status": "added",
+     "additions": 27,
+     "deletions": 0
+    },
+    {
+     "filename": "tệp-gốc-khác*.md",
+     "status": "added",
+     "additions": 150,
+     "deletions": 0
+    },
+    {
+     "filename": "tệp-gốc-khác*.md",
+     "status": "added",
+     "additions": 368,
+     "deletions": 0
+    },
+    {
+     "filename": "tệp-gốc-khác*.md",
+     "status": "added",
+     "additions": 150,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*(không đuôi)",
+     "status": "added",
+     "additions": 7,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.md",
+     "status": "added",
+     "additions": 33,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 12,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 31,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.md",
+     "status": "added",
+     "additions": 36,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 18,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 18,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 37,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 73,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 22,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 217,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 202,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 243,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 210,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 442,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 73,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 12,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 210,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 191,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 37,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 73,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 12,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 210,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 191,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 73,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 12,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 210,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 191,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 37,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 73,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 12,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 210,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 191,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 73,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 12,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 210,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 191,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 37,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 73,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 12,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 210,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 191,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 73,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 12,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 214,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 191,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 37,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 73,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 12,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 210,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 191,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.txt",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "Materials/…/*.json",
+     "status": "added",
+     "additions": 73,
+     "deletions": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+  "baseline": "D:\\KI7\\testing\\_tools\\HW05\\work\\p07-cpt-demo\\windows\\soak100-first.jtl",
+  "candidate": "D:\\KI7\\testing\\_tools\\HW05\\work\\p07-cpt-demo\\windows\\soak100-last.jtl",
+  "threshold_pct": 20.0,
+  "min_abs_ms": 5.0,
+  "min_samples": 20,
+  "labels": {
+    "01 POST /api/login": {
+      "n_base": 5472,
+      "n_cand": 5482,
+      "p95_base": 14,
+      "p95_cand": 30,
+      "delta_ms": 16,
+      "delta_pct": 114.3,
+      "status": "REGRESSION"
+    },
+    "02 GET /api/products?search": {
+      "n_base": 5478,
+      "n_cand": 5492,
+      "p95_base": 13,
+      "p95_cand": 27,
+      "delta_ms": 14,
+      "delta_pct": 107.7,
+      "status": "REGRESSION"
+    },
+    "03 GET /api/products/:id": {
+      "n_base": 5477,
+      "n_cand": 5487,
+      "p95_base": 13,
+      "p95_cand": 30,
+      "delta_ms": 17,
+      "delta_pct": 130.8,
+      "status": "REGRESSION"
+    },
+    "04 POST /api/cart": {
+      "n_base": 5474,
+      "n_cand": 5473,
+      "p95_base": 5,
+      "p95_cand": 10,
+      "delta_ms": 5,
+      "delta_pct": 100.0,
+      "status": "OK"
+    },
+    "05 POST /api/checkout": {
+      "n_base": 5479,
+      "n_cand": 5477,
+      "p95_base": 15,
+      "p95_cand": 31,
+      "delta_ms": 16,
+      "delta_pct": 106.7,
+      "status": "REGRESSION"
+    },
+    "06 GET /api/orders/my-orders": {
+      "n_base": 5483,
+      "n_cand": 5479,
+      "p95_base": 13,
+      "p95_cand": 33,
+      "delta_ms": 20,
+      "delta_pct": 153.8,
+      "status": "REGRESSION"
+    }
+  },
+  "regressions": [
+    "01 POST /api/login",
+    "02 GET /api/products?search",
+    "03 GET /api/products/:id",
+    "05 POST /api/checkout",
+    "06 GET /api/orders/my-orders"
+  ]
+}

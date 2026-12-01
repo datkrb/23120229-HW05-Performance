@@ -1,0 +1,1320 @@
+{
+ "runtime_closure": [
+  "backend/database.js",
+  "backend/server.js"
+ ],
+ "gating": [
+  {
+   "source": "local git",
+   "id": "85af3ba",
+   "date": "2026-05-15",
+   "title": "first upload",
+   "n_files": 66,
+   "files_truncated": false,
+   "draft": {
+    "decision": "RUN",
+    "level": "L1 smoke + L3 (Stress/Spike) lượt tuần",
+    "reason": "RUN: backend-js (3 tệp), unknown (1 tệp), backend-deps (2 tệp), run-config (1 tệp)",
+    "groups": {
+     "docs/SKIP": 3,
+     "backend-js/RUN": 3,
+     "unknown/RUN": 1,
+     "backend-deps/RUN": 2,
+     "frontend/SKIP": 56,
+     "run-config/RUN": 1
+    },
+    "run_files": [
+     "backend/database.js",
+     "backend/server.js",
+     "backend/test_profile.js",
+     "backend/database.sqlite",
+     "backend/package-lock.json",
+     "backend/package.json",
+     "run_servers.sh"
+    ]
+   },
+   "final": {
+    "decision": "RUN",
+    "level": "L1 smoke + L3 (Stress/Spike) lượt tuần",
+    "reason": "RUN: runtime-closure (2 tệp), backend-deps (2 tệp), run-config (1 tệp)",
+    "groups": {
+     "docs-ci-other/SKIP": 3,
+     "runtime-closure/RUN": 2,
+     "seed-db-file/SKIP": 1,
+     "backend-deps/RUN": 2,
+     "backend-not-loaded/SKIP": 1,
+     "frontend/SKIP": 56,
+     "run-config/RUN": 1
+    },
+    "run_files": [
+     "backend/database.js",
+     "backend/server.js",
+     "backend/package-lock.json",
+     "backend/package.json",
+     "run_servers.sh"
+    ]
+   }
+  },
+  {
+   "source": "local git",
+   "id": "2f9bf2b",
+   "date": "2026-05-15",
+   "title": "Initial commit",
+   "n_files": 1,
+   "files_truncated": false,
+   "draft": {
+    "decision": "SKIP",
+    "level": null,
+    "reason": "SKIP: chỉ có docs (1)",
+    "groups": {
+     "docs/SKIP": 1
+    },
+    "run_files": []
+   },
+   "final": {
+    "decision": "SKIP",
+    "level": null,
+    "reason": "SKIP: chỉ có docs-ci-other (1)",
+    "groups": {
+     "docs-ci-other/SKIP": 1
+    },
+    "run_files": []
+   }
+  },
+  {
+   "source": "PR (public API)",
+   "id": "PR 1",
+   "date": "2026-07-14",
+   "title": "(không lưu tiêu đề)",
+   "n_files": 12,
+   "files_truncated": false,
+   "draft": {
+    "decision": "RUN",
+    "level": "L1 smoke + L3 (Stress/Spike) lượt tuần",
+    "reason": "RUN: unknown (2 tệp), backend-js (7 tệp), backend-deps (2 tệp)",
+    "groups": {
+     "ci-tests/SKIP": 1,
+     "unknown/RUN": 2,
+     "backend-js/RUN": 7,
+     "backend-deps/RUN": 2
+    },
+    "run_files": [
+     ".gitignore",
+     "backend/database.sqlite",
+     "backend/auth.js",
+     "backend/test/api/backend.api.test.js",
+     "backend/test/helpers/backend-server.js",
+     "backend/test/run-coverage.js",
+     "backend/test/smoke/backend.smoke.test.js",
+     "backend/test/unit/auth.test.js"
+    ]
+   },
+   "final": {
+    "decision": "RUN",
+    "level": "L1 smoke + L3 (Stress/Spike) lượt tuần",
+    "reason": "RUN: backend-deps (2 tệp)",
+    "groups": {
+     "docs-ci-other/SKIP": 2,
+     "backend-not-loaded/SKIP": 7,
+     "seed-db-file/SKIP": 1,
+     "backend-deps/RUN": 2
+    },
+    "run_files": [
+     "backend/package-lock.json",
+     "backend/package.json"
+    ]
+   }
+  },
+  {
+   "source": "PR (public API)",
+   "id": "PR 2",
+   "date": "2026-07-23",
+   "title": "(không lưu tiêu đề)",
+   "n_files": 14,
+   "files_truncated": false,
+   "draft": {
+    "decision": "RUN",
+    "level": "L1 smoke",
+    "reason": "RUN: unknown (10 tệp)",
+    "groups": {
+     "ci-tests/SKIP": 1,
+     "unknown/RUN": 10,
+     "docs/SKIP": 3
+    },
+    "run_files": [
+     ".gitignore",
+     "backend/database.sqlite",
+     "contract_testing/…/*.json",
+     "contract_testing/…/*.json",
+     "contract_testing/…/*.json",
+     "contract_testing/…/*.js",
+     "contract_testing/…/*.js",
+     "contract_testing/…/*.js"
+    ]
+   },
+   "final": {
+    "decision": "SKIP",
+    "level": null,
+    "reason": "SKIP: chỉ có docs-ci-other (13), seed-db-file (1)",
+    "groups": {
+     "docs-ci-other/SKIP": 13,
+     "seed-db-file/SKIP": 1
+    },
+    "run_files": []
+   }
+  },
+  {
+   "source": "PR (public API)",
+   "id": "PR 3",
+   "date": "2026-08-07",
+   "title": "(không lưu tiêu đề)",
+   "n_files": 14,
+   "files_truncated": false,
+   "draft": {
+    "decision": "RUN",
+    "level": "L1 smoke",
+    "reason": "RUN: unknown (10 tệp)",
+    "groups": {
+     "ci-tests/SKIP": 1,
+     "unknown/RUN": 10,
+     "docs/SKIP": 3
+    },
+    "run_files": [
+     ".gitignore",
+     "backend/database.sqlite",
+     "contract_testing/…/*.json",
+     "contract_testing/…/*.json",
+     "contract_testing/…/*.json",
+     "contract_testing/…/*.js",
+     "contract_testing/…/*.js",
+     "contract_testing/…/*.js"
+    ]
+   },
+   "final": {
+    "decision": "SKIP",
+    "level": null,
+    "reason": "SKIP: chỉ có docs-ci-other (13), seed-db-file (1)",
+    "groups": {
+     "docs-ci-other/SKIP": 13,
+     "seed-db-file/SKIP": 1
+    },
+    "run_files": []
+   }
+  },
+  {
+   "source": "PR (public API)",
+   "id": "PR 4",
+   "date": "2026-08-09",
+   "title": "(không lưu tiêu đề)",
+   "n_files": 14,
+   "files_truncated": false,
+   "draft": {
+    "decision": "RUN",
+    "level": "L1 smoke",
+    "reason": "RUN: unknown (10 tệp)",
+    "groups": {
+     "ci-tests/SKIP": 1,
+     "unknown/RUN": 10,
+     "docs/SKIP": 3
+    },
+    "run_files": [
+     ".gitignore",
+     "backend/database.sqlite",
+     "contract_testing/…/*.json",
+     "contract_testing/…/*.json",
+     "contract_testing/…/*.json",
+     "contract_testing/…/*.js",
+     "contract_testing/…/*.js",
+     "contract_testing/…/*.js"
+    ]
+   },
+   "final": {
+    "decision": "SKIP",
+    "level": null,
+    "reason": "SKIP: chỉ có docs-ci-other (13), seed-db-file (1)",
+    "groups": {
+     "docs-ci-other/SKIP": 13,
+     "seed-db-file/SKIP": 1
+    },
+    "run_files": []
+   }
+  },
+  {
+   "source": "PR (public API)",
+   "id": "PR 5",
+   "date": "2026-08-21",
+   "title": "(không lưu tiêu đề)",
+   "n_files": 18,
+   "files_truncated": false,
+   "draft": {
+    "decision": "RUN",
+    "level": "L1 smoke + L3 (Stress/Spike) lượt tuần",
+    "reason": "RUN: unknown (2 tệp), backend-deps (2 tệp), backend-js (6 tệp)",
+    "groups": {
+     "ci-tests/SKIP": 8,
+     "unknown/RUN": 2,
+     "backend-deps/RUN": 2,
+     "backend-js/RUN": 6
+    },
+    "run_files": [
+     ".gitignore",
+     "backend/database.sqlite",
+     "backend/package-lock.json",
+     "backend/package.json",
+     "backend/test/api/backend.api.test.js",
+     "backend/test/helpers/backend-server.js",
+     "backend/test/run-coverage.js",
+     "backend/test/smoke/backend.smoke.test.js"
+    ]
+   },
+   "final": {
+    "decision": "RUN",
+    "level": "L1 smoke + L3 (Stress/Spike) lượt tuần",
+    "reason": "RUN: backend-deps (2 tệp)",
+    "groups": {
+     "docs-ci-other/SKIP": 9,
+     "seed-db-file/SKIP": 1,
+     "backend-deps/RUN": 2,
+     "backend-not-loaded/SKIP": 6
+    },
+    "run_files": [
+     "backend/package-lock.json",
+     "backend/package.json"
+    ]
+   }
+  },
+  {
+   "source": "PR (public API)",
+   "id": "PR 6",
+   "date": "2026-09-16",
+   "title": "(không lưu tiêu đề)",
+   "n_files": 22,
+   "files_truncated": false,
+   "draft": {
+    "decision": "RUN",
+    "level": "L1 smoke + L3 (Stress/Spike) lượt tuần",
+    "reason": "RUN: unknown (5 tệp), run-config (2 tệp), backend-js (3 tệp)",
+    "groups": {
+     "unknown/RUN": 5,
+     "run-config/RUN": 2,
+     "backend-js/RUN": 3,
+     "docs/SKIP": 2,
+     "frontend/SKIP": 10
+    },
+    "run_files": [
+     ".dockerignore",
+     ".gitignore",
+     "deploy/Dockerfile.backend",
+     "deploy/Dockerfile.frontend",
+     "deploy/nginx.conf",
+     ".env.example",
+     "compose.yaml",
+     "backend/database.js"
+    ]
+   },
+   "final": {
+    "decision": "RUN",
+    "level": "L1 smoke + L3 (Stress/Spike) lượt tuần",
+    "reason": "RUN: run-config (6 tệp), runtime-closure (2 tệp)",
+    "groups": {
+     "docs-ci-other/SKIP": 3,
+     "run-config/RUN": 6,
+     "runtime-closure/RUN": 2,
+     "backend-not-loaded/SKIP": 1,
+     "frontend/SKIP": 10
+    },
+    "run_files": [
+     ".env.example",
+     "compose.yaml",
+     "deploy/Dockerfile.backend",
+     "deploy/Dockerfile.frontend",
+     "deploy/README.md",
+     "deploy/nginx.conf",
+     "backend/database.js",
+     "backend/server.js"
+    ]
+   }
+  },
+  {
+   "source": "PR (public API)",
+   "id": "PR 7",
+   "date": "2026-10-15",
+   "title": "(không lưu tiêu đề)",
+   "n_files": 21,
+   "files_truncated": false,
+   "draft": {
+    "decision": "RUN",
+    "level": "L1 smoke + L3 (Stress/Spike) lượt tuần",
+    "reason": "RUN: unknown (3 tệp), backend-deps (2 tệp), backend-js (5 tệp)",
+    "groups": {
+     "unknown/RUN": 3,
+     "docs/SKIP": 11,
+     "backend-deps/RUN": 2,
+     "backend-js/RUN": 5
+    },
+    "run_files": [
+     ".gitignore",
+     "Weekly_Reports/…/*.png",
+     "Weekly_Reports/…/*.png",
+     "backend/package-lock.json",
+     "backend/package.json",
+     "backend/server.js",
+     "backend/tests/auth.test.js",
+     "backend/tests/coupons.test.js"
+    ]
+   },
+   "final": {
+    "decision": "RUN",
+    "level": "L1 smoke + L3 (Stress/Spike) lượt tuần",
+    "reason": "RUN: backend-deps (2 tệp), runtime-closure (1 tệp)",
+    "groups": {
+     "docs-ci-other/SKIP": 14,
+     "backend-deps/RUN": 2,
+     "runtime-closure/RUN": 1,
+     "backend-not-loaded/SKIP": 4
+    },
+    "run_files": [
+     "backend/package-lock.json",
+     "backend/package.json",
+     "backend/server.js"
+    ]
+   }
+  },
+  {
+   "source": "PR (public API)",
+   "id": "PR 8",
+   "date": "2026-10-16",
+   "title": "(không lưu tiêu đề)",
+   "n_files": 29,
+   "files_truncated": false,
+   "draft": {
+    "decision": "RUN",
+    "level": "L1 smoke + L3 (Stress/Spike) lượt tuần",
+    "reason": "RUN: unknown (9 tệp), backend-deps (2 tệp), backend-js (6 tệp)",
+    "groups": {
+     "ci-tests/SKIP": 1,
+     "unknown/RUN": 9,
+     "docs/SKIP": 11,
+     "backend-deps/RUN": 2,
+     "backend-js/RUN": 6
+    },
+    "run_files": [
+     ".gitignore",
+     "Weekly_Reports/…/*.png",
+     "Weekly_Reports/…/*.png",
+     "Weekly_Reports/…/*.png",
+     "Weekly_Reports/…/*.png",
+     "Weekly_Reports/…/*.png",
+     "Weekly_Reports/…/*.png",
+     "Weekly_Reports/…/*.png"
+    ]
+   },
+   "final": {
+    "decision": "RUN",
+    "level": "L1 smoke + L3 (Stress/Spike) lượt tuần",
+    "reason": "RUN: backend-deps (2 tệp), runtime-closure (1 tệp)",
+    "groups": {
+     "docs-ci-other/SKIP": 21,
+     "backend-deps/RUN": 2,
+     "runtime-closure/RUN": 1,
+     "backend-not-loaded/SKIP": 5
+    },
+    "run_files": [
+     "backend/package-lock.json",
+     "backend/package.json",
+     "backend/server.js"
+    ]
+   }
+  },
+  {
+   "source": "PR (public API)",
+   "id": "PR 9",
+   "date": "2026-10-16",
+   "title": "(không lưu tiêu đề)",
+   "n_files": 25,
+   "files_truncated": false,
+   "draft": {
+    "decision": "RUN",
+    "level": "L1 smoke + L3 (Stress/Spike) lượt tuần",
+    "reason": "RUN: unknown (5 tệp), backend-deps (2 tệp), backend-js (5 tệp)",
+    "groups": {
+     "ci-tests/SKIP": 1,
+     "unknown/RUN": 5,
+     "docs/SKIP": 12,
+     "backend-deps/RUN": 2,
+     "backend-js/RUN": 5
+    },
+    "run_files": [
+     ".gitignore",
+     "Weekly_Reports/…/*.png",
+     "Weekly_Reports/…/*.png",
+     "Weekly_Reports/…/*.png",
+     "Weekly_Reports/…/*.png",
+     "backend/package-lock.json",
+     "backend/package.json",
+     "backend/server.js"
+    ]
+   },
+   "final": {
+    "decision": "RUN",
+    "level": "L1 smoke + L3 (Stress/Spike) lượt tuần",
+    "reason": "RUN: backend-deps (2 tệp), runtime-closure (1 tệp)",
+    "groups": {
+     "docs-ci-other/SKIP": 18,
+     "backend-deps/RUN": 2,
+     "runtime-closure/RUN": 1,
+     "backend-not-loaded/SKIP": 4
+    },
+    "run_files": [
+     "backend/package-lock.json",
+     "backend/package.json",
+     "backend/server.js"
+    ]
+   }
+  },
+  {
+   "source": "PR (public API)",
+   "id": "PR 10",
+   "date": "2026-10-18",
+   "title": "(không lưu tiêu đề)",
+   "n_files": 75,
+   "files_truncated": false,
+   "draft": {
+    "decision": "RUN",
+    "level": "L1 smoke",
+    "reason": "RUN: unknown (48 tệp), run-config (1 tệp), backend-js (2 tệp)",
+    "groups": {
+     "unknown/RUN": 48,
+     "docs/SKIP": 24,
+     "run-config/RUN": 1,
+     "backend-js/RUN": 2
+    },
+    "run_files": [
+     ".gitignore",
+     "thư-mục-khác/…/*(không đuôi)",
+     "thư-mục-khác/…/*.py",
+     "thư-mục-khác/…/*.py",
+     "thư-mục-khác/…/*.py",
+     "thư-mục-khác/…/*.json",
+     "thư-mục-khác/…/*.py",
+     "thư-mục-khác/…/*.py"
+    ]
+   },
+   "final": {
+    "decision": "SKIP",
+    "level": null,
+    "reason": "SKIP: chỉ có docs-ci-other (69), backend-not-loaded (4), seed-db-file (2)",
+    "groups": {
+     "docs-ci-other/SKIP": 69,
+     "backend-not-loaded/SKIP": 4,
+     "seed-db-file/SKIP": 2
+    },
+    "run_files": []
+   }
+  },
+  {
+   "source": "PR (public API)",
+   "id": "PR 24",
+   "date": "2026-10-22",
+   "title": "(không lưu tiêu đề)",
+   "n_files": 78,
+   "files_truncated": false,
+   "draft": {
+    "decision": "RUN",
+    "level": "L1 smoke + L3 (Stress/Spike) lượt tuần",
+    "reason": "RUN: unknown (24 tệp), backend-js (13 tệp), backend-deps (2 tệp)",
+    "groups": {
+     "ci-tests/SKIP": 6,
+     "unknown/RUN": 24,
+     "docs/SKIP": 33,
+     "backend-js/RUN": 13,
+     "backend-deps/RUN": 2
+    },
+    "run_files": [
+     ".gitignore",
+     "Weekly_Reports/…/*.pdf",
+     "Weekly_Reports/…/*.pdf",
+     "Weekly_Reports/…/*.pdf",
+     "Weekly_Reports/…/*.txt",
+     "Weekly_Reports/…/*.txt",
+     "Weekly_Reports/…/*.png",
+     "Weekly_Reports/…/*.png"
+    ]
+   },
+   "final": {
+    "decision": "RUN",
+    "level": "L1 smoke + L3 (Stress/Spike) lượt tuần",
+    "reason": "RUN: runtime-closure (2 tệp), backend-deps (2 tệp)",
+    "groups": {
+     "docs-ci-other/SKIP": 61,
+     "backend-not-loaded/SKIP": 13,
+     "runtime-closure/RUN": 2,
+     "backend-deps/RUN": 2
+    },
+    "run_files": [
+     "backend/database.js",
+     "backend/server.js",
+     "backend/package-lock.json",
+     "backend/package.json"
+    ]
+   }
+  },
+  {
+   "source": "PR (public API)",
+   "id": "PR 25",
+   "date": "2026-10-23",
+   "title": "(không lưu tiêu đề)",
+   "n_files": 29,
+   "files_truncated": false,
+   "draft": {
+    "decision": "RUN",
+    "level": "L1 smoke",
+    "reason": "RUN: unknown (7 tệp)",
+    "groups": {
+     "ci-tests/SKIP": 14,
+     "unknown/RUN": 7,
+     "docs/SKIP": 7,
+     "frontend/SKIP": 1
+    },
+    "run_files": [
+     ".gitignore",
+     "backend/.gitignore",
+     "backend/database.sqlite",
+     "package-lock.json",
+     "package.json",
+     "playwright.config.ts",
+     "tsconfig.json"
+    ]
+   },
+   "final": {
+    "decision": "SKIP",
+    "level": null,
+    "reason": "SKIP: chỉ có docs-ci-other (26), backend-not-loaded (1), seed-db-file (1), frontend (1)",
+    "groups": {
+     "docs-ci-other/SKIP": 26,
+     "backend-not-loaded/SKIP": 1,
+     "seed-db-file/SKIP": 1,
+     "frontend/SKIP": 1
+    },
+    "run_files": []
+   }
+  },
+  {
+   "source": "PR (public API)",
+   "id": "PR 26",
+   "date": "2026-10-28",
+   "title": "(không lưu tiêu đề)",
+   "n_files": 100,
+   "files_truncated": true,
+   "draft": {
+    "decision": "RUN",
+    "level": "L1 smoke",
+    "reason": "RUN: unknown (83 tệp)",
+    "groups": {
+     "unknown/RUN": 83,
+     "docs/SKIP": 17
+    },
+    "run_files": [
+     ".gitignore",
+     "thư-mục-khác/…/*(không đuôi)",
+     "thư-mục-khác/…/*(không đuôi)",
+     "thư-mục-khác/…/*.csv",
+     "thư-mục-khác/…/*.json",
+     "thư-mục-khác/…/*.png",
+     "thư-mục-khác/…/*.png",
+     "thư-mục-khác/…/*.png"
+    ]
+   },
+   "final": {
+    "decision": "RUN",
+    "level": "L1 smoke (thận trọng)",
+    "reason": "RUN (thận trọng): danh sách tệp bị API cắt ở 100 — pipeline thật phải dùng git diff trong clone; 100 tệp thấy được: SKIP: chỉ có docs-ci-other (100)",
+    "groups": {
+     "docs-ci-other/SKIP": 100
+    },
+    "run_files": []
+   }
+  },
+  {
+   "source": "PR (public API)",
+   "id": "PR 27",
+   "date": "2026-10-29",
+   "title": "(không lưu tiêu đề)",
+   "n_files": 100,
+   "files_truncated": true,
+   "draft": {
+    "decision": "RUN",
+    "level": "L1 smoke",
+    "reason": "RUN: unknown (88 tệp)",
+    "groups": {
+     "ci-tests/SKIP": 7,
+     "unknown/RUN": 88,
+     "docs/SKIP": 5
+    },
+    "run_files": [
+     ".gitignore",
+     "Materials/…/*(không đuôi)",
+     "Materials/…/*.json",
+     "Materials/…/*.json",
+     "Materials/…/*.json",
+     "Materials/…/*.txt",
+     "Materials/…/*.json",
+     "Materials/…/*.txt"
+    ]
+   },
+   "final": {
+    "decision": "RUN",
+    "level": "L1 smoke (thận trọng)",
+    "reason": "RUN (thận trọng): danh sách tệp bị API cắt ở 100 — pipeline thật phải dùng git diff trong clone; 100 tệp thấy được: SKIP: chỉ có docs-ci-other (100)",
+    "groups": {
+     "docs-ci-other/SKIP": 100
+    },
+    "run_files": []
+   }
+  }
+ ],
+ "windows": {
+  "calib-100VU": {
+   "desc": "calibration P02b bậc 100 VU (think 1–3 s), 45 s",
+   "source": "_tools\\HW05\\work\\p02b-calibration\\run\\calibration.jtl",
+   "from_s": 135,
+   "to_s": 180,
+   "n": 2240,
+   "p95": {
+    "01": 9,
+    "02": 8,
+    "03": 7,
+    "04": 5,
+    "05": 10,
+    "06": 8
+   }
+  },
+  "load-hold": {
+   "desc": "Load chính thức, pha giữ 100 VU, 300 s",
+   "source": "HW05\\results\\23120229_Load_20261130\\23120229_Load_20261130.jtl",
+   "from_s": 120,
+   "to_s": 420,
+   "n": 14857,
+   "p95": {
+    "01": 4,
+    "02": 3,
+    "03": 3,
+    "04": 2,
+    "05": 6,
+    "06": 3
+   }
+  },
+  "load-hold-3min": {
+   "desc": "Load chính thức, 3 phút đầu pha giữ (cỡ run L1)",
+   "source": "HW05\\results\\23120229_Load_20261130\\23120229_Load_20261130.jtl",
+   "from_s": 120,
+   "to_s": 300,
+   "n": 8983,
+   "p95": {
+    "01": 4,
+    "02": 3,
+    "03": 3,
+    "04": 2,
+    "05": 6,
+    "06": 3
+   }
+  },
+  "spike-base": {
+   "desc": "Spike, pha nền 100 VU (think 1–3 s), 90 s",
+   "source": "HW05\\results\\23120229_Spike_20261130\\23120229_Spike_20261130.jtl",
+   "from_s": 30,
+   "to_s": 120,
+   "n": 4587,
+   "p95": {
+    "01": 7,
+    "02": 6,
+    "03": 6,
+    "04": 3,
+    "05": 9,
+    "06": 6
+   }
+  },
+  "stress-S1": {
+   "desc": "Stress bậc 1, 50 VU think 0,2–0,5 s (DB ~0,5–3 nghìn đơn)",
+   "source": "HW05\\results\\23120229_Stress_20261130\\23120229_Stress_20261130.jtl",
+   "from_s": 15,
+   "to_s": 60,
+   "n": 6329,
+   "p95": {
+    "01": 5,
+    "02": 5,
+    "03": 4,
+    "04": 3,
+    "05": 7,
+    "06": 5
+   }
+  },
+  "stress-recovery": {
+   "desc": "Stress pha hạ tải, 50 VU think 0,2–0,5 s (DB ~26 nghìn đơn)",
+   "source": "HW05\\results\\23120229_Stress_20261130\\23120229_Stress_20261130.jtl",
+   "from_s": 375,
+   "to_s": 420,
+   "n": 6280,
+   "p95": {
+    "01": 8,
+    "02": 7,
+    "03": 8,
+    "04": 3,
+    "05": 11,
+    "06": 12
+   }
+  },
+  "stress-S6": {
+   "desc": "Stress bậc 6, 400 VU (quá tải)",
+   "source": "HW05\\results\\23120229_Stress_20261130\\23120229_Stress_20261130.jtl",
+   "from_s": 315,
+   "to_s": 360,
+   "n": 26333,
+   "p95": {
+    "01": 842,
+    "02": 764,
+    "03": 692,
+    "04": 299,
+    "05": 806,
+    "06": 883
+   }
+  },
+  "soak100-first": {
+   "desc": "Soak 100 VU, 2 phút đầu pha soak",
+   "source": "HW05\\results\\23120229_Soak_20261201-100vu\\23120229_Soak_20261201-100vu.jtl",
+   "from_s": 60,
+   "to_s": 180,
+   "n": 32863,
+   "p95": {
+    "01": 14,
+    "02": 13,
+    "03": 13,
+    "04": 5,
+    "05": 15,
+    "06": 13
+   }
+  },
+  "soak100-last": {
+   "desc": "Soak 100 VU, 2 phút cuối (cùng code, DB đã ~37–40 nghìn đơn)",
+   "source": "HW05\\results\\23120229_Soak_20261201-100vu\\23120229_Soak_20261201-100vu.jtl",
+   "from_s": 780,
+   "to_s": 900,
+   "n": 32890,
+   "p95": {
+    "01": 30,
+    "02": 27,
+    "03": 30,
+    "04": 10,
+    "05": 31,
+    "06": 33
+   }
+  },
+  "smoke1vu": {
+   "desc": "smoke 1 VU P00",
+   "source": "_tools\\HW05\\work\\smoke\\run-1vu\\p00_smoke_1vu.jtl",
+   "from_s": 0,
+   "to_s": null,
+   "n": 120,
+   "p95": {
+    "01": 7,
+    "02": 5,
+    "03": 6,
+    "04": 7,
+    "05": 10,
+    "06": 5
+   }
+  },
+  "synthetic": {
+   "desc": "candidate giả lập P01 (checkout ×3)",
+   "source": "_tools\\HW05\\work\\p01-skill-check\\synthetic-candidate.jtl",
+   "from_s": 0,
+   "to_s": null,
+   "n": 120,
+   "p95": {
+    "01": 7,
+    "02": 6,
+    "03": 6,
+    "04": 7,
+    "05": 30,
+    "06": 5
+   }
+  }
+ },
+ "pairs": [
+  {
+   "id": "N1",
+   "baseline": "load-hold",
+   "candidate": "calib-100VU",
+   "kind": "nhiễu (cùng hình tải, khác run)",
+   "expect": "không regression",
+   "gates": {
+    "A: chỉ % (20%, sàn 0 ms)": {
+     "exit": 1,
+     "regression_labels": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06"
+     ],
+     "cmd": "p95_regression.py windows/load-hold.jtl windows/calib-100VU.jtl --threshold-pct 20 --min-abs-ms 0 --min-samples 20"
+    },
+    "B: đề xuất (20% + 5 ms)": {
+     "exit": 0,
+     "regression_labels": [],
+     "cmd": "p95_regression.py windows/load-hold.jtl windows/calib-100VU.jtl --threshold-pct 20 --min-abs-ms 5 --min-samples 20"
+    },
+    "C: chặt sàn (20% + 10 ms)": {
+     "exit": 0,
+     "regression_labels": [],
+     "cmd": "p95_regression.py windows/load-hold.jtl windows/calib-100VU.jtl --threshold-pct 20 --min-abs-ms 10 --min-samples 20"
+    }
+   },
+   "ci95_delta_p95": {
+    "01": [
+     3,
+     6
+    ],
+    "02": [
+     4,
+     6
+    ],
+    "03": [
+     4,
+     5
+    ],
+    "04": [
+     3,
+     4
+    ],
+    "05": [
+     3,
+     5
+    ],
+    "06": [
+     3,
+     6
+    ]
+   }
+  },
+  {
+   "id": "N2",
+   "baseline": "calib-100VU",
+   "candidate": "load-hold",
+   "kind": "nhiễu (đảo chiều)",
+   "expect": "không regression",
+   "gates": {
+    "A: chỉ % (20%, sàn 0 ms)": {
+     "exit": 0,
+     "regression_labels": [],
+     "cmd": "p95_regression.py windows/calib-100VU.jtl windows/load-hold.jtl --threshold-pct 20 --min-abs-ms 0 --min-samples 20"
+    },
+    "B: đề xuất (20% + 5 ms)": {
+     "exit": 0,
+     "regression_labels": [],
+     "cmd": "p95_regression.py windows/calib-100VU.jtl windows/load-hold.jtl --threshold-pct 20 --min-abs-ms 5 --min-samples 20"
+    },
+    "C: chặt sàn (20% + 10 ms)": {
+     "exit": 0,
+     "regression_labels": [],
+     "cmd": "p95_regression.py windows/calib-100VU.jtl windows/load-hold.jtl --threshold-pct 20 --min-abs-ms 10 --min-samples 20"
+    }
+   },
+   "ci95_delta_p95": {
+    "01": [
+     -6,
+     -3
+    ],
+    "02": [
+     -6,
+     -4
+    ],
+    "03": [
+     -5,
+     -4
+    ],
+    "04": [
+     -4,
+     -3
+    ],
+    "05": [
+     -5,
+     -3
+    ],
+    "06": [
+     -5,
+     -3
+    ]
+   }
+  },
+  {
+   "id": "N3",
+   "baseline": "load-hold",
+   "candidate": "spike-base",
+   "kind": "nhiễu (cùng hình tải, khác run)",
+   "expect": "không regression",
+   "gates": {
+    "A: chỉ % (20%, sàn 0 ms)": {
+     "exit": 1,
+     "regression_labels": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06"
+     ],
+     "cmd": "p95_regression.py windows/load-hold.jtl windows/spike-base.jtl --threshold-pct 20 --min-abs-ms 0 --min-samples 20"
+    },
+    "B: đề xuất (20% + 5 ms)": {
+     "exit": 0,
+     "regression_labels": [],
+     "cmd": "p95_regression.py windows/load-hold.jtl windows/spike-base.jtl --threshold-pct 20 --min-abs-ms 5 --min-samples 20"
+    },
+    "C: chặt sàn (20% + 10 ms)": {
+     "exit": 0,
+     "regression_labels": [],
+     "cmd": "p95_regression.py windows/load-hold.jtl windows/spike-base.jtl --threshold-pct 20 --min-abs-ms 10 --min-samples 20"
+    }
+   },
+   "ci95_delta_p95": {
+    "01": [
+     2,
+     3
+    ],
+    "02": [
+     2,
+     3
+    ],
+    "03": [
+     3,
+     4
+    ],
+    "04": [
+     1,
+     1
+    ],
+    "05": [
+     1,
+     3
+    ],
+    "06": [
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "id": "N4",
+   "baseline": "load-hold-3min",
+   "candidate": "spike-base",
+   "kind": "nhiễu, baseline cỡ L1",
+   "expect": "không regression",
+   "gates": {
+    "A: chỉ % (20%, sàn 0 ms)": {
+     "exit": 1,
+     "regression_labels": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06"
+     ],
+     "cmd": "p95_regression.py windows/load-hold-3min.jtl windows/spike-base.jtl --threshold-pct 20 --min-abs-ms 0 --min-samples 20"
+    },
+    "B: đề xuất (20% + 5 ms)": {
+     "exit": 0,
+     "regression_labels": [],
+     "cmd": "p95_regression.py windows/load-hold-3min.jtl windows/spike-base.jtl --threshold-pct 20 --min-abs-ms 5 --min-samples 20"
+    },
+    "C: chặt sàn (20% + 10 ms)": {
+     "exit": 0,
+     "regression_labels": [],
+     "cmd": "p95_regression.py windows/load-hold-3min.jtl windows/spike-base.jtl --threshold-pct 20 --min-abs-ms 10 --min-samples 20"
+    }
+   },
+   "ci95_delta_p95": {
+    "01": [
+     2,
+     3
+    ],
+    "02": [
+     2,
+     3
+    ],
+    "03": [
+     3,
+     4
+    ],
+    "04": [
+     1,
+     1
+    ],
+    "05": [
+     1,
+     3
+    ],
+    "06": [
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "id": "D1",
+   "baseline": "stress-S1",
+   "candidate": "stress-recovery",
+   "kind": "trôi do dữ liệu tích lũy (cùng code, cùng tải)",
+   "expect": "không regression (không đổi code)",
+   "gates": {
+    "A: chỉ % (20%, sàn 0 ms)": {
+     "exit": 1,
+     "regression_labels": [
+      "01",
+      "02",
+      "03",
+      "05",
+      "06"
+     ],
+     "cmd": "p95_regression.py windows/stress-S1.jtl windows/stress-recovery.jtl --threshold-pct 20 --min-abs-ms 0 --min-samples 20"
+    },
+    "B: đề xuất (20% + 5 ms)": {
+     "exit": 1,
+     "regression_labels": [
+      "06"
+     ],
+     "cmd": "p95_regression.py windows/stress-S1.jtl windows/stress-recovery.jtl --threshold-pct 20 --min-abs-ms 5 --min-samples 20"
+    },
+    "C: chặt sàn (20% + 10 ms)": {
+     "exit": 0,
+     "regression_labels": [],
+     "cmd": "p95_regression.py windows/stress-S1.jtl windows/stress-recovery.jtl --threshold-pct 20 --min-abs-ms 10 --min-samples 20"
+    }
+   },
+   "ci95_delta_p95": {
+    "01": [
+     2,
+     4
+    ],
+    "02": [
+     2,
+     4
+    ],
+    "03": [
+     4,
+     7
+    ],
+    "04": [
+     -1,
+     0
+    ],
+    "05": [
+     2,
+     6
+    ],
+    "06": [
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "id": "D2",
+   "baseline": "soak100-first",
+   "candidate": "soak100-last",
+   "kind": "trôi do dữ liệu tích lũy (cùng code, cùng tải)",
+   "expect": "không regression (không đổi code)",
+   "gates": {
+    "A: chỉ % (20%, sàn 0 ms)": {
+     "exit": 1,
+     "regression_labels": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06"
+     ],
+     "cmd": "p95_regression.py windows/soak100-first.jtl windows/soak100-last.jtl --threshold-pct 20 --min-abs-ms 0 --min-samples 20"
+    },
+    "B: đề xuất (20% + 5 ms)": {
+     "exit": 1,
+     "regression_labels": [
+      "01",
+      "02",
+      "03",
+      "05",
+      "06"
+     ],
+     "cmd": "p95_regression.py windows/soak100-first.jtl windows/soak100-last.jtl --threshold-pct 20 --min-abs-ms 5 --min-samples 20"
+    },
+    "C: chặt sàn (20% + 10 ms)": {
+     "exit": 1,
+     "regression_labels": [
+      "01",
+      "02",
+      "03",
+      "05",
+      "06"
+     ],
+     "cmd": "p95_regression.py windows/soak100-first.jtl windows/soak100-last.jtl --threshold-pct 20 --min-abs-ms 10 --min-samples 20"
+    }
+   },
+   "ci95_delta_p95": {
+    "01": [
+     14,
+     18
+    ],
+    "02": [
+     13,
+     17
+    ],
+    "03": [
+     15,
+     19
+    ],
+    "04": [
+     4,
+     5
+    ],
+    "05": [
+     14,
+     19
+    ],
+    "06": [
+     18,
+     21
+    ]
+   }
+  },
+  {
+   "id": "R1",
+   "baseline": "load-hold",
+   "candidate": "stress-S6",
+   "kind": "đối chứng dương (quá tải thật)",
+   "expect": "REGRESSION",
+   "gates": {
+    "A: chỉ % (20%, sàn 0 ms)": {
+     "exit": 1,
+     "regression_labels": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06"
+     ],
+     "cmd": "p95_regression.py windows/load-hold.jtl windows/stress-S6.jtl --threshold-pct 20 --min-abs-ms 0 --min-samples 20"
+    },
+    "B: đề xuất (20% + 5 ms)": {
+     "exit": 1,
+     "regression_labels": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06"
+     ],
+     "cmd": "p95_regression.py windows/load-hold.jtl windows/stress-S6.jtl --threshold-pct 20 --min-abs-ms 5 --min-samples 20"
+    },
+    "C: chặt sàn (20% + 10 ms)": {
+     "exit": 1,
+     "regression_labels": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06"
+     ],
+     "cmd": "p95_regression.py windows/load-hold.jtl windows/stress-S6.jtl --threshold-pct 20 --min-abs-ms 10 --min-samples 20"
+    }
+   },
+   "ci95_delta_p95": {
+    "01": [
+     825,
+     846
+    ],
+    "02": [
+     741,
+     777
+    ],
+    "03": [
+     674,
+     707
+    ],
+    "04": [
+     290,
+     306
+    ],
+    "05": [
+     788,
+     811
+    ],
+    "06": [
+     874,
+     889
+    ]
+   }
+  },
+  {
+   "id": "R2",
+   "baseline": "smoke1vu",
+   "candidate": "synthetic",
+   "kind": "đối chứng dương (giả lập P01)",
+   "expect": "REGRESSION",
+   "gates": {
+    "A: chỉ % (20%, sàn 0 ms)": {
+     "exit": 1,
+     "regression_labels": [
+      "05"
+     ],
+     "cmd": "p95_regression.py windows/smoke1vu.jtl windows/synthetic.jtl --threshold-pct 20 --min-abs-ms 0 --min-samples 20"
+    },
+    "B: đề xuất (20% + 5 ms)": {
+     "exit": 1,
+     "regression_labels": [
+      "05"
+     ],
+     "cmd": "p95_regression.py windows/smoke1vu.jtl windows/synthetic.jtl --threshold-pct 20 --min-abs-ms 5 --min-samples 20"
+    },
+    "C: chặt sàn (20% + 10 ms)": {
+     "exit": 1,
+     "regression_labels": [
+      "05"
+     ],
+     "cmd": "p95_regression.py windows/smoke1vu.jtl windows/synthetic.jtl --threshold-pct 20 --min-abs-ms 10 --min-samples 20"
+    }
+   },
+   "ci95_delta_p95": {
+    "01": [
+     -3,
+     2
+    ],
+    "02": [
+     0,
+     2
+    ],
+    "03": [
+     -3,
+     3
+    ],
+    "04": [
+     -2,
+     2
+    ],
+    "05": [
+     16,
+     24
+    ],
+    "06": [
+     -1,
+     1
+    ]
+   }
+  }
+ ]
+}

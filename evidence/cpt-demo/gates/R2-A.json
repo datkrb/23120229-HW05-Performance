@@ -1,0 +1,66 @@
+{
+  "baseline": "D:\\KI7\\testing\\_tools\\HW05\\work\\p07-cpt-demo\\windows\\smoke1vu.jtl",
+  "candidate": "D:\\KI7\\testing\\_tools\\HW05\\work\\p07-cpt-demo\\windows\\synthetic.jtl",
+  "threshold_pct": 20.0,
+  "min_abs_ms": 0.0,
+  "min_samples": 20,
+  "labels": {
+    "01 POST /api/login": {
+      "n_base": 20,
+      "n_cand": 20,
+      "p95_base": 7,
+      "p95_cand": 7,
+      "delta_ms": 0,
+      "delta_pct": 0.0,
+      "status": "OK"
+    },
+    "02 GET /api/products?search": {
+      "n_base": 20,
+      "n_cand": 20,
+      "p95_base": 5,
+      "p95_cand": 6,
+      "delta_ms": 1,
+      "delta_pct": 20.0,
+      "status": "OK"
+    },
+    "03 GET /api/products/:id": {
+      "n_base": 20,
+      "n_cand": 20,
+      "p95_base": 6,
+      "p95_cand": 6,
+      "delta_ms": 0,
+      "delta_pct": 0.0,
+      "status": "OK"
+    },
+    "04 POST /api/cart": {
+      "n_base": 20,
+      "n_cand": 20,
+      "p95_base": 7,
+      "p95_cand": 7,
+      "delta_ms": 0,
+      "delta_pct": 0.0,
+      "status": "OK"
+    },
+    "05 POST /api/checkout": {
+      "n_base": 20,
+      "n_cand": 20,
+      "p95_base": 10,
+      "p95_cand": 30,
+      "delta_ms": 20,
+      "delta_pct": 200.0,
+      "status": "REGRESSION"
+    },
+    "06 GET /api/orders/my-orders": {
+      "n_base": 20,
+      "n_cand": 20,
+      "p95_base": 5,
+      "p95_cand": 5,
+      "delta_ms": 0,
+      "delta_pct": 0.0,
+      "status": "OK"
+    }
+  },
+  "regressions": [
+    "05 POST /api/checkout"
+  ]
+}
