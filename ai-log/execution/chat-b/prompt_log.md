@@ -2419,3 +2419,138 @@ Ngoài ra §7 bàn thêm: độ trễ phản hồi (≤ ~25 phút), tính đại
 
 ```
 
+
+## EXEC-P08-001
+
+```text
+{
+  "id": "EXEC-P08-001",
+  "chat_alias": "chat-b",
+  "thread_id": "same session as EXEC-P00-001 (id not exposed to B)",
+  "redactions": [],
+  "tool": "Claude Code desktop app (Code tab), execution chat B",
+  "model": "claude-opus-5-5 (Opus 5.5, per system environment)",
+  "occurred_at": "2026-12-01T13:40:00+07:00",
+  "timestamp_source": "observed",
+  "chat_role": "execution B (P08)",
+  "prompt_origin": "Composed by the coordinator AI (chat A, session local_187df611-...) and sent via SendMessage.",
+  "source": "Prompt: P08-prompt.txt (verbatim). Output: checkpoint-P08.md (verbatim checkpoint).",
+  "capture_status": "partial",
+  "missing": [
+    "occurred_at approximated from the first tool calls of the turn.",
+    "Full tool call/result transcript not exported."
+  ],
+  "artifact_paths": [
+    "HW05/report.md",
+    "HW05/ai-audit.md",
+    "HW05/ai-critique.md",
+    "HW05/README.md",
+    "HW05/bug-report.md",
+    "HW05/git-log.txt",
+    "HW05/demo/video-script.md",
+    "HW05/demo/skill-video-script.md",
+    "HW05/user-handoff.md",
+    "_tools/HW05/make_audit_table.py",
+    "_tools/HW05/fill_audit_table.py",
+    "_tools/HW05/export_git_log.py",
+    "_tools/HW05/anonymize_cpt_evidence.py"
+  ],
+  "recorded_at": "2026-12-01T13:40:20+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Vai trò: Chat thực hiện. Tiếp tục HW05 (P08 — tài liệu nộp). A đã đối soát P07: **chấp nhận** (commit 10b4c6b → 4793a13): mô hình CPT có gating theo runtime closure (bản đầu 15/16 RUN → bản cuối 10/16 trên commit/PR thật), ngưỡng 20% + 10 ms cho 0/4 cặp nhiễu và bắt 2/2 đối chứng, flow chart PNG/SVG vẽ bằng script, khối Mermaid **chưa** kiểm bằng renderer (ghi đúng giới hạn — giữ ghi chú này trong báo cáo); checklist `review/t3-human-review.md` chờ SV.
+
+Trạng thái review của sinh viên tại thời điểm này: đã duyệt 3 checklist plan (Load/Stress/Spike) và K5/K6 soak; **chưa** điền K1–K4, K7 (`review/soak-human-review.md`), `review/t2-human-review.md`, `review/t3-human-review.md`. Tài liệu phải phản ánh đúng trạng thái này: chỗ phụ thuộc quyết định SV ghi `[CHỜ SV: …]` rõ ràng để dễ tìm và thay sau, **không** viết như thể SV đã duyệt.
+
+Bước này (P08 — viết tài liệu theo đề §9, §10, §12, §14, §15; chưa PDF/ZIP):
+1. `HW05/report.md` — báo cáo chính (Markdown, sẽ ra PDF ở P09): thông tin chung; SUT + phạm vi + workflow 6 bước và cách phủ 3 nhóm endpoint; môi trường/phần cứng (bảng spec, hostname); quy trình AI-first từng bước (P02a–P03b, dẫn bản AI đầu → bản cuối, review AI + human review của SV); bảng **AI sai/thiếu gì và vì sao** (tổng hợp `review/*-ai-findings.md`, gồm cả lỗi autolink #44 mà chat A cũng bỏ sót); dữ liệu CSV; 3 kịch bản: tham số, listener, kết quả số + tiêu chí + kết luận; lockout + quy trình reset (đề tr.5); soak + **endurance threshold có số** (theo kết luận hiện có, phần cách đọc K7 để `[CHỜ SV]`); bug/perf issue #44–#46 (link) ; Task 2 (tóm tắt bảng misinterpretation với giá trị đúng từ `.jtl`, feasible/hallucinated); Task 3 (mô hình, flow chart PNG nhúng, trade-off) trong phần **kết luận** như đề yêu cầu; giới hạn đo (JMeter cùng máy, laptop, ảnh "cùng khung" do SV chụp, run soak 100 VU do SV khởi chạy vì AI bị chặn, gián đoạn phiên ở P04); tham chiếu slide (trang vật lý từ `docs/slide-notes.md`) và nguồn. Mọi số liệu lấy từ `summary.md`/script đã có — không tính lại khác đi; nếu phát hiện mâu thuẫn số giữa các tệp thì ghi và sửa nguồn có lỗi kèm lý do.
+2. `HW05/ai-audit.md` — AI Audit Report (đề §9; dùng nội dung template `template/[AI-02] - FIT@HCMUS - AI Audit Report_Vn.docx`, đọc mẫu thật): câu khai báo "I use AI tools for the following tasks"; bảng mỗi tương tác của **chat B** (tool, model, ngày giờ, prompt — nguyên văn hoặc đường dẫn tới bản nguyên văn trong `ai-log/` + sha256, output — đường dẫn nguyên văn, verdict VALID/INVALID/INCOMPLETE, lý do có nguồn, bản sửa) gồm cả các subagent P06; ghi rõ prompt do AI điều phối (chat A, Claude Code) soạn và chuyển, tài liệu điều phối ở `docs/prompts/` (không phải AI log); thống kê verdict; disclosure (`template/[AI-03]…`) và privacy checklist (`template/[AI-05]…`) — chỉ tick mục có căn cứ. Chữ ký/xác nhận để trống cho SV.
+3. `HW05/ai-critique.md` — **bản nháp** AI Critique 200–300 từ (đề §10: AI sai/thiên lệch/thiếu ở đâu, vì sao không bắt được, nguyên tắc rút ra) dựa trên lỗi **có thật** đã ghi; đếm từ bằng script và ghi số từ; ghi rõ ở đầu: "Bản nháp do AI soạn; sinh viên phải tự viết lại/chỉnh và chịu trách nhiệm" — không ghi là sinh viên viết.
+4. `HW05/README.md` — bảng self-assessment đề §15 (6 tiêu chí, cột Self-Assessed **để trống** cho SV) + test summary: scenarios đã chạy (kể cả soak 2 mức), nhóm endpoint phủ, endurance threshold có số, số bug/perf issue (3, link), link video `[CHỜ SV]`, link repo public `[CHỜ SV]`; cách tái lập (lệnh JMeter, `git lfs pull`).
+5. `HW05/bug-report.md` — 3 issue theo mẫu, link #44–#46, ảnh `evidence/issues/`.
+6. `HW05/git-log.txt` — xuất `git log --stat` (hoặc `--name-status`) đầy đủ của repo HW05 tại thời điểm cuối P08 (tạo bằng script, tái tạo lại ở P09 sau commit cuối).
+7. **Kịch bản video cho SV** `demo/video-script.md`: ≥ 6 phút tổng (có thể mỗi kịch bản 1 clip), **tool + resource monitor cùng khung**, lời thuyết minh tiếng Việt do SV đọc (gợi ý lời theo từng phân đoạn, số liệu thật), checklist trước khi quay (cắm sạc, đóng app riêng tư, Task Manager tab Details + cột PID, reset SUT, lệnh chạy rút gọn để quay — ghi kết quả vào thư mục tạm, không ghi đè `results/`), và chỗ chụp ảnh "cùng khung" cho Load/Stress/Spike vào `evidence/runs/<plan>/`. `demo/skill-video-script.md` cho video demo skill (đề §7: dùng skill end-to-end trên một nhóm endpoint hoàn chỉnh — đề xuất nhóm nào, các lệnh skill theo thứ tự, thời lượng). AI không quay/upload.
+8. `HW05/user-handoff.md` — danh sách việc còn lại của SV theo thứ tự ưu tiên: điền K1–K4/K7, t2, t3 review; viết lại critique; ảnh cùng khung; 2 video + upload YouTube unlisted; tạo repo public + push (kèm LFS) hoặc cho phép A làm; điền self-assessment; ký audit/disclosure. Mỗi mục có đường dẫn tệp.
+9. Cập nhật manifest (mọi yêu cầu §14 → tệp/trạng thái), working-context. Commit từng tài liệu riêng.
+
+Không push, không tạo repo GitHub, không upload.
+AI log: ID `EXEC-P08-…`; prompt do AI điều phối (chat A) soạn và gửi bằng SendMessage.
+Checkpoint: danh sách tài liệu + kích thước, số từ critique, số mục `[CHỜ SV]` và vị trí, mâu thuẫn số liệu đã phát hiện/sửa (nếu có), log ID, commit. Dừng sau P08.
+
+```
+
+
+### AI output (verbatim)
+
+```text
+## Checkpoint P08 — tài liệu nộp (chưa PDF/ZIP)
+
+### Tài liệu
+
+| Tệp | Kích thước | Ghi chú |
+|---|---|---|
+| `report.md` | 34 328 B | Gồm: §1 SUT/workflow; §2 phần cứng; §3 quy trình AI-first P00–P07; §4 AI sai/thiếu gì (F, G, K, H, M; có G4 autolink #44 mà chat A cũng bỏ sót); §5 CSV; §6 Load/Stress/Spike; §7 lockout + reset; §8 soak + endurance threshold; §9 Task 2; §10 issue #44–#46; §11 giới hạn đo; §12 kết luận + Task 3 (nhúng `design/cpt-flow.png`, ghi chú Mermaid chưa kiểm bằng renderer); §13 critique; §14 tham chiếu slide (trang vật lý) |
+| `ai-audit.md` | 23 132 B | Mẫu AI-02: khai báo "I use AI tools for the following tasks", bảng 20 tương tác chat B + subagent (sinh từ JSONL bằng `_tools/HW05/make_audit_table.py` + `fill_audit_table.py`), thống kê VALID 5 (25%) / INVALID 0 / INCOMPLETE 15 (75%); AI-03 disclosure; AI-05 privacy (chỉ tick mục có căn cứ); chữ ký trống |
+| `ai-critique.md` | 2 396 B | **Bản nháp AI**, phần thân **295 từ** (`_tools/HW04/count_words.py`), ghi rõ ở đầu là sinh viên phải viết lại |
+| `README.md` | 5 716 B | Bảng self-assessment §15 (cột SV trống), test summary (5 run kể cả 2 soak, 3 nhóm endpoint, endurance threshold có số, 3 issue có link), link video/repo `[CHỜ SV]`, lệnh tái lập + `git lfs pull` |
+| `bug-report.md` | 4 855 B | #44–#46 với bước tái hiện, expected/actual, ảnh `evidence/issues/` |
+| `git-log.txt` | (xuất cuối P08) | `_tools/HW05/export_git_log.py` (`git log --stat`, chỉ tên tác giả, không email); tái tạo ở P09 |
+| `demo/video-script.md` | 9 185 B | ~9–10 phút; checklist trước khi quay, lệnh rút gọn ghi vào `_tools/HW05/work/video/`, chỗ chụp ảnh cùng khung `evidence/runs/<plan>/`, lời gợi ý tiếng Việt với số thật |
+| `demo/skill-video-script.md` | 3 784 B | Đề xuất nhóm coupon (chưa dùng trong workflow chính), 9 bước lệnh skill, ~6–8 phút |
+| `user-handoff.md` | 3 462 B | 13 việc của SV theo thứ tự ưu tiên, kèm đường dẫn |
+| `submission-manifest.md` | 15 186 B | R01–R30 cập nhật trạng thái; thêm mục 3a (tài liệu nộp) |
+
+### Các mục `[CHỜ SV]`
+
+Tổng **42** mục thật:
+
+| Tệp | Số mục | Nội dung |
+|---|---|---|
+| `report.md` | 12 | Họ tên/lớp; K1–K4/K7 (§3, §8, §12); t2 (§3, §9 ×2); t3 (§3, §12); ảnh cùng khung (§11); critique (§13) |
+| `ai-audit.md` | 20 | Họ tên/lớp, review, kết luận §5, disclosure, AI-03, các mục AI-05 chưa tick |
+| `README.md` | 5 | Self-assessment, K4/K7, 3 link |
+| `ai-critique.md` | 1 | Viết lại |
+| `demo/video-script.md` | 2 | — |
+| `demo/skill-video-script.md` | 2 | — |
+
+Ngoài ra `report.md` có 1 chỗ nhắc `[CHỜ SV: …]` như ví dụ ở bảng đầu, không phải mục cần điền.
+
+### Mâu thuẫn số liệu / nội dung đã phát hiện và sửa
+
+1. `results/23120229_Soak_20261201/summary.md` ghi `.jtl` "chưa commit" và mức 100 VU "chưa chạy". Cả hai đã cũ (đã commit qua LFS ở P05b, đã chạy 100 VU ở P05c) → thêm ghi chú cập nhật, giữ câu gốc. Commit `2fcc76f`.
+2. `results/soak-threshold.md` ghi "Kết luận (theo K4, **đã duyệt**)" và `analysis/T2-misinterpretations.md` ghi "tiêu chí sinh viên đã duyệt: … K4". Thực tế **K4 chưa được SV duyệt** → đính chính cả hai, thêm finding **K-F4**. Commit `a4ce7dd`.
+3. **Riêng tư:** `evidence/cpt-demo/upstream-prs.json` và `results.json` chứa đường dẫn PR công khai có tên riêng của sinh viên khác.
+   - Đã ẩn danh bằng `anonymize_cpt_evidence.py`; quyết định gating không đổi (0 khác biệt). Commit `58715b2`.
+   - Thêm finding **H8**. Commit `29d55a0` cũ vẫn chứa tên → chờ SV quyết trước khi push.
+4. Không đổi số liệu nào. Số trong `report.md` và `README.md` lấy nguyên từ `summary.md` / `soak-threshold.md` / `T2-*.md`.
+   - Các định nghĩa cửa sổ khác nhau giữa `summary.md` (bậc Stress lấy [+15, +60) s) và Task 2 (`p06_verify.py` lấy [+10, +60) s) là khác **định nghĩa**, không phải mâu thuẫn. Báo cáo dùng số của `summary.md` cho Task 1 và số của Task 2 cho Task 2.
+   - `design/workflow.md` §2.1 còn ghi "300 dòng". Đây là giá trị P02a, đã được giải thích ở bảng lịch sử của chính tệp đó; `report.md` §5 có ghi chú.
+
+### Commit
+
+| Commit | Nội dung |
+|---|---|
+| `2fcc76f` | Ghi chú cập nhật summary soak 150 |
+| `525bade` | `report.md` |
+| `a4ce7dd` | Đính chính K4 |
+| `58715b2` | Ẩn danh evidence cpt-demo |
+| `ff9c3bb` | Finding H8 |
+| `5cc3b1a` | `ai-audit.md` |
+| `83101ea` | `ai-critique.md` |
+| `0645df9` | `bug-report.md` |
+| `a4a3cac` | `README.md` |
+| `0f9e95e` | Kịch bản video |
+| `761bd69` | `user-handoff.md` |
+| `e3123e9` | Manifest + working-context |
+
+Cuối cùng là commit AI log và `git-log.txt`.
+
+**Log:** EXEC-P08-001. Không push, không tạo repo, không upload.
+
+```
+
