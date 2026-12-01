@@ -16,13 +16,13 @@ Student ID `23120229`. Công cụ: JMeter 5.6.3 (Java 24). Workflow duy nhất: 
 | R06 | 3 listener/report view **khác loại**, không lặp (vd View Results Tree, Summary Report, Aggregate Report) | §6 T1 tr.4 | trong 3 `.jmx` | bắt buộc | todo |
 | R07 | Tên plan `{StudentID}_{ScenarioType}_{YYYYMMDD}` (vd `23120229_Load_20261130`) | §6 T1 tr.4, §11 tr.7, §14 tr.8 | tên tệp `.jmx` | bắt buộc, TA kiểm | todo |
 | R08 | Human review & sửa plan AI; báo AI sai/thiếu gì (ramp-up/think-time, thread count, assertion yếu, **thiếu xử lý lockout**) và vì sao | §6 T1 tr.4–5 | report + diff | bắt buộc | todo |
-| R09 | Chạy cả 3 kịch bản; **mỗi run** có ảnh tool + resource usage của process backend | §6 T1 tr.5 | `evidence/runs/` | bắt buộc | todo — ảnh "cùng khung" có thể cần SV |
+| R09 | Chạy cả 3 kịch bản; **mỗi run** có ảnh tool + resource usage của process backend | §6 T1 tr.5 | `evidence/runs/` | bắt buộc | **in-progress** (P04) — 3 run đã chạy (`results/23120229_{Load,Stress,Spike}_20261130/`) có monitor CSV backend/JVM/máy; **ảnh tool + monitor cùng khung: SV** (AI không chụp được Task Manager, xem `evidence/runs/README.md`) |
 | R10 | Hardware report: ảnh dxdiag/screenfetch + bảng spec; hostname khớp HW trước | §6 T1 tr.5, §11 tr.7 | `evidence/hardware/` | bắt buộc, TA kiểm | **done** (P00) — khớp HW04; HW03 chưa thấy chuỗi hostname |
-| R11 | Khi Stress/Spike gây lockout đăng nhập, reset giữa các run và ghi các bước | §6 T1 tr.5 | report + log reset | bắt buộc | in-progress — cơ chế đã đo ở P00 (mục 3) |
-| R12 | Raw `.jtl` đầy đủ (không chỉ summary) + thư mục HTML report | §6 T1 tr.5, §11 tr.7, §14 tr.8 | `results/` | bắt buộc, TA kiểm | todo — hạ tầng đã smoke |
+| R11 | Khi Stress/Spike gây lockout đăng nhập, reset giữa các run và ghi các bước | §6 T1 tr.5 | report + log reset | bắt buộc | **done** (P04) — Stress bật neg-login: lockout thật (N3 = 403 sau 2 lần sai) + `reset-after.txt` có bước; mọi run reset trước/sau |
+| R12 | Raw `.jtl` đầy đủ (không chỉ summary) + thư mục HTML report | §6 T1 tr.5, §11 tr.7, §14 tr.8 | `results/` | bắt buộc, TA kiểm | **done** (P04) — 3 `.jtl` raw (Load 2.9 MB, Stress 29.3 MB, Spike ~11 MB) giữ nguyên byte (`.gitattributes`) + 3 `html-report/` lọc `S0`/`N` |
 | R13 | Soak/endurance ~10–15 phút ở tải bền vững; ngưỡng bằng số cụ thể (max stable RPS, memory ceiling) | §6 T1 tr.5 | `.jtl` + số liệu | bắt buộc | todo |
 | R14 | Video YouTube unlisted ≥ 6 phút (có thể tách mỗi kịch bản 1 clip), tool + resource monitor cùng khung, **giọng Việt của SV** | §6 T1 tr.5, §11 tr.7 | link | bắt buộc, TA kiểm | **SV** |
-| R15 | Bug/performance issue thật lên GitHub Issues có ảnh; perf issue khuyến khích | §6 T1 tr.5 | `bug-report.md` + issue | bắt buộc nếu có bug thật | todo — đăng issue cần SV cho phép |
+| R15 | Bug/performance issue thật lên GitHub Issues có ảnh; perf issue khuyến khích | §6 T1 tr.5 | `bug-report.md` + issue | bắt buộc nếu có bug thật | in-progress — `results/bug-candidates.md` (BC-P04-1…3, không trùng 43 issue); **chưa đăng** (SV quyết định) |
 | R16 | Task 2: AI phân tích `.jtl` + đề xuất ngưỡng | §6 T2 tr.5 | snapshot output AI | bắt buộc | todo |
 | R17 | Task 2: review — mỗi chỗ AI đọc sai chỉ số phải trích **giá trị đúng từ raw `.jtl`** | §6 T2 tr.5 | bảng misinterpretation | bắt buộc | todo |
 | R18 | Task 2: AI đề xuất tối ưu (index, connection pool, SQLite WAL…) → phân loại feasible / hallucinated có lý do | §6 T2 tr.5–6 | bảng phân loại | bắt buộc | todo |
@@ -78,5 +78,9 @@ Bug candidate mới (không trùng 43 issue ở `datkrb/SUT_Issue`): `../_tools/
 | `evidence/hardware/spec.md`, `dxdiag.txt`, `dxdiag-system.png` | P00 | hardware report |
 | `evidence/setup/p00-jmeter-smoke.md` | P00 | cài JMeter (checksum) + smoke 1 VU baseline — không phải plan nộp |
 | `working-context.md` | P00, P01 | bàn giao |
-| `skills/api-performance-testing-jmeter/` | P01 | Agent Skill (bản nộp; nguồn `_tools/skills/`) |
+| `skills/api-performance-testing-jmeter/` | P01, P03b, P04 | Agent Skill (bản nộp; nguồn `_tools/skills/`) |
+| `plans/23120229_{Load,Stress,Spike}_20261130.jmx` | P02c–P03b | 3 test plan nộp |
+| `review/` | P02d–P04 | AI review + checklist SV (đã điền, commit 3c5aa05) |
+| `results/23120229_{Load,Stress,Spike}_20261130/` | P04 | run chính thức: `.jtl`, `html-report/`, monitor CSV, reset log, `run-info.md`, `summary.md` |
+| `results/bug-candidates.md`, `results/_aborted/` | P04 | bug candidate; run hỏng có lý do |
 | `ai-log/execution/chat-b/` | P00 | AI log chat B |
