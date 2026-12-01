@@ -4,6 +4,8 @@ Run chính thức `plans/23120229_Soak_20261201.jmx` (mặc định: 150 VU, ram
 
 `.jtl` raw: 339 748 mẫu (600 `S0` + 339 148 workflow), **57.7 MB** — vượt ngưỡng ~50 MB nên **chưa commit vào git** (giữ trên đĩa, chờ quyết định — xem checkpoint P05).
 
+> **Cập nhật P08 (2026-12-01, chat B):** hai câu "chưa commit vào git" và "chưa chạy" (100 VU) dưới đây đã cũ. `.jtl` này đã được commit qua **Git LFS** (K6, P05b), còn run **100 VU** đã chạy ở `results/23120229_Soak_20261201-100vu/` (K5, sinh viên khởi chạy). Kết luận chung về ngưỡng: `results/soak-threshold.md`. Nội dung gốc bên dưới giữ nguyên để truy vết.
+
 Tái lập:
 
 ```
