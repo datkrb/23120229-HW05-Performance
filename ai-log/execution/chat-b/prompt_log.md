@@ -1124,3 +1124,175 @@ Dừng sau P03b.
 
 ```
 
+
+## EXEC-P04-001
+
+```text
+{
+  "id": "EXEC-P04-001",
+  "tool": "Claude Code desktop app (Code tab), execution chat B",
+  "model": "claude-opus-5-5 (Opus 5.5, per system environment)",
+  "occurred_at": "2026-11-30T21:01:43+07:00",
+  "timestamp_source": "observed",
+  "chat_role": "execution B (official runs P04; preliminary standard analysis, not Task 2 AI analysis)",
+  "chat_alias": "chat-b",
+  "thread_id": "same session as EXEC-P00-001 (id not exposed to B)",
+  "prompt_origin": "AI orchestrator chat A (Claude Code session local_187df611-758f-4f38-bb84-0919dd3aac2f) authored HW05/docs/prompts/P04-EXECUTE.md and sent it to B via SendMessage after the student finished human review; not student-authored. The turn was interrupted by a usage limit (2026-11-30 ~21:30) and resumed on 2026-12-01 ~07:57 after the user typed 'cont'.",
+  "source": "Prompt: cross-session message body received by B, saved verbatim to P04-prompt.txt (identical to HW05/docs/prompts/P04-EXECUTE.md by diff). Output: run folders under HW05/results/, commits 3c5aa05..0d367f5, and the checkpoint message saved verbatim to checkpoint-P04.md. The intermediate stop message sent at the usage limit (Vietnamese status listing what was done/left) is not stored verbatim. Tool calls/results not serialized.",
+  "capture_status": "partial",
+  "missing": [
+    "occurred_at is the first observed tool time after receipt (_tools/HW05/work/p04-start-time.txt); work paused ~21:30 (usage limit) and resumed 2026-12-01 07:57; ended ~08:15+07:00.",
+    "The intermediate status messages at the usage limit (two short replies) are not saved verbatim.",
+    "The user's resume message 'cont' is a short user prompt in this session; it is noted here but not logged as a separate record.",
+    "Full tool call/result transcript not exported; run outputs kept as files.",
+    "The final chat reply adds the hash of the commit containing this log, unknown when the record was written."
+  ],
+  "artifact_paths": [
+    "HW05/results/23120229_Load_20261130/",
+    "HW05/results/23120229_Stress_20261130/",
+    "HW05/results/23120229_Spike_20261130/",
+    "HW05/results/_aborted/",
+    "HW05/results/bug-candidates.md",
+    "HW05/evidence/runs/README.md",
+    "HW05/.gitattributes",
+    "HW05/design/load-parameters.md",
+    "HW05/review/load-ai-findings.md",
+    "HW05/submission-manifest.md",
+    "HW05/working-context.md",
+    "HW05/skills/api-performance-testing-jmeter/",
+    "_tools/HW05/run_official.ps1",
+    "_tools/HW05/summarize_run.py",
+    "_tools/HW05/s6_watch.py",
+    "_tools/HW05/work/p04-skill-check/"
+  ],
+  "redactions": [],
+  "recorded_at": "2026-12-01T08:08:09+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Vai trò: Chat thực hiện. Tiếp tục HW05 (P04). A đã đối soát P03b: **chấp nhận** (commit 341fad1 → e093649; 3 plan dùng 3 listener khác nhau: Load `StatVisualizer` Aggregate, Stress `SummaryReport`, Spike `ViewResultsFullVisualizer` chỉ lỗi; Load/Stress không đổi khi lắp Spike; skill thêm `recovery_time.py`, bản nguồn = bản nộp).
+
+**Sinh viên đã hoàn tất human review** 3 checklist (`review/load-human-review.md`, `stress-human-review.md`, `spike-human-review.md`, có ký mục C). Tóm tắt quyết định (đọc nguyên văn trong tệp, tệp là nguồn chuẩn):
+- Chấp nhận toàn bộ đề xuất, trừ: **Load #8 sửa** — bổ sung ngưỡng tương đối `p95 mỗi label ≤ max(3 × p95_calibration của label đó, 50 ms)` bên cạnh trần `< 800 ms`; **H-O1** — giữ Java 24.0.1, chỉ đổi sang JBR 21 nếu phát sinh lỗi Groovy mới khi chạy thật.
+- Neg-login: **bật** ở Stress (`-Jneg_login=1`), **tắt** ở Spike. Dashboard chính thức dùng `sample_filter=^0[1-6] .*`. Monitor JMeter theo PID JVM chứa `ApacheJMeter.jar`. Tách lỗi `Non HTTP response code` khỏi lỗi SUT.
+
+Trước khi chạy:
+1. Commit riêng 3 checklist do **sinh viên** điền (message vd `review: student human-review decisions for Load/Stress/Spike`; ghi rõ đây là quyết định của sinh viên, không phải output AI). Commit riêng các tệp điều phối A chưa track (`docs/prompts/P02a…P03b`, `P04-EXECUTE.md`, thay đổi `docs/prompt-plan.md`, `docs/assignment-analysis.md`) với message `docs(hw05): coordinator prompts P02a-P04 (chat A)`.
+2. Áp dụng quyết định: ghi Load #8 vào `design/load-parameters.md` (Lịch sử chỉnh sửa nhãn "theo quyết định của sinh viên"); nếu cần đổi `plans/*.jmx` thì sửa và ghi diff (Load #8 là tiêu chí phân tích, không cần đổi plan). Sửa F3 (monitor JMeter đúng PID JVM) trong script của skill nếu chưa sửa; cập nhật bản nộp `HW05/skills/` và chạy lại kiểm tra liên quan.
+3. Kiểm nguồn điện laptop (vd `Get-CimInstance Win32_Battery` → BatteryStatus/đang sạc). Nếu đang chạy pin: **dừng, báo sinh viên cắm sạc**, không chạy run chính thức.
+
+Bước này (P04 — chạy chính thức 3 kịch bản theo thứ tự Load → Stress → Spike):
+4. Mỗi run: reset theo `_tools/HW05/reset_sut.ps1 -Log …` (ghi bước + thời điểm) → khởi monitor backend (`monitor_process.ps1 -Port 3000`), monitor JVM JMeter (PID theo `ApacheJMeter.jar`), CPU/RAM tổng máy (typeperf) → `jmeter -n -t plans/<plan>.jmx -l results/<plan>/<plan>.jtl -j results/<plan>/jmeter.log` với tham số `-J` đúng quyết định → sau run tạo dashboard `-g <jtl> -o results/<plan>/html-report` với `sample_filter` → reset sau run (ghi bước). Thư mục: `HW05/results/23120229_{Load,Stress,Spike}_20261130/` gồm `.jtl` raw đầy đủ (không cắt), `html-report/`, `jmeter.log`, `monitor-*.csv`, `reset-before.txt`, `reset-after.txt`, `run-info.md` (lệnh đầy đủ, thời điểm bắt đầu/kết thúc +07:00, Java/JMeter version, nguồn điện, PID). Nếu một run phải dừng sớm theo S6 thì giữ nguyên dữ liệu, ghi lý do, không chạy lại để "đẹp số"; chạy lại chỉ khi lỗi do môi trường/thao tác, và giữ cả run hỏng ở thư mục `results/_aborted/` kèm lý do.
+5. Lockout ở Stress: sau run, ghi bằng chứng từ `.jtl` (mẫu `N` 401→403, thời điểm) và **các bước reset** đã làm (đề tr.5). Kiểm lại sau reset rằng một user neg đăng nhập đúng được (hoặc ghi rõ vì sao không).
+6. Phân tích sơ bộ từng run bằng script skill (đây là số liệu chuẩn, **không** phải "AI analysis" của Task 2): `jtl_stats.py --exclude-prefix S0 --exclude-prefix N --window …` (Load: pha hold; Stress: theo bậc; Spike: theo cửa sổ), `recovery_time.py` cho Spike, tách lỗi SUT vs lỗi JMeter; đối chiếu tiêu chí pass/fail đã duyệt (Load gồm cả ngưỡng tương đối #8 so với calibration bậc 100 VU; Stress knee/gãy/phục hồi S5; Spike P5/P6). Kết quả `results/<plan>/summary.md`. Ghi kết luận "đạt/không đạt/không kết luận được" có số và lệnh tái lập; không diễn giải vượt dữ liệu. Không mở lượt "AI phân tích" Task 2 ở đây (đó là P06).
+7. **Ảnh minh chứng** (đề tr.5: mỗi run có ảnh tool **cùng** resource usage của process backend). Thử chụp được thì làm: trong lúc run (pha hold/đỉnh), mở Task Manager tab Details/Processes lọc `node` cạnh cửa sổ console JMeter (hoặc JMeter GUI nạp `.jtl` vào listener của plan sau run kèm ảnh Task Manager lúc run), chụp màn hình — chỉ chụp khi trên màn hình không có nội dung riêng tư ngoài 2 cửa sổ này; lưu `evidence/runs/<plan>/*.png` có thời điểm. Ngoài ra chụp listener của từng plan (Aggregate / Summary / VRT-lỗi) trong JMeter GUI bằng cách nạp `.jtl` (đó là "report view"). Nếu không chụp được ảnh "cùng khung", ghi checklist cụ thể cho sinh viên chụp ở lượt quay video (P-later) — không ghép ảnh giả làm như chụp cùng lúc.
+8. Bug/perf issue candidate từ run thật (lỗi 5xx, crash, regression chức năng, latency/lỗi bất thường): ghi `results/bug-candidates.md` (bằng chứng: label, thời điểm, response, số dòng `.jtl`), kiểm trùng issue đã có ở `datkrb/SUT_Issue` (chỉ đọc). Không đăng issue.
+9. Cập nhật `working-context.md`, `submission-manifest.md`. Commit mỗi run riêng (vd `test(load): official Load run 23120229_Load_20261130 with raw jtl and HTML report`), commit phân tích sơ bộ riêng. Kiểm kích thước: nếu `.jtl`/report quá lớn cho git hoặc ZIP (> ~50 MB), báo trong checkpoint trước khi commit, không tự nén/cắt.
+
+Tiêu chí: 3 `.jtl` raw đầy đủ + 3 HTML report (đã lọc `S0`/`N`); reset trước/sau có log; monitor backend + JVM JMeter + máy có CSV; Stress có bằng chứng lockout + reset; summary có số liệu từ script, đối chiếu tiêu chí SV đã duyệt; SUT không bị sửa; các run hỏng (nếu có) được giữ và giải thích.
+AI log: `HW05/ai-log/execution/chat-b/`, ID `EXEC-P04-…`; prompt do AI điều phối (chat A) soạn và gửi bằng SendMessage sau khi sinh viên hoàn tất human review.
+Checkpoint: bảng 3 run (thời gian, mẫu, req/s, error% SUT/JMeter, p95 tổng và theo label, CPU/RAM backend max, CPU máy max, kết luận theo tiêu chí), lockout + reset Stress, recovery Spike, ảnh đã chụp/việc ảnh cần SV, bug candidate, kích thước thư mục results, log ID, commit, trạng thái SUT. Dừng sau P04 (soak là P05).
+
+```
+
+
+### AI output (verbatim)
+
+```text
+## Checkpoint P04 — Chạy chính thức Load → Stress → Spike (chat B)
+
+**Kết quả:** đã chạy chính thức cả 3 run. **SUT không trả lỗi nào và JMeter cũng không có lỗi nào** ở cả 3 run. Mỗi run có `.jtl` raw đầy đủ (giữ nguyên byte gốc), `html-report/` đã lọc `S0`/`N`, 3 CSV monitor (backend, JVM JMeter, máy), log reset trước/sau, `run-info.md` và `summary.md`. Một run Load hỏng do lỗi của tôi, được giữ ở `results/_aborted/` kèm lý do. Mã SUT không bị sửa (sha256 `server.js`/`database.js` như P00). Phân tích ở đây là số liệu chuẩn từ script, **chưa phải** "AI analysis" của Task 2.
+
+### Trước khi chạy
+- **Commit theo yêu cầu:** checklist do sinh viên điền ở `3c5aa05` (ghi rõ là quyết định của sinh viên); tài liệu điều phối của chat A ở `18f13da`.
+- **Áp dụng quyết định của sinh viên** (`e03f499`, `design/load-parameters.md`): Load #8 thêm ngưỡng p95 ≤ max(3 × p95 calibration, 50 ms), tức 50 ms cho mọi label; H-O1 giữ Java 24.0.1.
+- **Sửa F3** (`e03f499`): `java.exe` trong PATH là launcher `Oracle\Java\javapath`, launcher này sinh JVM thật `jdk-24\bin\java.exe` làm tiến trình con. `monitor_process.ps1 -CommandLineMatch 'ApacheJMeter.jar'` giờ chọn tiến trình lá; đã kiểm 7 trường hợp (`_tools/HW05/work/p04-skill-check/RESULTS.md`).
+- **Thêm vào `jtl_stats.py`:** lọc theo pha `--from-s/--to-s` và tách lỗi `--split-errors` (`0d367f5`). Đã chạy lại các kiểm tra cũ, kết quả không đổi.
+- **Nguồn điện:** cắm điện, pin 100% (ghi trong `run-info.md` mỗi run).
+
+### Bảng 3 run (loại mẫu `S0`, `N`; p95 tính bằng nearest-rank, đơn vị ms)
+| Run | Thời gian (+07:00) | Mẫu tổng / workflow | req/s workflow | Lỗi SUT / JMeter | p95 tổng | p95 theo label 01 / 02 / 03 / 04 / 05 / 06 | Backend CPU max (% một core) / Private max | CPU máy max | Kết luận |
+|---|---|---|---|---|---|---|---|---|---|
+| Load | 11-30 21:13:06 → 21:20:18 | 18 525 / 17 925 | 42.87 (cả run); **49.84 ở pha hold** | 0 / 0 | 5 (hold 5) | 4 / 3 / 3 / 2 / 7 / 3 | 117.7 / 101.9 MB | 78.6% (hold 32.5%) | **ĐẠT 5/5** tiêu chí đã duyệt (gồm ngưỡng 50 ms của Load #8) |
+| Stress (neg-login bật) | 11-30 21:22:17 → 21:29:29 | 164 363 / 163 427 | 389.3 (cả run); đỉnh 681.9 ở bậc 300 VU | 0 / 0 | 546 | 607 / 491 / 463 / 208 / 608 / 694 | 143.7 / 149.1 MB | 78.6% | Gãy ở bậc 6 (p95 label 883 ms ≥ 800); phục hồi ĐẠT; max stable khoảng 546 req/s ở 200 VU |
+| Spike (neg-login tắt) | 12-01 07:59:23 → 08:04:41 | 64 870 / 64 270 | 215.1 (cả run); đỉnh khoảng 883 | 0 / 0 | 346 | 391 / 347 / 320 / 133 / 392 / 410 | 144.1 / 143.2 MB | 72.5% | **ĐẠT** (lỗi < 1%; recovery 0.7 s, tức trong cửa sổ 10 s đầu tiên) |
+
+### Diễn biến Stress theo bậc
+| VU | req/s | p95 tổng (ms) | CPU backend trung bình (% một core) |
+|---|---|---|---|
+| 50 | 140.6 | 6 | 29.9 |
+| 100 | 278.4 | 13 | 60.0 |
+| 150 | 417.6 | 24 | 78.2 |
+| 200 | 546.1 | 33 | 97.6 |
+| 300 | 681.9 | 344 | 119.6 |
+| 400 | 585.2 | 806 | 116.2 |
+| hạ tải 50 | 139.6 | 10 | — |
+
+- **Knee theo đúng quy tắc S5 rơi vào bậc 2**, vì p95 tăng từ 6 lên 13 ms (≥ 2× bậc trước). Quy tắc "2×" quá nhạy khi p95 chỉ vài ms. Tôi ghi đây là điểm yếu của tiêu chí do AI đề xuất và **không tự đổi tiêu chí**.
+- Theo nhánh throughput của cùng quy tắc, bậc 5 là điểm uốn rõ về hành vi: req/s chỉ tăng 24.9% khi VU tăng 50%, và p95 tăng gấp 10.
+- Kiểu hỏng: chậm dần, throughput đứng rồi giảm; không có lỗi, không crash.
+
+### Lockout và reset ở Stress
+- **Bằng chứng trong `.jtl`:** mỗi user neg ở lần đầu cho chuỗi N1 401 → N2 401 → **N3 403** (dòng 1042, 21:22:35.356) → N4 403. Như vậy khóa xảy ra sau 2 lần sai (SRS: 3 lần). Toàn bộ 81 mẫu N3 đều là 403.
+- **Reset sau run** (`reset-after.txt`) làm ngày 12-01 lúc 07:57–07:58, vì tôi tạm dừng trước khi kịp reset và **máy đã khởi động lại lúc 07:55**. Do đó không còn kiểm được "user vẫn đang bị khóa" (đã quá 180 s và backend đã dừng). Sau reset, đăng ký lại `perf_neg01` rồi đăng nhập đúng mật khẩu thì nhận **200**.
+
+### Recovery ở Spike
+- Baseline p95 7 ms trong cửa sổ [60, 114) s, nên ngưỡng phục hồi là p95 ≤ 17 ms.
+- Đỉnh lấy theo dữ liệu: [119.1, 179.3) s.
+- Ngay cửa sổ đầu tiên sau đỉnh (t = 180): p95 8 ms, lỗi 0, và 3 cửa sổ liên tiếp đều đạt. Recovery 0.7 s, độ phân giải 10 s.
+- **Ghi nhận, chưa kết luận:** throughput đỉnh của Spike (~883 req/s) cao hơn đỉnh của Stress (682 req/s). Trong Stress, response của `06 my-orders` tăng từ ~0.6 KB lên ~7.8 KB (rủi ro D6); ngoài ra Spike chạy sau khi máy khởi động lại. Phân tích để P06.
+
+### Monitor và S6
+- Monitor JVM JMeter bám đúng PID lá ở cả 3 run.
+- Watcher S6 **không chạy ở Stress** (khởi động trước khi thư mục run tồn tại). Tôi đã kiểm S6 sau run: CPU máy tối đa 78.6%, không có mẫu nào ≥ 95% liên tục; RAM trống tối thiểu 1 805 MB; lỗi 0. Watcher đã sửa và chạy ở Spike (69 lần kiểm, không kích hoạt).
+
+### Ảnh
+**Không có ảnh "tool + monitor cùng khung".** Task Manager chạy với quyền admin nên PrintWindow chỉ ra ảnh trắng; ảnh đó đã xóa. Tôi không chụp toàn màn hình (rủi ro riêng tư) và không ghép ảnh. Checklist cho sinh viên chụp nằm ở `evidence/runs/README.md`, gồm ảnh tool + Task Manager, listener của từng plan và dashboard. Cửa sổ Task Manager tôi mở hôm trước đã mất sau khi máy khởi động lại.
+
+### Bug candidate (`results/bug-candidates.md`, chưa đăng, không trùng 43 issue)
+- **BC-P04-1:** lockout lệch FR-02, tái hiện được dưới tải.
+- **BC-P04-2 (perf):** `my-orders` không phân trang, nên response tăng theo số đơn và p95 của label này tới 883 ms ở bậc 400 VU. SRS không yêu cầu phân trang.
+- **BC-P04-3 (quan sát perf):** từ 300 lên 400 VU, throughput giảm thay vì tăng.
+
+### Lỗi của AI trong P04
+- **Run Load lần 1 hỏng:** quote sai lệnh `cmd /c` nên JMeter không khởi động; đã giữ ở `_aborted/`.
+- **`run-info.md` của Load:** backtick bị PowerShell hiểu thành ký tự điều khiển; đã sửa tay, có ghi chú.
+- **Watcher S6 không chạy ở Stress** (đã nêu ở trên).
+- **Tiêu chí knee 2×** do AI đề xuất quá nhạy ở mức p95 vài ms.
+
+### Kích thước
+`results/` khoảng 53 MB:
+- Load 6.1 MB (`.jtl` 2.9 MB)
+- Stress 32 MB (`.jtl` 29.3 MB)
+- Spike 15 MB (`.jtl` 11.7 MB)
+- `_aborted` 35 KB
+
+Không tệp nào vượt 50 MB, nhưng tổng results vượt 50 MB một chút. Cần lưu ý khi đóng ZIP; tôi không tự nén hay cắt.
+
+### Commit
+- `3c5aa05` checklist của sinh viên
+- `18f13da` tài liệu điều phối của chat A
+- `e03f499` sửa F3 và áp dụng Load #8
+- `d192f53` run Load
+- `5ff5335` `.gitattributes` giữ nguyên byte raw
+- `525c419` run Stress
+- `50ca81b` run Spike
+- `0d367f5` bug candidate, checklist ảnh, manifest/working-context, cập nhật skill
+- commit AI log `EXEC-P04-001`
+
+Script phụ trợ `run_official.ps1`, `summarize_run.py`, `s6_watch.py` nằm ở `_tools/HW05/`, ngoài repo.
+
+### Trạng thái SUT
+Backend PID 7156, khởi động lại lúc 12-01 08:05:08 sau Spike, DB đã seed lại, sạch.
+
+### AI log
+`HW05/ai-log/execution/chat-b/prompt_log.jsonl` (+ `.md`), record `EXEC-P04-001` (partial).
+
+Dừng sau P04. Soak là P05.
+
+```
+
