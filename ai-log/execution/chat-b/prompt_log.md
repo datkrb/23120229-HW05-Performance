@@ -2733,3 +2733,97 @@ Không push, không tạo repo, không upload.
 
 ````
 
+
+## EXEC-P10-001
+
+```text
+{
+  "id": "EXEC-P10-001",
+  "chat_alias": "chat-b",
+  "thread_id": "same session as EXEC-P00-001 (id not exposed to B)",
+  "redactions": [],
+  "tool": "Claude Code desktop app (Code tab), execution chat B",
+  "model": "claude-opus-5-5 (Opus 5.5, per system environment)",
+  "occurred_at": "2026-12-01T15:05:00+07:00",
+  "timestamp_source": "observed",
+  "chat_role": "execution B (P10)",
+  "prompt_origin": "Composed by the coordinator AI (chat A, session local_187df611-...) and sent via SendMessage.",
+  "source": "Prompt: P10-prompt.txt (verbatim). Output: checkpoint-P10.md (verbatim checkpoint).",
+  "capture_status": "partial",
+  "missing": [
+    "occurred_at approximated from the first tool calls of the turn.",
+    "Full tool call/result transcript not exported."
+  ],
+  "artifact_paths": [
+    "HW05/README.md",
+    "HW05/report.md",
+    "HW05/submission-manifest.md",
+    "HW05/user-handoff.md",
+    "HW05/ai-audit.md",
+    "HW05/evidence/repo/",
+    "_tools/HW05/shoot_repo.js"
+  ],
+  "recorded_at": "2026-12-01T15:03:08+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Vai trò: Chat thực hiện. Tiếp tục HW05 (P10 — nhỏ). A đã đối soát P09: **chấp nhận** (HEAD fbe8843; lịch sử viết lại, 0 blob còn tên, LFS fsck OK; 5 PDF; ZIP xem trước 17.58 MB).
+
+**Sinh viên yêu cầu chat A tạo repo public và push** (trả lời "Bạn tạo và push" trong chat A, 2026-12-01). Chat A đã: commit `c3aa4d0` (tài liệu điều phối P06–P09 của A); quét tệp tracked không thấy token/khóa; tạo repo **public** https://github.com/datkrb/23120229-HW05-Performance qua API (tài khoản `datkrb`, token GCM chỉ trong bộ nhớ); `git remote add origin …`; `git lfs push --all origin` (2 đối tượng, 98 MB); `git push -u origin main`. Kiểm: `git ls-remote` main = `c3aa4d0`; trang repo HTTP 200; tệp LFS soak 100 VU tải được qua media.githubusercontent.com (206).
+
+Bước này:
+1. `git pull` không cần (local = remote). Điền link repo vào `README.md`, `report.md`, `submission-manifest.md`, `working-context.md`, `user-handoff.md` (đánh dấu mục repo đã xong, do chat A tạo/push theo yêu cầu SV), thay các `[CHỜ SV: …repo…]` tương ứng; ghi trong `ai-audit.md`/working-context ai thực hiện push. Không đổi các `[CHỜ SV]` khác.
+2. Chụp trang repo công khai (headless, không đăng nhập) → `evidence/repo/repo-public.png`; kiểm `.jtl` soak hiển thị là tệp LFS.
+3. Tái tạo `git-log.txt`, render lại PDF bị ảnh hưởng, chạy lại ZIP xem trước (`--grade 000` vào `_tools/HW05/work/p09-preview/`).
+4. Commit; **không push** — báo commit để chat A push sau.
+AI log: ID `EXEC-P10-…`; prompt do AI điều phối (chat A) soạn và gửi bằng SendMessage.
+Checkpoint: tệp sửa, số `[CHỜ SV]` còn lại, ảnh repo, commit cần push. Dừng sau P10.
+
+```
+
+
+### AI output (verbatim)
+
+```text
+## Checkpoint P10 — điền link repo public, chụp trang repo
+
+- **Repo:** https://github.com/datkrb/23120229-HW05-Performance — **chat A** tạo (public) và push `main` (`c3aa4d0`) + `git lfs push --all` ngày 2026-12-01, theo yêu cầu "Bạn tạo và push" của sinh viên. Chat B **không** push.
+- **Tệp sửa:**
+  - `README.md`: thay `[CHỜ SV: link]` của repo.
+  - `report.md`: thêm dòng "Repo public" vào bảng đầu.
+  - `submission-manifest.md`: R26 → done.
+  - `user-handoff.md`: mục 9 → xong.
+  - `ai-audit.md`: vai trò chat A, thêm việc tạo repo và push; P00–P10.
+  - `working-context.md`: dòng P10.
+  - PDF render lại: 5 tệp, không tràn lề, 0 link hỏng.
+  - `git-log.txt` tái tạo.
+- **Ảnh repo** `evidence/repo/` (Chromium headless, không đăng nhập, chỉ GET; `repo-public.json`):
+
+  | Ảnh | Trang | Kết quả |
+  |---|---|---|
+  | `repo-public.png` | Trang repo | HTTP 200, nhãn Public, có README (self-assessment) |
+  | `lfs-1.png` | `.jtl` soak 150 VU | HTTP 200, **"Stored with Git LFS"**, 55 MB |
+  | `lfs-2.png` | `.jtl` soak 100 VU | HTTP 200, **"Stored with Git LFS"**, 38.4 MB |
+
+- **`[CHỜ SV]` còn lại** (tài liệu nộp): **42**.
+
+  | Tệp | Số mục |
+  |---|---|
+  | `report.md` | 13 (1 là ví dụ ở bảng đầu) |
+  | `ai-audit.md` | 20 |
+  | `README.md` | 4 (self-assessment, K4/K7, 2 link video) |
+  | `ai-critique.md` | 1 |
+  | `demo/video-script.md` | 2 |
+  | `demo/skill-video-script.md` | 2 |
+
+- **ZIP xem trước:** chạy lại `--grade 0 --no-render` vào `_tools/HW05/work/p09-preview/` sau commit cuối (kết quả ghi ở tin nhắn trả về).
+- **Commit cần chat A push** (sau `c3aa4d0` trên remote): `67fa99b` (link repo + ảnh), `e90a2d1` (PDF), cộng commit log P10 và commit `git-log.txt`.
+
+**Log:** EXEC-P10-001.
+
+```
+
