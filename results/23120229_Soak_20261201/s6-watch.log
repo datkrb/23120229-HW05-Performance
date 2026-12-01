@@ -1,0 +1,2 @@
+2026-12-01T08:39:17+07:00 | start watch D:\KI7\testing\HW05\results\23120229_Soak_20261201, max 1100 s; thresholds CPU>=95% x30 samples, RAM<1000 MB, summary+ Err>=50%
+2026-12-01T08:55:05+07:00 | end watch after 189 checks; triggered: không
