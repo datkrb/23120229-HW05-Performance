@@ -13,10 +13,14 @@ Tài liệu điều phối của chat A, không phải AI log. Trạng thái ghi
 | P03a | `prompts/P03a-STRESS-DESIGN.md` | Stress: mô hình bậc → lockout (neg-login tùy chọn) → lắp `.jmx` Summary Report → dry-run → AI review + checklist SV | completed (A OK 2026-11-30, commit 022c07a…520db6c; review 10/12, 2 mở) |
 | P03b | `prompts/P03b-SPIKE-DESIGN.md` | Spike: mô hình nền→đỉnh→nền + recovery → lockout → lắp `.jmx` VRT chỉ lỗi → dry-run → AI review + checklist SV + `review/README.md` | completed (A OK 2026-11-30, commit 341fad1…e093649; review 11/12) — SV đã điền + ký 3 checklist 2026-11-30 (sửa Load #8, giữ Java 24) |
 | P04 | `prompts/P04-EXECUTE.md` | Commit quyết định SV, áp dụng, chạy chính thức Load → Stress → Spike (reset có log, monitor backend/JVM/máy, `.jtl` + HTML lọc), lockout Stress, recovery Spike, summary số liệu script, ảnh, bug candidate | completed (A OK 2026-12-01, commit 3c5aa05…9c6286b; Load đạt 5/5, Stress gãy ~400 VU, Spike recovery 0.7 s; ảnh cùng khung + đăng bug chờ SV) |
-| P05 | `prompts/P05-SOAK.md` | Soak 12–15 phút ở mức chọn từ số Stress; max stable RPS, memory ceiling + xu hướng; checklist SV | sent 2026-12-01 (SendMessage) |
+| P05 | `prompts/P05-SOAK.md` | Soak 12–15 phút ở mức chọn từ số Stress; max stable RPS, memory ceiling + xu hướng; checklist SV | completed (A OK 2026-12-01, commit 82cd93b…7f980c0; 150 VU không bền vững, mem 119.45 MB) |
+| P05b | `prompts/P05b-SOAK-100VU-LFS.md` | SV quyết định K5 chạy soak 100 VU, K6 Git LFS cho `.jtl` | sent 2026-12-01 (SendMessage) |
 | P06 | `prompts/P06-AI-ANALYSIS.md` | Task 2: lượt AI phân tích `.jtl` (snapshot nguyên văn) → đối chiếu giá trị từ script → bảng misinterpretation + feasible/hallucinated | draft (chưa viết) |
 | P07 | `prompts/P07-CPT.md` | Task 3: mô hình continuous perf testing, flow chart Mermaid, trade-off | draft (chưa viết) |
 | P08 | `prompts/P08-BUGS-DOCS.md` | Bug report (+ đăng Issues nếu SV cho phép), report.md, audit, critique, README, kịch bản video, git-log | draft (chưa viết) |
 | P09 | `prompts/P09-PDF-ZIP.md` | PDF, QA, script đóng gói `23120229_HW05_AI_Performance_<grade>.zip` | draft (chưa viết) |
 
 Việc của sinh viên: xác nhận workflow với nhóm; video giọng thật + YouTube; repo public/push (nếu không giao); review & ký; chọn điểm.
+
+
+Quyết định SV 2026-12-01: **đăng cả 3 bug candidate BC-P04-1..3** lên `datkrb/SUT_Issue` (sinh viên trả lời "Đăng cả 3" trong chat A). Cách làm theo HW04: chat B soạn nội dung + ảnh + script (tái dùng `_tools/HW04/publish_p05.py`), chat A chạy lệnh đăng; chat B điền URL và chụp trang issue. Thực hiện sau khi P05 xong (không chen vào run soak).
