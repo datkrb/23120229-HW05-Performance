@@ -8,6 +8,7 @@ Lập bởi AI (Claude Code, chat B thực hiện) ngày 2026-11-30, cuối bư�
 |---|---|---|---|---|
 | Load `plans/23120229_Load_20261130.jmx` | `load-human-review.md` | 13 + H-O1…H-O6 | `load-ai-review-checklist.md` (12/12 sau sửa) | `load-ai-findings.md` (F1–F11) |
 | Stress `plans/23120229_Stress_20261130.jmx` | `stress-human-review.md` | S1–S8 + S-O1…S-O4 | `stress-ai-review.md` (10/12, 2 mở) | `stress-spike-ai-findings.md` (mục Stress; G2) |
+| Soak `plans/23120229_Soak_20261201.jmx` (P05) | `soak-human-review.md` | K1–K7 | — | `soak-ai-findings.md` (K-F1…K-F3) |
 | Spike `plans/23120229_Spike_20261130.jmx` | `spike-human-review.md` | P1–P8 + P-O1, P-O2 | `spike-ai-review.md` (11/12, 1 mở) | `stress-spike-ai-findings.md` (G1–G3) |
 
 ## 2. Thứ tự nên đọc

@@ -20,7 +20,7 @@ Student ID `23120229`. Công cụ: JMeter 5.6.3 (Java 24). Workflow duy nhất: 
 | R10 | Hardware report: ảnh dxdiag/screenfetch + bảng spec; hostname khớp HW trước | §6 T1 tr.5, §11 tr.7 | `evidence/hardware/` | bắt buộc, TA kiểm | **done** (P00) — khớp HW04; HW03 chưa thấy chuỗi hostname |
 | R11 | Khi Stress/Spike gây lockout đăng nhập, reset giữa các run và ghi các bước | §6 T1 tr.5 | report + log reset | bắt buộc | **done** (P04) — Stress bật neg-login: lockout thật (N3 = 403 sau 2 lần sai) + `reset-after.txt` có bước; mọi run reset trước/sau |
 | R12 | Raw `.jtl` đầy đủ (không chỉ summary) + thư mục HTML report | §6 T1 tr.5, §11 tr.7, §14 tr.8 | `results/` | bắt buộc, TA kiểm | **done** (P04) — 3 `.jtl` raw (Load 2.9 MB, Stress 29.3 MB, Spike ~11 MB) giữ nguyên byte (`.gitattributes`) + 3 `html-report/` lọc `S0`/`N` |
-| R13 | Soak/endurance ~10–15 phút ở tải bền vững; ngưỡng bằng số cụ thể (max stable RPS, memory ceiling) | §6 T1 tr.5 | `.jtl` + số liệu | bắt buộc | todo |
+| R13 | Soak/endurance ~10–15 phút ở tải bền vững; ngưỡng bằng số cụ thể (max stable RPS, memory ceiling) | §6 T1 tr.5 | `.jtl` + số liệu | bắt buộc | **in-progress** (P05) — soak 150 VU × 15 phút chạy thật: 0 lỗi, **không bền vững** (p95 26 → 267 ms, +17.2 ms/phút; 404 → 343 req/s); ổn định tới ~3 phút ở 408 req/s; ổn định ở 49.5 req/s (Load); memory ceiling backend Private 119.45 MB (+0.84 MB/phút). Run 100 VU đề xuất (K5) — chờ SV; `.jtl` soak 57.7 MB chưa commit (K6) |
 | R14 | Video YouTube unlisted ≥ 6 phút (có thể tách mỗi kịch bản 1 clip), tool + resource monitor cùng khung, **giọng Việt của SV** | §6 T1 tr.5, §11 tr.7 | link | bắt buộc, TA kiểm | **SV** |
 | R15 | Bug/performance issue thật lên GitHub Issues có ảnh; perf issue khuyến khích | §6 T1 tr.5 | `bug-report.md` + issue | bắt buộc nếu có bug thật | in-progress — `results/bug-candidates.md` (BC-P04-1…3, không trùng 43 issue); **chưa đăng** (SV quyết định) |
 | R16 | Task 2: AI phân tích `.jtl` + đề xuất ngưỡng | §6 T2 tr.5 | snapshot output AI | bắt buộc | todo |
@@ -82,5 +82,6 @@ Bug candidate mới (không trùng 43 issue ở `datkrb/SUT_Issue`): `../_tools/
 | `plans/23120229_{Load,Stress,Spike}_20261130.jmx` | P02c–P03b | 3 test plan nộp |
 | `review/` | P02d–P04 | AI review + checklist SV (đã điền, commit 3c5aa05) |
 | `results/23120229_{Load,Stress,Spike}_20261130/` | P04 | run chính thức: `.jtl`, `html-report/`, monitor CSV, reset log, `run-info.md`, `summary.md` |
+| `results/23120229_Soak_20261201/`, `design/soak.md`, `review/soak-*.md` | P05 | soak/endurance (`.jtl` 57.7 MB chưa commit) |
 | `results/bug-candidates.md`, `results/_aborted/` | P04 | bug candidate; run hỏng có lý do |
 | `ai-log/execution/chat-b/` | P00 | AI log chat B |
