@@ -1,6 +1,33 @@
-# HW05 git log (git log --stat), 93 commit, HEAD b5f81017717bc09a63db381102359736b07f65f8
-# Xuất lúc 2026-12-01T14:47:52+07:00 bằng _tools/HW05/export_git_log.py
+# HW05 git log (git log --stat), 95 commit, HEAD fd98c3eec6963a80bf4ef08c66d34b742141e856
+# Xuất lúc 2026-12-01T14:48:31+07:00 bằng _tools/HW05/export_git_log.py
 
+commit fd98c3eec6963a80bf4ef08c66d34b742141e856
+Author: datkrb
+Date:   2026-12-01T14:48:30+07:00
+
+    docs(audit): avoid literal [CHỜ SV] in audit reason text; re-render PDFs
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-audit.md         |   3 ++-
+ pdf/README.pdf      | Bin 109519 -> 109519 bytes
+ pdf/ai-audit.pdf    | Bin 166424 -> 166034 bytes
+ pdf/ai-critique.pdf | Bin 105680 -> 105680 bytes
+ pdf/bug-report.pdf  | Bin 1175353 -> 1175353 bytes
+ pdf/report.pdf      | Bin 316696 -> 316696 bytes
+ 6 files changed, 2 insertions(+), 1 deletion(-)
+commit 50d149eea376e09c8f120001fb9ce94735f2f44d
+Author: datkrb
+Date:   2026-12-01T14:47:52+07:00
+
+    docs(git-log): regenerate after history rewrite (P09)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ git-log.txt | 130 +++++++++++++++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 107 insertions(+), 23 deletions(-)
 commit b5f81017717bc09a63db381102359736b07f65f8
 Author: datkrb
 Date:   2026-12-01T14:47:51+07:00
