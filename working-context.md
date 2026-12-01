@@ -29,6 +29,7 @@ Cập nhật: 2026-11-30 ~17:20 (+07:00), sau P01. Hỗ trợ tiếp tục công
 | P04 chạy chính thức 3 kịch bản | completed, A chấp nhận | Load d192f53: ĐẠT 5/5 (hold 49.84 req/s, p95 5 ms, 0 lỗi). Stress 525c419: 0 lỗi; đỉnh 681.9 req/s @300 VU, giảm 585 @400 VU; p95 806 ms @400 VU (gãy theo S5); knee theo quy tắc S5 rơi ở bậc 2 vì p95 6→13 ms (quy tắc 2× quá nhạy — ghi nhận); max stable ~546 req/s @200 VU; phục hồi ĐẠT; lockout + reset (sau máy khởi động lại 2026-12-01 07:55). Spike 50ca81b: 0 lỗi, đỉnh ~883 req/s p95 377 ms, phục hồi trong cửa sổ 10 s đầu (ĐẠT). Bug candidate `results/bug-candidates.md`. Ảnh tool+monitor cùng khung: SV (`evidence/runs/README.md`). Run hỏng Load lần 1 ở `results/_aborted/` |
 | P05 soak/endurance | completed, A chấp nhận | Plan `plans/23120229_Soak_20261201.jmx` (150 VU, ramp 60 s, 900 s, think 200–500 ms; c4a47f3). Run 08:39:31–08:54:42 (8bb1dce): 0 lỗi; KHÔNG bền vững (p95 26→267 ms, +17.2 ms/phút; 404→343 req/s); ổn định tới t=300 s ở 408 req/s; memory Private max 119.45 MB (+0.84 MB/phút); CPU backend tb 87%. Suy giảm song song dữ liệu tích lũy (đơn ~14k→56k, my-orders 3.6→17.8 KB). Run 100 VU bị bộ phân loại quyền chặn → đề xuất K5. `.jtl` 57.7 MB chưa commit (K6). Skill thêm `soak_trend.py` (35ea433) |
 | P05b K6 LFS + K5 soak 100 VU | K6 done; **K5 bị chặn** | Git LFS 3.5.1, `git lfs install --local`, track `results/23120229_Soak_*/*.jtl` (319a22f); `.jtl` soak 150 VU qua LFS (1d30eb7, oid = sha256 tệp gốc `e8a40ca1…`). `.jtl` Load/Stress/Spike giữ nguyên trong lịch sử (không migrate). **TA/SV clone cần `git lfs pull`**; chưa push. Run 100 VU: lệnh bị bộ phân loại quyền chặn 2 lần → script cho SV `_tools/HW05/run_soak_100vu.ps1`, ghi `results/_blocked/P05b-soak-100vu-blocked.md` |
+| P05c soak 100 VU (SV chạy) + chuẩn bị đăng issue | completed (chờ A) | Run 100 VU do SV khởi chạy 09:11–09:27 (script AI): 0 lỗi, 273.2 req/s, p95 15.5→25.5 ms (1.65× — không đạt K4), +1.42 ms/phút; Private max 113.05 MB. So sánh `results/soak-threshold.md`: max stable RPS 15 phút theo K4 chưa chứng minh ở cả 100/150 VU; cận ~274.6 req/s ổn định ~6 phút; memory ceiling 119.45 MB (150 VU). `.jtl` 100 VU qua LFS (f80fd6d). Issue: body + 5 PNG render từ dữ liệu, nhánh local `hw05-23120229-evidence` @ a9e52d8 (chưa push), `publish_issues.py` dry-run đạt → **chat A đăng** theo `docs/github-issues.md` |
 
 ## Hạ tầng
 
@@ -71,6 +72,7 @@ Cập nhật: 2026-11-30 ~17:20 (+07:00), sau P01. Hỗ trợ tiếp tục công
 - `scripts/soak_trend.py run.jtl --exclude-prefix S0 --from-s 120 --to-s 900 --window 60 --monitor monitor-backend.csv` — xu hướng soak.
 - `scripts/recovery_time.py run.jtl --exclude-prefix S0 --exclude-prefix N --baseline A B --peak-thread-prefix "Spike peak"` — thời gian phục hồi Spike.
 - `_tools/HW05/plan_builder.py {load|stress|spike} <out.jmx>` — lắp plan (workflow + assertion dùng chung; sinh lại Load phải trùng sha256 `a960d31e…`).
+- `_tools/HW05/issue_evidence.py` + `render_png.mjs` — ảnh bằng chứng issue từ dữ liệu (Playwright headless); `_tools/HW05/publish_issues.py {dry-run|push-assets|verify-assets|publish}`.
 - `_tools/HW05/run_official.ps1 -Plan <tên plan> -MonitorSec N [-JArgs '…'] [-RunName <thư mục>]` — run chính thức (kiểm nguồn điện, reset trước, 3 monitor, JMeter non-GUI, dashboard lọc `S0`/`N`, `run-info.md`); reset sau gọi riêng. `_tools/HW05/s6_watch.py <dir> <s>` — áp điều kiện dừng S6. `_tools/HW05/summarize_run.py {load|stress|spike} <dir>` — `summary.md`/`summary-data.json`.
 - `_tools/HW05/reset_sut.ps1 -Log <file>` — reset SUT có ghi bước (UTF-8 có BOM; không pipe output `start.ps1`).
 - **Lưu ý Groovy trên Java 24:** JSR223 Groovy (JMeter 5.6.3) không biên dịch được script phân giải lớp JDK như `JsonSlurper`, `catch (Exception)` → `Unsupported class file major version 68`; lỗi ở PostProcessor làm chết thread. Chỉ dùng thao tác chuỗi/`vars`/phương thức GDK.
@@ -85,11 +87,12 @@ Cập nhật: 2026-11-30 ~17:20 (+07:00), sau P01. Hỗ trợ tiếp tục công
 
 - ~~Xác nhận workflow với nhóm~~ — đã xác nhận (theo A, P02a).
 - ~~Điền 3 checklist~~ — SV đã điền (3c5aa05).
-- **Chạy soak 100 VU** bằng `_tools/HW05/run_soak_100vu.ps1` (~17 phút) hoặc cho phép PowerShell trong cài đặt Claude Code — lệnh của chat B bị chặn.
+- ~~Chạy soak 100 VU~~ — SV đã chạy 2026-12-01 09:11–09:27.
+- Chọn cách đọc ngưỡng endurance (K7: K4 tương đối vs p95 ≤ 50 ms) trong `review/soak-human-review.md`.
 - Push repo: cần Git LFS ở máy push; người clone chạy `git lfs pull`.
 - **Điền `review/soak-human-review.md`** (K1–K7; gồm quyết định chạy thêm soak 100 VU và cách lưu `.jtl` 57.7 MB).
 - **Chụp ảnh tool + resource monitor cùng khung và report view của 3 plan** theo `evidence/runs/README.md`.
-- Quyết định đăng `results/bug-candidates.md` lên `datkrb/SUT_Issue`.
+- ~~Quyết định đăng bug~~ — SV đồng ý đăng cả 3; chat A chạy `_tools/HW05/publish_issues.py` (`docs/github-issues.md`).
 - (cũ) **Đọc `review/README.md` rồi điền 3 checklist** (Load, Stress, Spike); quyết định chung (Java, pool, think, neg-login, sample_filter) chọn một lần.
 - **Điền `review/spike-human-review.md`** (P1–P8, P-O1, P-O2).
 - **Điền `review/stress-human-review.md`** (S1–S8, S-O1…S-O4).

@@ -1,0 +1,43 @@
+{
+  "repository": "datkrb/SUT_Issue",
+  "evidence_branch": "hw05-23120229-evidence",
+  "evidence_commit": "a9e52d8ea666e59bef97f4d5fef2c5358cdef6ce",
+  "evidence_dir": "evidence/HW05_23120229",
+  "payloads": [
+    {
+      "id": "BC-P04-1",
+      "action": "create-issue",
+      "marker": "<!-- HW05-23120229:BC-P04-1 -->",
+      "body_file": "docs/issue-bodies/BC-P04-1.md",
+      "title": "[HW05][FR-02] Khóa tài khoản sau 2 lần đăng nhập sai và khóa ~180 giây (SRS: ≥ 3 lần, 30 giây)",
+      "images": [
+        "HW05-BC1-1-jtl-lockout.png",
+        "HW05-BC1-2-lock-duration.png"
+      ],
+      "severity": "Serious / Medium"
+    },
+    {
+      "id": "BC-P04-2",
+      "action": "create-issue",
+      "marker": "<!-- HW05-23120229:BC-P04-2 -->",
+      "body_file": "docs/issue-bodies/BC-P04-2.md",
+      "title": "[HW05][FR-11][Perf] GET /api/orders/my-orders trả toàn bộ đơn không phân trang — response và p95 tăng dần theo số đơn",
+      "images": [
+        "HW05-BC2-1-myorders-bytes-p95.png"
+      ],
+      "severity": "Moderate / Low"
+    },
+    {
+      "id": "BC-P04-3",
+      "action": "create-issue",
+      "marker": "<!-- HW05-23120229:BC-P04-3 -->",
+      "body_file": "docs/issue-bodies/BC-P04-3.md",
+      "title": "[HW05][Perf] Vượt ~300 VU throughput giảm 681.9 → 585.2 req/s, p95 806 ms (không lỗi, backend chạm trần 1 core CPU)",
+      "images": [
+        "HW05-BC3-1-stress-steps.png",
+        "HW05-BC3-2-stress-dashboard-response-times-over-time.png"
+      ],
+      "severity": "Minor / Low"
+    }
+  ]
+}

@@ -11,3 +11,9 @@ Số dòng `.jtl` tính cả dòng header (dòng 1). Không có lỗi 5xx, timeo
 | BC-P04-3 | Performance observation (năng lực) | Vượt ~300 VU (think 200–500 ms) throughput không tăng mà **giảm** (681.9 → 585.2 req/s), p95 tổng 344 → 806 ms; CPU backend ~100–120% một core (Node.js một luồng sự kiện) | Stress `summary.md` bảng theo bậc (bậc 5, 6); `monitor-backend.csv` | Không có NFR hiệu năng trong SRS; ngưỡng p95 800 ms là ví dụ slide (AIF tr.9) | Không trùng | Ghi trong báo cáo (Task 1/Task 2); chỉ đăng issue nếu sinh viên muốn báo perf issue |
 
 Không ghi nhận: sai khác tìm kiếm chữ hoa có dấu (D7) — không dùng trong tải (quyết định SV #5); giỏ hàng không xóa sau checkout (issue #15 đã có) — không assert trong tải.
+
+## Cập nhật P05c (2026-12-01)
+
+- Sinh viên đồng ý đăng cả 3 (qua chat A). Nội dung issue: `docs/issue-bodies/BC-P04-{1,2,3}.md`; trạng thái đăng: `docs/github-issues.md` (chat A đăng).
+- **BC-P04-2** bổ sung số liệu soak (chỉ dữ liệu, nguyên nhân chưa xác định): bytes trung bình `06 my-orders` 2 927 → 17 770 (150 VU) và 2 099 → 12 517 (100 VU) trong 15 phút, song song số đơn tích lũy 10 142 → 56 503 và 6 862 → 39 641; p95 `06` 29 → 306 ms (150 VU) và 14 → 30 ms (100 VU); p95 mọi label cũng tăng (`results/soak-threshold.md`).
+- **BC-P04-3**: không đổi; soak cho thấy ở 150 VU (~404 req/s) throughput còn giảm theo thời gian (404 → 343 req/s), ở 100 VU giữ ~273 req/s.
