@@ -67,6 +67,7 @@ Lý do dẫn slide theo số trang vật lý (`docs/slide-notes.md`) và mã l�
 Mẫu AI-02 yêu cầu dán nguyên văn prompt và output. Vì độ dài, nguyên văn nằm trong tệp được dẫn (và trong JSONL), không chép lại vào bảng.
 
 <!-- audit-table-start -->
+<!-- chưa có verdict: EXEC-P09-001 -->
 | ID (EXEC-…) | Artifact | Công cụ | Giờ (2026, +07:00) | (1) Prompt nguyên văn + sha | (2) Output + sha | (3) Verdict | (4) Lý do (nguồn) | (5) Bản sửa |
 |---|---|---|---|---|---|---|---|---|
 | P00-001 | Cài JMeter, probe contract, đo lockout, smoke 1 VU, hardware report | chat B | 11-30 16:14 | `P00-prompt.txt` `dd25a6b1b9e8` | `checkpoint-P00.md` `0affdc7e9619` | **INCOMPLETE** | Probe và đo lockout đúng (khóa sau 2 lần, ~180 s), xác nhận lại ở Stress. Nhưng lần chụp màn hình đầu dùng chụp toàn màn hình và dính nội dung riêng tư → đã xóa (vi phạm nguyên tắc riêng tư, mẫu AI-05 §2) | Chụp theo cửa sổ (`capture_window.ps1`, PrintWindow); ảnh lỗi đã xóa |
@@ -89,7 +90,7 @@ Mẫu AI-02 yêu cầu dán nguyên văn prompt và output. Vì độ dài, nguy
 | P06-002 | Subagent T2-2: đề xuất tối ưu | chat B → subagent | 12-01 13:03 | `T2-2-prompt.md` `61d6eb410d28` | `T2-2-output.md` `e5468c767196` | **INCOMPLETE** | Mô tả mã đúng; 2/14 hallucinated (O3b, O7a); O5b bỏ sót bẫy dòng 162 (AIF tr.34, tr.40: tầng dữ liệu) | `analysis/T2-optimizations.md` |
 | P06-003 | Đối chiếu Task 2 + checklist SV | chat B | 12-01 12:47 | `P06-prompt.txt` `aca51e3558ce` | `checkpoint-P06.md` `d01630867014` | **INCOMPLETE** | Giá trị đúng tái lập được (`analysis/t2-verify/`). Ghi K4 là tiêu chí "đã duyệt" (K-F4) | Đính chính ở P08 |
 | P07-001 | Mô hình CPT + demo + flow chart | chat B | 12-01 13:13 | `P07-prompt.txt` `c4ddd3455e61` | `checkpoint-P07.md` `bde01361127f` | **INCOMPLETE** | Bản AI đầu sai H1–H7 (gating 15/16 RUN, sàn 5 ms bằng nhiễu…), bản cuối sửa theo demo trên dữ liệu thật (AIF tr.23–24). Mermaid chưa kiểm bằng renderer | `design/continuous-perf-testing.md` |
-| P08-001 | Tài liệu nộp (report, audit, critique nháp, README, bug report, kịch bản video, handoff) | chat B | 12-01 13:40 | `P08-prompt.txt` `aef8460c51ad` | `checkpoint-P08.md` `f5e6a1ae5017` | **INCOMPLETE** | Số liệu lấy nguyên từ summary; tự phát hiện và đính chính K-F4 (K4 "đã duyệt") và summary soak cũ; phát hiện H8 (tên SV khác trong evidence). Còn [CHỜ SV]; critique chỉ là bản nháp (đề §10 yêu cầu SV viết) | Đính chính ở các tệp nguồn; H8 xử lý ở P09 (viết lại lịch sử) |
+| P08-001 | Tài liệu nộp (report, audit, critique nháp, README, bug report, kịch bản video, handoff) | chat B | 12-01 13:40 | `P08-prompt.txt` `aef8460c51ad` | `checkpoint-P08.md` `f5e6a1ae5017` | **INCOMPLETE** | Số liệu lấy nguyên từ summary; tự phát hiện và đính chính K-F4 (K4 "đã duyệt") và summary soak cũ; phát hiện H8 (tên SV khác trong evidence). Còn mục chờ sinh viên điền; critique chỉ là bản nháp (đề §10 yêu cầu SV viết) | Đính chính ở các tệp nguồn; H8 xử lý ở P09 (viết lại lịch sử) |
 <!-- audit-table-end -->
 
 Bảng tái tạo ở P09, đã có hàng EXEC-P08. Hàng EXEC-P09 (viết lại lịch sử, PDF, ZIP) được thêm khi tái tạo bảng lần sau (bản nộp cuối).
