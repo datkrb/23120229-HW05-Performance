@@ -40,7 +40,7 @@
 - Quyết định của sinh viên được chat A chuyển lại trong prompt, và được ghi vào cột SV của các checklist `review/*-human-review.md`.
 
 **Log nguyên văn:**
-- `ai-log/execution/chat-b/prompt_log.jsonl` là bản chuẩn (sha256 `9c3118691cc3…` tại P08); `prompt_log.md` là bản để đọc.
+- `ai-log/execution/chat-b/prompt_log.jsonl` là bản chuẩn (bản chuẩn; sha256 ghi trong `package-qa`/`SHA256SUMS` của gói nộp); `prompt_log.md` là bản để đọc.
 - Prompt từng bước ở `P0x-prompt.txt`, output ở `checkpoint-P0x.md`; bản AI đầu của artifact ở `ai-draft/`.
 - Mọi record có `capture_status: partial`. Phần thiếu ghi trong trường `missing`, gồm toàn bộ transcript tool call và giờ nhận chính xác.
 
@@ -67,7 +67,6 @@ Lý do dẫn slide theo số trang vật lý (`docs/slide-notes.md`) và mã l�
 Mẫu AI-02 yêu cầu dán nguyên văn prompt và output. Vì độ dài, nguyên văn nằm trong tệp được dẫn (và trong JSONL), không chép lại vào bảng.
 
 <!-- audit-table-start -->
-<!-- chưa có verdict: EXEC-P08-001 -->
 | ID (EXEC-…) | Artifact | Công cụ | Giờ (2026, +07:00) | (1) Prompt nguyên văn + sha | (2) Output + sha | (3) Verdict | (4) Lý do (nguồn) | (5) Bản sửa |
 |---|---|---|---|---|---|---|---|---|
 | P00-001 | Cài JMeter, probe contract, đo lockout, smoke 1 VU, hardware report | chat B | 11-30 16:14 | `P00-prompt.txt` `dd25a6b1b9e8` | `checkpoint-P00.md` `0affdc7e9619` | **INCOMPLETE** | Probe và đo lockout đúng (khóa sau 2 lần, ~180 s), xác nhận lại ở Stress. Nhưng lần chụp màn hình đầu dùng chụp toàn màn hình và dính nội dung riêng tư → đã xóa (vi phạm nguyên tắc riêng tư, mẫu AI-05 §2) | Chụp theo cửa sổ (`capture_window.ps1`, PrintWindow); ảnh lỗi đã xóa |
@@ -90,18 +89,19 @@ Mẫu AI-02 yêu cầu dán nguyên văn prompt và output. Vì độ dài, nguy
 | P06-002 | Subagent T2-2: đề xuất tối ưu | chat B → subagent | 12-01 13:03 | `T2-2-prompt.md` `61d6eb410d28` | `T2-2-output.md` `e5468c767196` | **INCOMPLETE** | Mô tả mã đúng; 2/14 hallucinated (O3b, O7a); O5b bỏ sót bẫy dòng 162 (AIF tr.34, tr.40: tầng dữ liệu) | `analysis/T2-optimizations.md` |
 | P06-003 | Đối chiếu Task 2 + checklist SV | chat B | 12-01 12:47 | `P06-prompt.txt` `aca51e3558ce` | `checkpoint-P06.md` `d01630867014` | **INCOMPLETE** | Giá trị đúng tái lập được (`analysis/t2-verify/`). Ghi K4 là tiêu chí "đã duyệt" (K-F4) | Đính chính ở P08 |
 | P07-001 | Mô hình CPT + demo + flow chart | chat B | 12-01 13:13 | `P07-prompt.txt` `c4ddd3455e61` | `checkpoint-P07.md` `bde01361127f` | **INCOMPLETE** | Bản AI đầu sai H1–H7 (gating 15/16 RUN, sàn 5 ms bằng nhiễu…), bản cuối sửa theo demo trên dữ liệu thật (AIF tr.23–24). Mermaid chưa kiểm bằng renderer | `design/continuous-perf-testing.md` |
+| P08-001 | Tài liệu nộp (report, audit, critique nháp, README, bug report, kịch bản video, handoff) | chat B | 12-01 13:40 | `P08-prompt.txt` `aef8460c51ad` | `checkpoint-P08.md` `f5e6a1ae5017` | **INCOMPLETE** | Số liệu lấy nguyên từ summary; tự phát hiện và đính chính K-F4 (K4 "đã duyệt") và summary soak cũ; phát hiện H8 (tên SV khác trong evidence). Còn [CHỜ SV]; critique chỉ là bản nháp (đề §10 yêu cầu SV viết) | Đính chính ở các tệp nguồn; H8 xử lý ở P09 (viết lại lịch sử) |
 <!-- audit-table-end -->
 
-Chưa có hàng EXEC-P08 (bước soạn chính báo cáo này). Hàng này được thêm khi tái tạo bảng ở P09.
+Bảng tái tạo ở P09, đã có hàng EXEC-P08. Hàng EXEC-P09 (viết lại lịch sử, PDF, ZIP) được thêm khi tái tạo bảng lần sau (bản nộp cuối).
 
 ## Tổng kết độ chính xác AI (mẫu AI-02 §4)
 
 | Chỉ số | Số lượng | Tỉ lệ |
 |---|---|---|
-| Tổng tương tác AI đã audit (chat B + subagent) | 20 | 100% |
-| VALID (đúng, dùng nguyên) | 5 | 25% |
+| Tổng tương tác AI đã audit (chat B + subagent) | 21 | 100% |
+| VALID (đúng, dùng nguyên) | 5 | 24% |
 | INVALID (sai, loại bỏ) | 0 | 0% |
-| INCOMPLETE (chấp nhận sau khi sửa) | 15 | 75% |
+| INCOMPLETE (chấp nhận sau khi sửa) | 16 | 76% |
 
 - Không tương tác nào bị loại hẳn. Phần lớn là INCOMPLETE vì bản AI đầu phải sửa sau khi chạy thật hoặc sau khi kiểm bằng dữ liệu.
 - Danh sách lỗi cụ thể: `report.md` §4.
@@ -155,7 +155,7 @@ Chỉ tick mục có căn cứ trong repo. Mục chưa tick là để sinh viên
   - [CHỜ SV: quyết định]
 - [x] I did not paste copyrighted reading materials wholesale into the AI. — slide chỉ trích ý và số trang (`docs/slide-notes.md`)
 - [ ] I did not paste proprietary employer or open-source license-restricted code. — [CHỜ SV] (mã SUT là mã môn học do giảng viên cung cấp)
-- [x] I logged each prompt + AI response into prompt_log.md with timestamp. — `ai-log/execution/chat-b/prompt_log.md` (20 record trước P08)
+- [x] I logged each prompt + AI response into prompt_log.md with timestamp. — `ai-log/execution/chat-b/prompt_log.md` (21 record tới P08)
 
 **3. Before I submit my work**
 - [x] All AI-generated artifacts are tagged in the AI Audit Report. — bảng trên; bản AI đầu ở `ai-draft/`, `analysis/ai-raw/`
