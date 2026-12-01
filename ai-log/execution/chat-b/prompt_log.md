@@ -1759,3 +1759,110 @@ Dừng sau P05c.
 
 ```
 
+
+## EXEC-P05d-001
+
+```text
+{
+  "id": "EXEC-P05d-001",
+  "tool": "Claude Code desktop app (Code tab), execution chat B",
+  "model": "claude-opus-5-5 (Opus 5.5, per system environment)",
+  "occurred_at": "2026-12-01T09:52:01+07:00",
+  "timestamp_source": "observed",
+  "chat_role": "execution B (P05d: record published issues, public screenshots; no publishing)",
+  "chat_alias": "chat-b",
+  "thread_id": "same session as EXEC-P00-001 (id not exposed to B)",
+  "prompt_origin": "AI orchestrator chat A (Claude Code session local_187df611-758f-4f38-bb84-0919dd3aac2f) sent this via SendMessage after chat A published issues #44-#46; not student-authored.",
+  "source": "Prompt: received message body written verbatim to P05d-prompt.txt (no docs/prompts file existed). Output: commit 5c6ae3f, evidence/issues/issue-4{4,5,6}.png + issues-screenshots.json, checkpoint saved verbatim to checkpoint-P05d.md.",
+  "capture_status": "partial",
+  "missing": [
+    "occurred_at is the first observed tool time after receipt; work ended ~10:00+07:00.",
+    "Full tool call/result transcript not exported.",
+    "The final chat reply adds the hash of the commit containing this log, unknown when the record was written."
+  ],
+  "artifact_paths": [
+    "HW05/docs/github-issues.md",
+    "HW05/docs/issue-bodies/BC-P04-1.fix-autolink.md",
+    "HW05/evidence/issues/",
+    "HW05/results/bug-candidates.md",
+    "HW05/review/stress-spike-ai-findings.md",
+    "HW05/submission-manifest.md",
+    "HW05/working-context.md",
+    "_tools/HW05/shoot_issues.js"
+  ],
+  "redactions": [],
+  "recorded_at": "2026-12-01T09:53:59+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Vai trò: Chat thực hiện. Tiếp tục HW05 (P05d). A đã đối soát P05c: **chấp nhận** (commit f80fd6d → 30a7fee): soak 100 VU (SV tự chạy) và so sánh 100/150 VU; theo K4 cả hai mức chưa ổn định 15 phút, cận ~274.6 req/s ổn định ~6 phút, memory ceiling 119.45 MB; K7 nêu 2 cách đọc cho SV chọn; 3 issue + 5 ảnh render từ dữ liệu thật + script đăng, dry-run đạt.
+
+**Chat A đã đăng** (2026-12-01, sau khi sinh viên đồng ý "Đăng cả 3"), chạy từ `D:/KI7/testing`: `python -I _tools/HW05/publish_issues.py dry-run` → `push-assets` (nhánh `hw05-23120229-evidence` commit `a9e52d8ea666e59bef97f4d5fef2c5358cdef6ce`, 5 PNG) → `verify-assets` (`{"verified_png": 5}`) → `publish`:
+- BC-P04-1 → https://github.com/datkrb/SUT_Issue/issues/44 (created_at 2026-12-01T02:51:22Z, readback_verified true)
+- BC-P04-2 → https://github.com/datkrb/SUT_Issue/issues/45 (02:51:28Z, readback_verified true)
+- BC-P04-3 → https://github.com/datkrb/SUT_Issue/issues/46 (02:51:33Z, readback_verified true)
+Receipts ở `_tools/HW05/work/issues/{assets-verified,receipts}.json`.
+
+Bước này (P05d — nhỏ):
+1. Điền URL vào `docs/github-issues.md` (cột URL + mục "Đã đăng": ai chạy (chat A), thời điểm, lệnh, commit ảnh, nhánh), `results/bug-candidates.md`, `submission-manifest.md`, `working-context.md`. Ghi rõ chat B không chạy lệnh đăng.
+2. Chụp 3 trang issue **công khai** bằng Playwright Chromium headless, không đăng nhập, chỉ GET (tái dùng `_tools/HW04/shoot_issues.js` nếu hợp), kiểm mọi `<img>` trong body có `naturalWidth > 0` → `evidence/issues/issue-44.png`, `issue-45.png`, `issue-46.png` + `issues-screenshots.json`.
+3. Commit `docs(issues): record published issues #44-#46 and public screenshots`.
+AI log: ID `EXEC-P05d-…`; prompt do AI điều phối (chat A) soạn và gửi bằng SendMessage.
+Checkpoint: tệp sửa, kết quả kiểm ảnh, log ID, commit. Dừng sau P05d.
+
+```
+
+
+### AI output (verbatim)
+
+```text
+## Checkpoint P05d — Ghi nhận 3 issue đã đăng #44–#46 (chat B)
+
+**Kết quả:** đã điền URL của 3 issue chat A đăng và chụp 3 trang issue công khai. Cả 5/5 ảnh trong body đều hiển thị. **Chat B không chạy lệnh đăng hay push nào.** Khi xem trang công khai, tôi phát hiện một lỗi thật trong body do AI soạn (G4, mô tả bên dưới). Commit `5c6ae3f`.
+
+### Tệp sửa
+- **`docs/github-issues.md`**
+  - Trạng thái chuyển sang ĐÃ ĐĂNG.
+  - Thêm mục "Đã đăng": người chạy là chat A, lúc 2026-12-01 ~09:51 (+07:00); chuỗi lệnh dry-run → push-assets → verify-assets → publish; ảnh nằm ở nhánh `hw05-23120229-evidence` commit `a9e52d8…`; dẫn tới các tệp biên nhận.
+  - Điền cột URL cho #44, #45, #46.
+  - Thêm mục mô tả lỗi G4.
+- **`results/bug-candidates.md`:** thêm bảng URL các issue đã đăng.
+- **`submission-manifest.md`:** R15 chuyển sang done.
+- **`working-context.md`:** thêm dòng P05d và việc sinh viên cần quyết định về body #44.
+- **`review/stress-spike-ai-findings.md`:** thêm G4.
+- **Tệp mới:**
+  - `evidence/issues/issue-44.png`, `issue-45.png`, `issue-46.png`, `issues-screenshots.json`
+  - `docs/issue-bodies/BC-P04-1.fix-autolink.md` (bản sửa đề xuất, chưa áp)
+  - `_tools/HW05/shoot_issues.js` (ngoài repo, dựa trên `_tools/HW04/shoot_issues.js`)
+
+### Kiểm ảnh
+Chụp bằng Chromium headless, không đăng nhập, chỉ GET, lúc 2026-12-01 09:52:26 (+07:00). Mọi ảnh trong body đều có `naturalWidth > 0`, kích thước khớp PNG gốc:
+
+| Issue | Số ảnh | Kích thước (px) |
+|---|---|---|
+| #44 | 2 | 980×271, 980×667 |
+| #45 | 1 | 980×895 |
+| #46 | 2 | 980×571, 997×607 |
+
+### Lỗi AI tìm thấy (G4)
+- **Nguyên nhân:** body BC-P04-1 (#44) có các cụm "lần sai #2" và "sai #1 → sai #2 → sai #3". GitHub tự biến các cụm này thành liên kết tới issue #1, #2, #3.
+- **Hệ quả đã xác nhận** (qua API timeline công khai): mỗi issue #1, #2, #3 có 1 sự kiện *cross-referenced* từ #44 lúc 2026-12-01T02:51:23Z.
+- **Phạm vi:** BC-P04-2 và BC-P04-3 không có lỗi này.
+- **Bản sửa đề xuất:** `docs/issue-bodies/BC-P04-1.fix-autolink.md`, thay `#n` bằng "lần/thứ n".
+- **Chưa áp lên GitHub**, vì sửa issue là thao tác ghi; sinh viên hoặc chat A quyết định. Sự kiện cross-reference đã ghi có thể vẫn còn sau khi sửa body.
+- Body nguồn đã đăng giữ nguyên để khớp sha256 trong biên nhận.
+
+### Trạng thái SUT
+Không thay đổi: backend PID 9912, DB sạch.
+
+### AI log
+`EXEC-P05d-001` (partial). Prompt lưu nguyên văn từ tin nhắn nhận được, vì chat A chưa lưu prompt này thành tệp `docs/prompts`.
+
+Dừng sau P05d.
+
+```
+

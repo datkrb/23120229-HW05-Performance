@@ -1,0 +1,14 @@
+Vai trò: Chat thực hiện. Tiếp tục HW05 (P05d). A đã đối soát P05c: **chấp nhận** (commit f80fd6d → 30a7fee): soak 100 VU (SV tự chạy) và so sánh 100/150 VU; theo K4 cả hai mức chưa ổn định 15 phút, cận ~274.6 req/s ổn định ~6 phút, memory ceiling 119.45 MB; K7 nêu 2 cách đọc cho SV chọn; 3 issue + 5 ảnh render từ dữ liệu thật + script đăng, dry-run đạt.
+
+**Chat A đã đăng** (2026-12-01, sau khi sinh viên đồng ý "Đăng cả 3"), chạy từ `D:/KI7/testing`: `python -I _tools/HW05/publish_issues.py dry-run` → `push-assets` (nhánh `hw05-23120229-evidence` commit `a9e52d8ea666e59bef97f4d5fef2c5358cdef6ce`, 5 PNG) → `verify-assets` (`{"verified_png": 5}`) → `publish`:
+- BC-P04-1 → https://github.com/datkrb/SUT_Issue/issues/44 (created_at 2026-12-01T02:51:22Z, readback_verified true)
+- BC-P04-2 → https://github.com/datkrb/SUT_Issue/issues/45 (02:51:28Z, readback_verified true)
+- BC-P04-3 → https://github.com/datkrb/SUT_Issue/issues/46 (02:51:33Z, readback_verified true)
+Receipts ở `_tools/HW05/work/issues/{assets-verified,receipts}.json`.
+
+Bước này (P05d — nhỏ):
+1. Điền URL vào `docs/github-issues.md` (cột URL + mục "Đã đăng": ai chạy (chat A), thời điểm, lệnh, commit ảnh, nhánh), `results/bug-candidates.md`, `submission-manifest.md`, `working-context.md`. Ghi rõ chat B không chạy lệnh đăng.
+2. Chụp 3 trang issue **công khai** bằng Playwright Chromium headless, không đăng nhập, chỉ GET (tái dùng `_tools/HW04/shoot_issues.js` nếu hợp), kiểm mọi `<img>` trong body có `naturalWidth > 0` → `evidence/issues/issue-44.png`, `issue-45.png`, `issue-46.png` + `issues-screenshots.json`.
+3. Commit `docs(issues): record published issues #44-#46 and public screenshots`.
+AI log: ID `EXEC-P05d-…`; prompt do AI điều phối (chat A) soạn và gửi bằng SendMessage.
+Checkpoint: tệp sửa, kết quả kiểm ảnh, log ID, commit. Dừng sau P05d.
