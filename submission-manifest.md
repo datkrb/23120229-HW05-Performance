@@ -8,39 +8,52 @@ Student ID `23120229`. Công cụ: JMeter 5.6.3 (Java 24). Workflow duy nhất: 
 
 | # | Yêu cầu | Nguồn §/trang | Sản phẩm | Loại | Trạng thái |
 |---|---|---|---|---|---|
-| R01 | Chọn 3 nhóm endpoint read-heavy / auth-heavy / transactional, không trùng workflow với thành viên nhóm | §5 tr.3–4 | Bảng mapping trong report | bắt buộc | in-progress — đề xuất đã có; **SV xác nhận với nhóm** |
-| R02 | AI thiết kế **từng bước** (không một prompt chung) 3 test plan Load / Stress / Spike | §2 tr.1, §6 T1 tr.4 | 3 `.jmx` + snapshot bản AI đầu + AI log | bắt buộc | todo (P02–P03) |
-| R03 | Cả 3 plan cùng một workflow end-to-end, phủ đủ 3 nhóm endpoint; lý giải ngắn cách phủ | §6 T1 tr.4 | report | bắt buộc | todo |
-| R04 | AI hỗ trợ chọn tham số thực tế (think-time, ramp-up, số thread/VU) cho từng kịch bản | §6 T1 tr.4 | report + `.jmx` | bắt buộc | todo — có baseline 1 VU ở P00 làm căn cứ |
-| R05 | Data-driven bằng CSV (credentials, product id, order payload) | §6 T1 tr.4 | `data/*.csv` | bắt buộc | todo — pool user tạo qua `POST /api/register` (đã xác minh) |
-| R06 | 3 listener/report view **khác loại**, không lặp (vd View Results Tree, Summary Report, Aggregate Report) | §6 T1 tr.4 | trong 3 `.jmx` | bắt buộc | todo |
-| R07 | Tên plan `{StudentID}_{ScenarioType}_{YYYYMMDD}` (vd `23120229_Load_20261130`) | §6 T1 tr.4, §11 tr.7, §14 tr.8 | tên tệp `.jmx` | bắt buộc, TA kiểm | todo |
-| R08 | Human review & sửa plan AI; báo AI sai/thiếu gì (ramp-up/think-time, thread count, assertion yếu, **thiếu xử lý lockout**) và vì sao | §6 T1 tr.4–5 | report + diff | bắt buộc | todo |
-| R09 | Chạy cả 3 kịch bản; **mỗi run** có ảnh tool + resource usage của process backend | §6 T1 tr.5 | `evidence/runs/` | bắt buộc | **in-progress** (P04) — 3 run đã chạy (`results/23120229_{Load,Stress,Spike}_20261130/`) có monitor CSV backend/JVM/máy; **ảnh tool + monitor cùng khung: SV** (AI không chụp được Task Manager, xem `evidence/runs/README.md`) |
+| R01 | Chọn 3 nhóm endpoint read-heavy / auth-heavy / transactional, không trùng workflow với thành viên nhóm | §5 tr.3–4 | Bảng mapping trong report | bắt buộc | **done** — workflow 6 bước phủ auth/read/transactional; SV đã báo nhóm, không trùng (`report.md` §1) |
+| R02 | AI thiết kế **từng bước** (không một prompt chung) 3 test plan Load / Stress / Spike | §2 tr.1, §6 T1 tr.4 | 3 `.jmx` + snapshot bản AI đầu + AI log | bắt buộc | **done** (P02a–P03b) — từng bước, bản AI đầu ở `ai-draft/`, AI log chat B |
+| R03 | Cả 3 plan cùng một workflow end-to-end, phủ đủ 3 nhóm endpoint; lý giải ngắn cách phủ | §6 T1 tr.4 | report | bắt buộc | **done** — `report.md` §1, `design/workflow.md` §1 |
+| R04 | AI hỗ trợ chọn tham số thực tế (think-time, ramp-up, số thread/VU) cho từng kịch bản | §6 T1 tr.4 | report + `.jmx` | bắt buộc | **done** — calibration + lý do tham số (`design/load-parameters.md`, `stress.md`, `spike.md`; `report.md` §6) |
+| R05 | Data-driven bằng CSV (credentials, product id, order payload) | §6 T1 tr.4 | `data/*.csv` | bắt buộc | **done** — 4 CSV (`data/`), `report.md` §5 |
+| R06 | 3 listener/report view **khác loại**, không lặp (vd View Results Tree, Summary Report, Aggregate Report) | §6 T1 tr.4 | trong 3 `.jmx` | bắt buộc | **done** — Aggregate (Load) / Summary (Stress) / View Results Tree errors-only (Spike) |
+| R07 | Tên plan `{StudentID}_{ScenarioType}_{YYYYMMDD}` (vd `23120229_Load_20261130`) | §6 T1 tr.4, §11 tr.7, §14 tr.8 | tên tệp `.jmx` | bắt buộc, TA kiểm | **done** — `plans/23120229_{Load,Stress,Spike}_20261130.jmx` |
+| R08 | Human review & sửa plan AI; báo AI sai/thiếu gì (ramp-up/think-time, thread count, assertion yếu, **thiếu xử lý lockout**) và vì sao | §6 T1 tr.4–5 | report + diff | bắt buộc | **done** — SV đã duyệt checklist 3 plan (`review/*-human-review.md`); AI sai/thiếu gì: `report.md` §4 |
+| R09 | Chạy cả 3 kịch bản; **mỗi run** có ảnh tool + resource usage của process backend | §6 T1 tr.5 | `evidence/runs/` | bắt buộc | **partial** — 3 run chạy đủ, số tài nguyên trong `monitor-*.csv`; ảnh cùng khung: soak 100 VU có (SV chụp); [CHỜ SV: ảnh Load/Stress/Spike `evidence/runs/<plan>/`] |
 | R10 | Hardware report: ảnh dxdiag/screenfetch + bảng spec; hostname khớp HW trước | §6 T1 tr.5, §11 tr.7 | `evidence/hardware/` | bắt buộc, TA kiểm | **done** (P00) — khớp HW04; HW03 chưa thấy chuỗi hostname |
 | R11 | Khi Stress/Spike gây lockout đăng nhập, reset giữa các run và ghi các bước | §6 T1 tr.5 | report + log reset | bắt buộc | **done** (P04) — Stress bật neg-login: lockout thật (N3 = 403 sau 2 lần sai) + `reset-after.txt` có bước; mọi run reset trước/sau |
 | R12 | Raw `.jtl` đầy đủ (không chỉ summary) + thư mục HTML report | §6 T1 tr.5, §11 tr.7, §14 tr.8 | `results/` | bắt buộc, TA kiểm | **done** (P04) — 3 `.jtl` raw (Load 2.9 MB, Stress 29.3 MB, Spike ~11 MB) giữ nguyên byte (`.gitattributes`) + 3 `html-report/` lọc `S0`/`N` |
-| R13 | Soak/endurance ~10–15 phút ở tải bền vững; ngưỡng bằng số cụ thể (max stable RPS, memory ceiling) | §6 T1 tr.5 | `.jtl` + số liệu | bắt buộc | **in-progress** (P05) — soak 150 VU × 15 phút chạy thật: 0 lỗi, **không bền vững** (p95 26 → 267 ms, +17.2 ms/phút; 404 → 343 req/s); ổn định tới ~3 phút ở 408 req/s; ổn định ở 49.5 req/s (Load); memory ceiling backend Private 119.45 MB (+0.84 MB/phút). Run 100 VU: SV chọn chạy (K5) nhưng lệnh của chat B bị chặn → SV tự chạy `_tools/HW05/run_soak_100vu.ps1`; `.jtl` soak 57.7 MB đã commit qua Git LFS (K6) |
+| R13 | Soak/endurance ~10–15 phút ở tải bền vững; ngưỡng bằng số cụ thể (max stable RPS, memory ceiling) | §6 T1 tr.5 | `.jtl` + số liệu | bắt buộc | **done (chờ SV K4/K7)** — soak 150 VU + 100 VU; endurance threshold có số (`results/soak-threshold.md`, `report.md` §8); K4 chưa được SV duyệt (đính chính P08) |
 | R14 | Video YouTube unlisted ≥ 6 phút (có thể tách mỗi kịch bản 1 clip), tool + resource monitor cùng khung, **giọng Việt của SV** | §6 T1 tr.5, §11 tr.7 | link | bắt buộc, TA kiểm | **SV** |
 | R15 | Bug/performance issue thật lên GitHub Issues có ảnh; perf issue khuyến khích | §6 T1 tr.5 | `bug-report.md` + issue | bắt buộc nếu có bug thật | **done** — 3 issue đã đăng (chat A, 2026-12-01): #44, #45, #46 (`docs/github-issues.md`); ảnh trang công khai `evidence/issues/issue-4{4,5,6}.png` (P05d). Body #44 đã sửa lỗi autolink #1–#3 (chat A, 02:58:45Z; sự kiện cross-reference cũ ở #1–#3 vẫn còn — `evidence/issues/timeline-1-3-after-fix.json`); thêm kiểm `#số` trước khi đăng (P05e) |
 | R16 | Task 2: AI phân tích `.jtl` + đề xuất ngưỡng | §6 T2 tr.5 | snapshot output AI | bắt buộc | **done (chờ SV review)** (P06) — subagent Claude Code ngữ cảnh trắng, input cô lập (18 tệp, sha256): `analysis/ai-raw/T2-1-{prompt,output}.md` + script AI `T2-1-artifacts/`; 5 SLO có số |
 | R17 | Task 2: review — mỗi chỗ AI đọc sai chỉ số phải trích **giá trị đúng từ raw `.jtl`** | §6 T2 tr.5 | bảng misinterpretation | bắt buộc | **done (chờ SV review)** (P06) — `analysis/T2-misinterpretations.md`: 35 nhóm claim, 26 đúng, 6 sai/lệch (M1–M6, có giá trị đúng + lệnh tái lập `_tools/HW05/p06_verify.py`), 3 không kiểm chứng được; SLO 3 không khớp K4; checklist `review/t2-human-review.md` |
 | R18 | Task 2: AI đề xuất tối ưu (index, connection pool, SQLite WAL…) → phân loại feasible / hallucinated có lý do | §6 T2 tr.5–6 | bảng phân loại | bắt buộc | **done (chờ SV review)** (P06) — `analysis/ai-raw/T2-2-*.md` (cùng subagent); `analysis/T2-optimizations.md`: 14 mục, 1 feasible nhắm đúng vấn đề (index + phân trang my-orders), 2 hallucinated (O3b lợi ích login, O7a NODE_ENV) |
 | R19 | Task 3: mô hình continuous performance testing (theo dõi commit → quyết định chạy → gắn cờ p95 regression), flow chart, trade-off chi phí / báo động giả | §6 T3 tr.6 | mục kết luận | bắt buộc | **done (chờ SV review)** (P07) — `design/continuous-perf-testing.md` (trigger polling read-only, gating runtime closure, L1–L4, p95 gate 20% + 10 ms + xác nhận, baseline cuộn + neo, gate độ dốc soak), flow chart `design/cpt-flow.png` (Mermaid trong md chưa render cục bộ), trade-off có số; demo trên commit/PR thật + `.jtl` thật `evidence/cpt-demo/`; bản AI đầu `ai-draft/cpt/`, lỗi AI `review/cpt-ai-findings.md` (H1–H7), checklist `review/t3-human-review.md` |
-| R20 | Agent Skill áp dụng quy trình perf + phân tích log, tái dùng cho endpoint khác; nộp kèm video demo trên **một nhóm endpoint trọn vẹn** | §7 tr.6, §15 tr.9 (10 điểm) | skill + link video | khuyến khích nhưng chiếm 10đ rubric | **in-progress** — skill `skills/api-performance-testing-jmeter/` xong P01 (script kiểm chạy thật); dùng lại ở P02–P07; video demo **SV** |
-| R21 | Khai báo công cụ (JMeter, AI, resource monitor) trong AI Audit | §8 tr.6 | `ai-audit.md` | bắt buộc | todo |
-| R22 | AI Audit Report: mỗi tương tác có tên công cụ, ngày giờ, prompt, output | §9 tr.6–7 | `ai-audit.md` (+PDF) + AI log | bắt buộc | in-progress (AI log chat B) |
-| R23 | AI Critique 200–300 từ (AI sai/thiên lệch/thiếu ở đâu, vì sao, nguyên tắc học được) | §10 tr.7 | `ai-critique.md` (+PDF) | bắt buộc | todo |
-| R24 | Commit cho **mỗi bước** (mỗi plan, phân tích AI, đề xuất CPT…) + git log dạng text | §12 tr.7 | `git-log.txt` | bắt buộc | in-progress (repo local đã tạo) |
-| R25 | Main report Markdown + PDF (báo cáo perf + critique) | §2 tr.2, §14 tr.8 | `report.md` + PDF | bắt buộc | todo |
-| R26 | Link **public** GitHub repo (test plan + data) | §14 tr.8 | link | bắt buộc | **SV** (không push ở P00) |
-| R27 | Ảnh resource monitor + hardware spec trong ZIP | §14 tr.8 | `evidence/` | bắt buộc | partial (hardware done) |
-| R28 | README.md: bảng tự đánh giá + test summary (kịch bản đã chạy, nhóm endpoint, ngưỡng endurance có số, số bug/perf issue, link video) | §14 tr.8 | `README.md` | bắt buộc | todo |
-| R29 | ZIP `23120229_HW05_AI_Performance_<000–100>.zip`, nộp Moodle | §14 tr.8 | ZIP | bắt buộc | todo; điểm tự đánh giá **SV** |
-| R30 | Thiếu bất kỳ tài liệu bắt buộc → 0 điểm; không nộp trễ; chép (kể cả prompt) → 0 | §17 tr.9 | QA trước nộp | bắt buộc | todo |
+| R20 | Agent Skill áp dụng quy trình perf + phân tích log, tái dùng cho endpoint khác; nộp kèm video demo trên **một nhóm endpoint trọn vẹn** | §7 tr.6, §15 tr.9 (10 điểm) | skill + link video | khuyến khích nhưng chiếm 10đ rubric | **in-progress** — skill `skills/api-performance-testing-jmeter/` xong; kịch bản video `demo/skill-video-script.md`; [CHỜ SV: quay + link] |
+| R21 | Khai báo công cụ (JMeter, AI, resource monitor) trong AI Audit | §8 tr.6 | `ai-audit.md` | bắt buộc | **done (chờ SV ký)** — `ai-audit.md` mục Khai báo (Claude Code chat A/B/subagent, JMeter, Task Manager) |
+| R22 | AI Audit Report: mỗi tương tác có tên công cụ, ngày giờ, prompt, output | §9 tr.6–7 | `ai-audit.md` (+PDF) + AI log | bắt buộc | **done (chờ SV ký)** — `ai-audit.md` bảng 20 tương tác chat B (sinh từ `prompt_log.jsonl` bằng `_tools/HW05/make_audit_table.py`); PDF ở P09 |
+| R23 | AI Critique 200–300 từ (AI sai/thiên lệch/thiếu ở đâu, vì sao, nguyên tắc học được) | §10 tr.7 | `ai-critique.md` (+PDF) | bắt buộc | **bản nháp AI** — `ai-critique.md` (295 từ); [CHỜ SV: viết lại] |
+| R24 | Commit cho **mỗi bước** (mỗi plan, phân tích AI, đề xuất CPT…) + git log dạng text | §12 tr.7 | `git-log.txt` | bắt buộc | **done (tái tạo ở P09)** — commit mỗi bước; `git-log.txt` xuất bằng `_tools/HW05/export_git_log.py` |
+| R25 | Main report Markdown + PDF (báo cáo perf + critique) | §2 tr.2, §14 tr.8 | `report.md` + PDF | bắt buộc | **done (MD; PDF ở P09)** — `report.md`, có `[CHỜ SV]` ở phần chờ duyệt |
+| R26 | Link **public** GitHub repo (test plan + data) | §14 tr.8 | link | bắt buộc | **SV** — [CHỜ SV: tạo repo public + push kèm LFS, hoặc cho phép chat A]; xem `user-handoff.md` mục 4 trước khi push |
+| R27 | Ảnh resource monitor + hardware spec trong ZIP | §14 tr.8 | `evidence/` | bắt buộc | **partial** — hardware xong; ảnh cùng khung còn thiếu Load/Stress/Spike (R09) |
+| R28 | README.md: bảng tự đánh giá + test summary (kịch bản đã chạy, nhóm endpoint, ngưỡng endurance có số, số bug/perf issue, link video) | §14 tr.8 | `README.md` | bắt buộc | **done (chờ SV)** — `README.md`: bảng self-assessment (cột SV trống), test summary, tái lập; link video/repo `[CHỜ SV]` |
+| R29 | ZIP `23120229_HW05_AI_Performance_<000–100>.zip`, nộp Moodle | §14 tr.8 | ZIP | bắt buộc | todo (P09) — điểm tự đánh giá **SV** |
+| R30 | Thiếu bất kỳ tài liệu bắt buộc → 0 điểm; không nộp trễ; chép (kể cả prompt) → 0 | §17 tr.9 | QA trước nộp | bắt buộc | in-progress — `user-handoff.md` liệt kê việc còn thiếu; QA cuối ở P09 |
 | R31 | Oral defense ngẫu nhiên 30%, 5–7 phút | §13 tr.7 | SV nắm được quy trình | thông tin | **SV** |
 
 Rubric §15 tr.8–9: Load 30 · Stress 20 · Spike 20 · Task 2 10 · Task 3 10 · Agent Skill 10 = 100. Không áp rubric HW02–HW04.
+
+## 3a. Tài liệu nộp (P08, 2026-12-01)
+
+| Tài liệu | Tệp | Trạng thái |
+|---|---|---|
+| Báo cáo chính | `report.md` | MD xong; PDF ở P09 |
+| AI Audit + Disclosure + Privacy | `ai-audit.md` | xong, chờ SV điền/ký |
+| AI Critique | `ai-critique.md` | bản nháp AI 295 từ, chờ SV viết lại |
+| README (self-assessment + test summary) | `README.md` | chờ SV điền điểm, link |
+| Bug report | `bug-report.md` | xong (#44–#46) |
+| Git log | `git-log.txt` | xuất ở P08, tái tạo ở P09 |
+| Kịch bản video | `demo/video-script.md`, `demo/skill-video-script.md` | xong; SV quay |
+| Việc còn lại của SV | `user-handoff.md` | 13 mục |
 
 ## 2. Đối chiếu phân tích của chat A (sai lệch / bổ sung)
 
