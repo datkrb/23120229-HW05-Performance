@@ -89,7 +89,7 @@ So với tiêu chí sinh viên đã duyệt:
 - Load: p95 mỗi nhãn ≤ 50 ms, trần cứng 800 ms, lỗi < 1% (`design/load-parameters.md`, quyết định #8).
 - Stress: điểm gãy khi p95 của bất kỳ nhãn ≥ 800 ms hoặc lỗi ≥ 1% (`design/stress.md` §6).
 - Spike: recovery ≤ 60 s (`design/spike.md` §5).
-- Soak, tiêu chí K4: trung vị p95 cửa sổ 60 s nửa sau ≤ 1,5 × nửa đầu, req/s nửa sau ≥ 95% nửa đầu, lỗi < 1% (`results/soak-threshold.md`).
+- Soak, tiêu chí K4: trung vị p95 cửa sổ 60 s nửa sau ≤ 1,5 × nửa đầu, req/s nửa sau ≥ 95% nửa đầu, lỗi < 1% (`results/soak-threshold.md`). **Đính chính P08:** K4 là định nghĩa **AI đề xuất** ở P05; sinh viên **chưa** duyệt (ô K4 trong `review/soak-human-review.md` còn trống). Vì vậy so sánh SLO 3 với K4 dưới đây là so với đề xuất của AI, không phải với tiêu chí đã duyệt.
 
 | SLO của AI | Khớp dữ liệu? | Khớp tiêu chí đã duyệt? | Nhận xét |
 |---|---|---|---|

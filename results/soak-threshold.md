@@ -23,7 +23,9 @@ Số liệu chuẩn từ script `soak_trend.py` của skill `api-performance-tes
 | Số đơn tích lũy (cuối khoảng 120 s) | 9 603 → 15 081 → 20 600 → 26 029 → 31 445 → 36 890 → 39 641 | 14 185 → 22 338 → 30 272 → 38 011 → 45 650 → 53 056 → 56 503 |
 | Bytes `06 my-orders` tb theo khoảng 120 s | 2 529 → 4 270 → 6 021 → 7 763 → 9 487 → 11 217 → 12 517 | 3 570 → 6 152 → 8 714 → 11 204 → 13 650 → 16 049 → 17 769 |
 
-## Kết luận (theo K4, đã duyệt)
+## Kết luận (theo K4 — định nghĩa AI đề xuất, **sinh viên chưa duyệt**)
+
+> **Đính chính P08 (2026-12-01, chat B):** tiêu đề bản P05c ghi "theo K4, đã duyệt" là **sai**. Ô K4 (và K1–K3, K7) trong `review/soak-human-review.md` vẫn trống; sinh viên mới quyết định K5, K6. Kết luận dưới đây vẫn đúng **theo định nghĩa K4**, nhưng chờ sinh viên chọn ở K4/K7.
 
 - **Max stable RPS 15 phút theo K4: chưa chứng minh được ở cả hai mức đã chạy.** Cả 100 VU và 150 VU đều không đạt điều kiện xu hướng p95; 150 VU còn không đạt điều kiện throughput.
 - **Cận đã đo:**
