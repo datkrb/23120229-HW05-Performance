@@ -1360,3 +1360,144 @@ Phần này không sửa record cũ, chỉ bổ sung theo yêu cầu điều ph�
 
 ```
 
+
+## EXEC-P05-001
+
+```text
+{
+  "id": "EXEC-P05-001",
+  "tool": "Claude Code desktop app (Code tab), execution chat B",
+  "model": "claude-opus-5-5 (Opus 5.5, per system environment)",
+  "occurred_at": "2026-12-01T08:32:55+07:00",
+  "timestamp_source": "observed",
+  "chat_role": "execution B (soak design + official soak run P05; standard analysis, not Task 2)",
+  "chat_alias": "chat-b",
+  "thread_id": "same session as EXEC-P00-001 (id not exposed to B)",
+  "prompt_origin": "AI orchestrator chat A (Claude Code session local_187df611-758f-4f38-bb84-0919dd3aac2f) authored HW05/docs/prompts/P05-SOAK.md and sent it via SendMessage; not student-authored.",
+  "source": "Prompt: cross-session message body saved verbatim to P05-prompt.txt (identical to docs/prompts/P05-SOAK.md by diff). Output: ai-draft/soak/P05-1-model.md (82cd93b), skill soak_trend.py (35ea433), plan c4a47f3, run results 8bb1dce, docs c6d686e, addendum record EXEC-P04-002 (aef3556), and checkpoint saved verbatim to checkpoint-P05.md. Tool calls/results not serialized.",
+  "capture_status": "partial",
+  "missing": [
+    "occurred_at is the first observed tool time after receipt (_tools/HW05/work/p05-start-time.txt); work ended ~09:05+07:00.",
+    "A second soak run (100 VU) was attempted via a PowerShell call and denied by the Claude Code auto-mode permission classifier; no run happened; the exact denial text is summarised in checkpoint-P05.md.",
+    "Raw soak .jtl (57.7 MB) is on disk but not committed (size limit decision pending).",
+    "Full tool call/result transcript not exported.",
+    "The final chat reply adds the hash of the commit containing this log, unknown when the record was written."
+  ],
+  "artifact_paths": [
+    "HW05/ai-draft/soak/",
+    "HW05/design/soak.md",
+    "HW05/plans/23120229_Soak_20261201.jmx",
+    "HW05/results/23120229_Soak_20261201/",
+    "HW05/review/soak-human-review.md",
+    "HW05/review/soak-ai-findings.md",
+    "HW05/skills/api-performance-testing-jmeter/scripts/soak_trend.py",
+    "_tools/HW05/plan_builder.py",
+    "_tools/HW05/run_official.ps1",
+    "_tools/HW05/work/p05-dryrun/",
+    "_tools/HW05/work/p05-skill-check/"
+  ],
+  "redactions": [],
+  "recorded_at": "2026-12-01T08:58:19+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Vai trò: Chat thực hiện. Tiếp tục HW05 (P05). A đã đối soát P04: **chấp nhận** (commit 3c5aa05 → 9c6286b): 3 run chính thức đủ lượt (Load 420 s, Stress 431 s exit 0, Spike), nguồn AC, `.jtl` raw + HTML lọc `S0`/`N`, monitor backend/JVM/máy, reset trước/sau có log; lần thử Load hỏng giữ ở `_aborted/` có lý do; Load đạt 5/5, Stress: knee chưa đạt tiêu chí S5, bậc 6 (400 VU) throughput giảm 681.9→585.2 req/s và p95 `06 my-orders` 883 ms, phục hồi đạt; Spike recovery 0.7 s, p95 đỉnh 377 ms; bug candidate BC-P04-1..3 chưa đăng; ảnh "cùng khung" chuyển checklist SV (không ghép ảnh — đúng).
+
+Ghi chú: phiên của bạn từng chạm giới hạn sử dụng giữa P04 trong khi Stress chạy nền. Trong AI log `EXEC-P04-001` phải ghi rõ sự gián đoạn này (thời điểm, phần đã làm trước/sau, run Stress có bị ảnh hưởng không — theo `run-info.md` là chạy trọn 431 s, exit 0). Nếu record chưa ghi thì bổ sung bằng record/trường mới, không sửa nội dung nguyên văn đã lưu.
+
+Bước này (P05 — soak/endurance, đề §6 T1 tr.5: "short endurance/soak test (~10–15 phút ở tải bền vững) để tìm ngưỡng phần cứng, báo bằng số cụ thể: max stable RPS, memory ceiling").
+1. **Thiết kế soak** (lượt AI, lưu nguyên văn `ai-draft/soak/P05-1-model.md` trước khi sửa): chọn mức tải bền vững dựa trên **số liệu thật của Stress** (bậc cuối còn ổn định theo tiêu chí S5 và bậc throughput giảm) — vd một mức dưới vùng bão hòa; think-time; thời lượng 12–15 phút (+ramp); cùng workflow/CSV/assertion. Định nghĩa đo được cho: **max stable RPS** (throughput duy trì được trong cửa sổ dài với error SUT < 1% và p95 không có xu hướng tăng — nêu phép thử xu hướng, vd hồi quy tuyến tính p95 theo cửa sổ 60 s hoặc so nửa đầu/nửa sau), **memory ceiling** (Private Bytes/Working Set tối đa của backend và xu hướng — lưu ý giỏ in-memory D2 và my-orders D6 tăng theo thời gian), CPU backend/máy. Nêu rõ: một run soak chỉ cho "ngưỡng ổn định ở mức đã chạy", không tự suy ra ngưỡng tuyệt đối; nếu muốn ngưỡng sát hơn thì cần mức khác — đề xuất, không tự chạy thêm quá 1 run.
+2. **Plan**: tạo `plans/23120229_Soak_20261201.jmx` (cùng quy ước tên; ngày tạo) bằng builder, listener: không thêm loại mới bắt buộc (đề yêu cầu 3 loại cho Load/Stress/Spike; soak dùng `.jtl` + dashboard) — nếu thêm thì ghi rõ. Lưu bản AI đầu `ai-draft/soak/23120229_Soak_20261201.ai-draft.jmx`. Dry-run ≤ 1 phút thu nhỏ trước. Load/Stress/Spike plan không đổi.
+3. **Run soak chính thức** đúng quy trình P04 (kiểm nguồn AC, reset trước/sau có log, monitor backend/JVM/máy, `.jtl` đầy đủ, dashboard lọc) → `results/23120229_Soak_20261201/`. Không chạy việc nặng khác cùng lúc. Nếu dừng sớm thì giữ dữ liệu và ghi lý do.
+4. **Phân tích bằng script skill** (số liệu chuẩn, chưa phải AI analysis Task 2): theo cửa sổ 60 s (req/s, p95 từng label, error SUT/JMeter), xu hướng p95 và memory (độ dốc MB/phút), max/min Private Bytes, CPU; kết luận **max stable RPS** và **memory ceiling** bằng số + phương pháp + lệnh tái lập → `results/23120229_Soak_20261201/summary.md`. Nếu cần, thêm hàm xu hướng vào script skill (cập nhật bản nộp, chạy lại kiểm tra cũ).
+5. **Checklist human review soak** `review/soak-human-review.md` (quyết định mức tải, thời lượng, định nghĩa ngưỡng, kết luận; cột SV trống). Bổ sung lỗi AI có thật (nếu có) vào `review/stress-spike-ai-findings.md` hoặc tệp findings soak.
+6. Cập nhật `working-context.md`, `submission-manifest.md`, README tóm tắt (nếu đã có) với "endurance threshold (with numbers)". Commit theo lượt (`design(soak): …`, `test(soak): official soak run …`, `docs(soak): threshold analysis`).
+
+AI log: `HW05/ai-log/execution/chat-b/`, ID `EXEC-P05-…`; prompt do AI điều phối (chat A) soạn và gửi bằng SendMessage.
+Checkpoint: mức tải soak + lý do từ số Stress, thời lượng thật, bảng theo cửa sổ (tóm tắt), max stable RPS, memory ceiling + độ dốc, CPU, xu hướng p95, lỗi, kích thước results, log ID (gồm ghi nhận gián đoạn P04), commit, trạng thái SUT. Dừng sau P05.
+
+```
+
+
+### AI output (verbatim)
+
+```text
+## Checkpoint P05 — Soak/endurance (chat B)
+
+**Kết quả:** đã chạy chính thức một run soak: 150 VU trong 15 phút, 0 lỗi. Ở mức tải này hệ thống **không bền vững** trong 15 phút: p95 tăng dần và throughput giảm dần. Tôi đã thử chạy thêm đúng 1 run ở 100 VU để thu hẹp ngưỡng, nhưng **lệnh bị bộ phân loại quyền của Claude Code chặn**; tôi không tìm cách vượt qua, run này chuyển thành đề xuất K5 cho sinh viên. `.jtl` của soak nặng **57.7 MB**, vượt ngưỡng ~50 MB, nên **chưa commit**; tệp vẫn nằm trên đĩa và chờ quyết định K6. Số liệu ở đây là số chuẩn từ script, chưa phải "AI analysis" của Task 2.
+
+### Bổ sung log P04
+Record mới `EXEC-P04-002` (`aef3556`, `P04-addendum-interruption.md`) ghi lại gián đoạn ngày 2026-11-30 lúc ~21:24, khi đạt giới hạn sử dụng. Nội dung gồm: phần đã làm trước và sau gián đoạn; run Stress không bị ảnh hưởng (chạy trọn 431.4 s, exit 0, đủ monitor); máy khởi động lại lúc 2026-12-01 07:55; reset sau Stress làm ở 07:57–07:58. Record `EXEC-P04-001` giữ nguyên.
+
+### Mức tải soak và lý do (từ số Stress thật)
+- Chọn **150 VU, think 200–500 ms**, ước lượng khoảng 418 req/s, tức ~76% của 546 req/s (bậc 200 VU, mức ổn định cao nhất trước knee, lúc CPU backend đã 97.6%). Ở Stress, bậc 150 VU đo được 417.6 req/s, p95 24 ms, CPU backend 78%.
+- Thời lượng: ramp 60 s + giữ 840 s; chạy thật 08:39:31–08:54:42 (911.2 s, exit 0).
+- Kiểm nguồn AC trước run; reset trước và sau có log (PID 24064, sau reset là 22788); có monitor backend, JVM JMeter (PID lá 11308) và máy.
+- Watcher S6 kiểm 189 lần, không kích hoạt.
+
+### Bảng theo cửa sổ 60 s (tóm tắt; đầy đủ trong `summary.md`)
+| t (s) | req/s | p95 tổng (ms) | p95 login (ms) | p95 my-orders (ms) |
+|---|---|---|---|---|
+| 120 | 403.9 | 29 | 45 | 29 |
+| 240 | 416.2 | 21 | 21 | 23 |
+| 300 | 399.5 | 53 | 49 | 87 |
+| 480 | 387.6 | 117 | 128 | 141 |
+| 600 | 383.1 | 155 | 170 | 191 |
+| 720 | 374.7 | 157 | 173 | 179 |
+| 840 | 342.9 | 267 | 296 | 306 |
+
+### Ngưỡng
+- **Xu hướng p95:** trung vị p95 nửa đầu 38 ms, nửa sau 155.5 ms (vượt giới hạn 1.5×). Độ dốc hồi quy **+17.2 ms/phút** (R² 0.876).
+- **Throughput:** nửa đầu 402.8 req/s, nửa sau 372.3 req/s (dưới 95%). Lỗi SUT 0 ở mọi cửa sổ.
+- **Max stable RPS (15 phút):** **không xác định được ở mức này.** Hệ thống chỉ ổn định đến t = 300 s, với trung bình **408.2 req/s**.
+- **Cận đã đo:** ổn định ở **49.5 req/s** (pha hold của Load, chạy `soak_trend.py` thì đạt cả 3 điều kiện); không ổn định ở ~388 req/s trung bình. Ngưỡng bền vững nằm giữa hai mức này, cần run K5 để thu hẹp.
+- **Memory ceiling (backend node):** Private tối đa **119.45 MB** (105.9 → 119.0 MB), dốc **+0.84 MB/phút** (R² 0.919). Working Set tối đa **109.0 MB** (+1.09 MB/phút). Mức tăng chậm, chưa đủ cơ sở để gọi là rò rỉ.
+- **CPU:**
+  - Backend trung bình 87.3% một core (tối đa 128.8%).
+  - Máy trung bình 19.6%, tối đa 78.4%; RAM trống tối thiểu 3 561 MB.
+  - JVM JMeter trung bình 21.8% một core, bộ nhớ gần như phẳng, nên load generator không phải nút thắt.
+- **Ghi nhận, chưa kết luận nguyên nhân (để P06):** p95 tăng ở **mọi** label. Hiện tượng này đi song song với dữ liệu tích lũy: số đơn tăng từ ~14 200 lên ~56 500, và response của my-orders tăng từ 3.6 lên 17.8 KB.
+
+### Skill
+`soak_trend.py` (`35ea433`): tính theo cửa sổ, xu hướng p95/req/s, và bộ nhớ từ CSV monitor. Đã kiểm trên run Load (kết luận ổn định) và Stress (không ổn định); ca âm trả exit 2; các script cũ cho kết quả không đổi. Sửa lỗi R² trước khi commit. Bản trong skill và bản nộp đồng bộ.
+
+### Lỗi của AI (`review/soak-ai-findings.md`)
+- **K-F1:** chọn mức 150 VU từ số đo bậc 45 s ngắn, nên không phản ánh được độ bền theo thời gian.
+- **K-F2:** lặp lại lỗi F4 (pipe output của `start.ps1` khi chạy dry-run).
+- **K-F3:** R² của `soak_trend.py` bị sai khi các giá trị bằng nhau.
+
+### Việc của sinh viên
+`review/soak-human-review.md`, gồm K1–K7. Hai quyết định cần chú ý:
+- **K5:** có chạy soak 100 VU hay không. Lệnh của tôi bị chặn, nên sinh viên tự chạy hoặc cấp quyền.
+- **K6:** cách lưu `.jtl` 57.7 MB.
+
+### Kích thước
+- Thư mục soak: 59 MB, trong đó `.jtl` 57.7 MB (chưa commit) và `html-report` 3.2 MB.
+- Toàn `results/` khoảng 112 MB nếu tính cả `.jtl` soak.
+
+### Commit
+- `8899f2a`: prompt P05 của chat A
+- `aef3556`: log bổ sung P04
+- `82cd93b`: thiết kế soak
+- `35ea433`: skill thêm `soak_trend.py`
+- `c4a47f3`: plan soak
+- `8bb1dce`: run soak, chưa gồm `.jtl`
+- `c6d686e`: docs
+- commit AI log `EXEC-P05-001`
+
+Script `run_official.ps1` có thêm `-RunName`; nằm ở `_tools/`, ngoài repo.
+
+### Trạng thái SUT
+Backend PID 22788, khởi động lại lúc 08:55:28, DB đã seed lại, sạch.
+
+### AI log
+`EXEC-P04-002`, `EXEC-P05-001` (partial).
+
+Dừng sau P05.
+
+```
+
