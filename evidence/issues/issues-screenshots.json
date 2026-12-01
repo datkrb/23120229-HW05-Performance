@@ -1,0 +1,63 @@
+{
+  "taken_at": "2026-12-01T09:52:26+07:00",
+  "mode": "headless chromium, not logged in, read-only GET",
+  "shots": [
+    {
+      "file": "issue-44.png",
+      "id": "BC-P04-1",
+      "url": "https://github.com/datkrb/SUT_Issue/issues/44",
+      "title": "[HW05][FR-02] Khóa tài khoản sau 2 lần đăng nhập sai và khóa ~180 giây (SRS: ≥ 3 lần, 30 giây) · Issue #44 · datkrb/SUT_Issue",
+      "images": [
+        {
+          "alt": "BC-P04-1 — 8 mẫu đăng nhập sai đầu tiên trong .jtl Stress",
+          "src": "https://raw.githubusercontent.com/datkrb/SUT_Issue/a9e52d8ea666e59bef97f4d5fef2c5358cdef6ce/evidence/HW05_23120229/HW05-BC1-1-jtl-lockout.png",
+          "w": 980,
+          "h": 271
+        },
+        {
+          "alt": "BC-P04-1 — thời gian khóa đo thật",
+          "src": "https://raw.githubusercontent.com/datkrb/SUT_Issue/a9e52d8ea666e59bef97f4d5fef2c5358cdef6ce/evidence/HW05_23120229/HW05-BC1-2-lock-duration.png",
+          "w": 980,
+          "h": 667
+        }
+      ],
+      "images_ok": true
+    },
+    {
+      "file": "issue-45.png",
+      "id": "BC-P04-2",
+      "url": "https://github.com/datkrb/SUT_Issue/issues/45",
+      "title": "[HW05][FR-11][Perf] GET /api/orders/my-orders trả toàn bộ đơn không phân trang — response và p95 tăng dần theo số đơn · Issue #45 · datkrb/SUT_Issue",
+      "images": [
+        {
+          "alt": "BC-P04-2 — bytes và p95 của my-orders theo thời gian (soak 150/100 VU)",
+          "src": "https://raw.githubusercontent.com/datkrb/SUT_Issue/a9e52d8ea666e59bef97f4d5fef2c5358cdef6ce/evidence/HW05_23120229/HW05-BC2-1-myorders-bytes-p95.png",
+          "w": 980,
+          "h": 895
+        }
+      ],
+      "images_ok": true
+    },
+    {
+      "file": "issue-46.png",
+      "id": "BC-P04-3",
+      "url": "https://github.com/datkrb/SUT_Issue/issues/46",
+      "title": "[HW05][Perf] Vượt ~300 VU throughput giảm 681.9 → 585.2 req/s, p95 806 ms (không lỗi, backend chạm trần 1 core CPU) · Issue #46 · datkrb/SUT_Issue",
+      "images": [
+        {
+          "alt": "BC-P04-3 — throughput và p95 theo bậc Stress",
+          "src": "https://raw.githubusercontent.com/datkrb/SUT_Issue/a9e52d8ea666e59bef97f4d5fef2c5358cdef6ce/evidence/HW05_23120229/HW05-BC3-1-stress-steps.png",
+          "w": 980,
+          "h": 571
+        },
+        {
+          "alt": "BC-P04-3 — JMeter HTML dashboard: Response Times Over Time",
+          "src": "https://raw.githubusercontent.com/datkrb/SUT_Issue/a9e52d8ea666e59bef97f4d5fef2c5358cdef6ce/evidence/HW05_23120229/HW05-BC3-2-stress-dashboard-response-times-over-time.png",
+          "w": 997,
+          "h": 607
+        }
+      ],
+      "images_ok": true
+    }
+  ]
+}

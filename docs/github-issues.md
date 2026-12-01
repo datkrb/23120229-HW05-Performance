@@ -1,6 +1,22 @@
 # HW05 — Công bố GitHub Issues (`datkrb/SUT_Issue`)
 
-**Trạng thái (2026-12-01, P05c): ĐÃ SOẠN, CHƯA ĐĂNG.** Sinh viên đã đồng ý đăng cả 3 bug candidate ("Đăng cả 3", trả lời trong chat A 2026-12-01). Theo cách HW04 (`HW04/docs/github-issues.md`), **chat B không chạy lệnh đăng/push**; chat A chạy các lệnh dưới đây.
+**Trạng thái (2026-12-01): ĐÃ ĐĂNG** — 3 issue mới #44–#46, đọc lại (readback) thành công; ảnh hiển thị trên trang công khai (kiểm P05d).
+
+## Đã đăng
+
+- **Người chạy: chat A** (session `local_187df611-…`), 2026-12-01 ~09:51 (+07:00) — `created_at` 02:51:22Z, 02:51:28Z, 02:51:33Z (UTC), sau khi sinh viên đồng ý "Đăng cả 3". **Chat B không chạy lệnh đăng/push nào.**
+- Lệnh (từ `D:/KI7/testing`): `python -I _tools/HW05/publish_issues.py dry-run` → `push-assets` → `verify-assets` (`{"verified_png": 5}`) → `publish`.
+- Ảnh: nhánh `hw05-23120229-evidence` của `datkrb/SUT_Issue`, commit `a9e52d8ea666e59bef97f4d5fef2c5358cdef6ce` (5 PNG trong `evidence/HW05_23120229/`).
+- Biên nhận: `_tools/HW05/work/issues/receipts.json` (URL, api id, `readback_verified: true`, sha256 body — trùng sha256 ở dry-run), `_tools/HW05/work/issues/assets-verified.json`.
+- Ảnh trang issue công khai (chat B, P05d, Chromium headless không đăng nhập, chỉ GET): `evidence/issues/issue-44.png`, `issue-45.png`, `issue-46.png`; kiểm ảnh trong body: `evidence/issues/issues-screenshots.json` (5/5 ảnh `naturalWidth > 0`).
+
+### Lỗi trong body đã đăng (AI soạn) — chờ quyết định
+
+Body BC-P04-1 viết "lần sai #2", "sai #1 → sai #2 → sai #3" → GitHub tự tạo liên kết tới issue **#1, #2, #3** và ghi sự kiện *cross-referenced* từ #44 vào dòng thời gian của 3 issue đó (kiểm qua API công khai: mỗi issue 1 sự kiện lúc 2026-12-01T02:51:23Z). Bản sửa không dùng `#n`: `docs/issue-bodies/BC-P04-1.fix-autolink.md`. Sửa body #44 là thao tác ghi lên GitHub → **sinh viên/chat A quyết định**; sự kiện cross-reference đã ghi có thể vẫn còn sau khi sửa body.
+
+## Trạng thái trước khi đăng (P05c)
+
+**ĐÃ SOẠN, CHƯA ĐĂNG** (lịch sử). Sinh viên đã đồng ý đăng cả 3 bug candidate ("Đăng cả 3", trả lời trong chat A 2026-12-01). Theo cách HW04 (`HW04/docs/github-issues.md`), **chat B không chạy lệnh đăng/push**; chat A chạy các lệnh dưới đây.
 
 ## Đã chuẩn bị (chat B)
 
@@ -25,6 +41,6 @@ Kết quả ghi `_tools/HW05/work/issues/{assets-verified,receipts}.json`; sau �
 
 | ID | Hành động | Tiêu đề | Severity / Priority (đề xuất) | URL |
 |---|---|---|---|---|
-| BC-P04-1 | tạo issue mới | [HW05][FR-02] Khóa tài khoản sau 2 lần đăng nhập sai và khóa ~180 giây (SRS: ≥ 3 lần, 30 giây) | Serious / Medium | |
-| BC-P04-2 | tạo issue mới | [HW05][FR-11][Perf] GET /api/orders/my-orders trả toàn bộ đơn không phân trang — response và p95 tăng dần theo số đơn | Moderate / Low | |
-| BC-P04-3 | tạo issue mới | [HW05][Perf] Vượt ~300 VU throughput giảm 681.9 → 585.2 req/s, p95 806 ms (không lỗi, backend chạm trần 1 core CPU) | Minor / Low | |
+| BC-P04-1 | tạo issue mới | [HW05][FR-02] Khóa tài khoản sau 2 lần đăng nhập sai và khóa ~180 giây (SRS: ≥ 3 lần, 30 giây) | Serious / Medium | https://github.com/datkrb/SUT_Issue/issues/44 |
+| BC-P04-2 | tạo issue mới | [HW05][FR-11][Perf] GET /api/orders/my-orders trả toàn bộ đơn không phân trang — response và p95 tăng dần theo số đơn | Moderate / Low | https://github.com/datkrb/SUT_Issue/issues/45 |
+| BC-P04-3 | tạo issue mới | [HW05][Perf] Vượt ~300 VU throughput giảm 681.9 → 585.2 req/s, p95 806 ms (không lỗi, backend chạm trần 1 core CPU) | Minor / Low | https://github.com/datkrb/SUT_Issue/issues/46 |

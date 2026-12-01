@@ -17,3 +17,9 @@ Ghi chú minh bạch (không tính là lỗi của bản AI đầu đã lưu): t
 | G3 | Ghi log | Record `EXEC-P03a-001` ghi P03a kết thúc "~19:30" | Sai: P03b bắt đầu 19:24:25 nên P03a kết thúc trước đó (lặp lại lỗi F10 của Load) | `_tools/HW05/work/p03b-start-time.txt` | Đính chính trong `EXEC-P03b-001` (mục `missing`); không sửa record cũ | Giới hạn model (ước lượng thời gian thay vì đọc đồng hồ) |
 
 Điểm **chưa kiểm** (có thể thành lỗi ở run chính thức): năng lực ~470 req/s là ngoại suy; laptop chưa chạy 400 thread mới trong 5 s với think 200–500 ms; giám sát JVM JMeter chưa sửa (F3 Load).
+
+## Đăng issue (P05c soạn, P05d phát hiện)
+
+| # | Bước | Bản AI làm gì | Vấn đề | Bằng chứng | Đã sửa ở đâu / chưa | Nguyên nhân |
+|---|---|---|---|---|---|---|
+| G4 | P05c (body BC-P04-1) | Viết "lần sai #2", "sai #1 → sai #2 → sai #3" trong body issue | GitHub tự liên kết `#n` tới issue #1, #2, #3 và ghi sự kiện *cross-referenced* từ #44 vào dòng thời gian của chúng (2026-12-01T02:51:23Z) | `evidence/issues/issue-44.png` (link màu xanh), API timeline công khai #1–#3 | Bản sửa `docs/issue-bodies/BC-P04-1.fix-autolink.md` (chưa áp lên GitHub — thao tác ghi, chờ SV/A); body nguồn đã đăng giữ nguyên để khớp sha256 biên nhận | Giới hạn model (không lường cú pháp autolink của GitHub; dry-run chỉ kiểm marker/ảnh, không kiểm `#n`) |

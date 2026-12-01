@@ -17,3 +17,13 @@ Không ghi nhận: sai khác tìm kiếm chữ hoa có dấu (D7) — không dù
 - Sinh viên đồng ý đăng cả 3 (qua chat A). Nội dung issue: `docs/issue-bodies/BC-P04-{1,2,3}.md`; trạng thái đăng: `docs/github-issues.md` (chat A đăng).
 - **BC-P04-2** bổ sung số liệu soak (chỉ dữ liệu, nguyên nhân chưa xác định): bytes trung bình `06 my-orders` 2 927 → 17 770 (150 VU) và 2 099 → 12 517 (100 VU) trong 15 phút, song song số đơn tích lũy 10 142 → 56 503 và 6 862 → 39 641; p95 `06` 29 → 306 ms (150 VU) và 14 → 30 ms (100 VU); p95 mọi label cũng tăng (`results/soak-threshold.md`).
 - **BC-P04-3**: không đổi; soak cho thấy ở 150 VU (~404 req/s) throughput còn giảm theo thời gian (404 → 343 req/s), ở 100 VU giữ ~273 req/s.
+
+## Đã đăng (2026-12-01, chat A chạy; chat B không đăng)
+
+| # | Issue |
+|---|---|
+| BC-P04-1 | https://github.com/datkrb/SUT_Issue/issues/44 |
+| BC-P04-2 | https://github.com/datkrb/SUT_Issue/issues/45 |
+| BC-P04-3 | https://github.com/datkrb/SUT_Issue/issues/46 |
+
+Chi tiết và ảnh trang công khai: `docs/github-issues.md`, `evidence/issues/issue-4{4,5,6}.png`. Lưu ý: body #44 tạo liên kết nhầm tới #1–#3 (xem `docs/github-issues.md`).
