@@ -1,0 +1,2128 @@
+# HW05 git log (git log --stat), 87 commit, HEAD f3a1f9a05300794b2a4182041893c601e5d27f8a
+# Xuất lúc 2026-12-01T13:40:22+07:00 bằng _tools/HW05/export_git_log.py
+
+commit f3a1f9a05300794b2a4182041893c601e5d27f8a
+Author: datkrb
+Date:   2026-12-01T13:40:20+07:00
+
+    docs(ai-log): P08 prompt, checkpoint and EXEC-P08-001
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/P08-prompt.txt    |  18 ++++
+ ai-log/execution/chat-b/checkpoint-P08.md |  63 ++++++++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl  |   1 +
+ ai-log/execution/chat-b/prompt_log.md     | 135 ++++++++++++++++++++++++++++++
+ 4 files changed, 217 insertions(+)
+commit e3123e9eebd600115d377fc1541426b7734649f1
+Author: datkrb
+Date:   2026-12-01T13:39:41+07:00
+
+    docs(manifest): map every §14 requirement to files/status after P08; working-context
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ submission-manifest.md | 55 +++++++++++++++++++++++++++++++-------------------
+ working-context.md     |  1 +
+ 2 files changed, 35 insertions(+), 21 deletions(-)
+commit 761bd69f3a20dd55024d68e39674c40510ddf9e0
+Author: datkrb
+Date:   2026-12-01T13:39:12+07:00
+
+    docs(handoff): remaining student tasks in priority order
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ user-handoff.md | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+commit 0f9e95e2a65a14e445290e738db50fbb19ae3d8d
+Author: datkrb
+Date:   2026-12-01T13:38:49+07:00
+
+    docs(demo): video scripts for scenario demo and Agent Skill demo (student records)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ demo/skill-video-script.md |  45 ++++++++++++++++++
+ demo/video-script.md       | 116 +++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 161 insertions(+)
+commit a4a3caca97038c309ba036eb900960e8405aee51
+Author: datkrb
+Date:   2026-12-01T13:37:29+07:00
+
+    docs(readme): self-assessment table (blank for student) and test summary
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ README.md | 98 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 98 insertions(+)
+commit 0645df9796d551ae60906158b6cfe9ca530e3e8b
+Author: datkrb
+Date:   2026-12-01T13:37:28+07:00
+
+    docs(bug-report): 3 published issues #44-#46 with evidence
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ bug-report.md | 92 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 92 insertions(+)
+commit 83101eafcfeec2edde4764f184ac84655b34d864
+Author: datkrb
+Date:   2026-12-01T13:36:31+07:00
+
+    docs(critique): AI-drafted AI Critique (295 words) for the student to rewrite
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-critique.md | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+commit 5cc3b1afedbc893c5255770464b8f638116e757e
+Author: datkrb
+Date:   2026-12-01T13:36:08+07:00
+
+    docs(audit): AI Audit Report (AI-02 table from chat B log, AI-03 disclosure, AI-05 checklist)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-audit.md | 180 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 180 insertions(+)
+commit ff9c3bbf461bf599a3fd9e4730303be5c07e97c4
+Author: datkrb
+Date:   2026-12-01T13:34:18+07:00
+
+    review(cpt): finding H8 (names in public PR paths stored in evidence)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ review/cpt-ai-findings.md | 1 +
+ 1 file changed, 1 insertion(+)
+commit 58715b2d01e6fa2845e0409c6bbeaab13c410941
+Author: datkrb
+Date:   2026-12-01T13:34:07+07:00
+
+    chore(evidence): anonymize public PR file paths in cpt-demo (names of other students); decisions unchanged
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ evidence/cpt-demo/results.json                     | 118 +--
+ .../cpt-demo/scripts/anonymize_cpt_evidence.py     |  43 +
+ evidence/cpt-demo/upstream-prs.json                | 868 ++++++++++-----------
+ 3 files changed, 536 insertions(+), 493 deletions(-)
+commit 525bade2df639255511f1c17d053a37c3445eef0
+Author: datkrb
+Date:   2026-12-01T13:32:21+07:00
+
+    docs(report): main HW05 report (Task 1-3, findings, limits) with [CHỜ SV] markers
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ report.md | 405 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 405 insertions(+)
+commit a4ce7dd15c7b2a53ac1f70bc0a6acf5130c39d1b
+Author: datkrb
+Date:   2026-12-01T13:29:16+07:00
+
+    docs: correct 'K4 approved' claims (student has not reviewed K4); add finding K-F4
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ analysis/T2-misinterpretations.md | 2 +-
+ results/soak-threshold.md         | 4 +++-
+ review/soak-ai-findings.md        | 1 +
+ 3 files changed, 5 insertions(+), 2 deletions(-)
+commit 2fcc76f63353587b8116cf8f5aded4ff35fc7a95
+Author: datkrb
+Date:   2026-12-01T13:28:34+07:00
+
+    docs(results): mark outdated statements in Soak 150 VU summary (LFS commit, 100 VU run done)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ results/23120229_Soak_20261201/summary.md | 2 ++
+ 1 file changed, 2 insertions(+)
+commit 4793a1373e4de5054e39420a3a20a7812138a950
+Author: datkrb
+Date:   2026-12-01T13:25:52+07:00
+
+    docs(ai-log): P07 prompt, checkpoint and EXEC-P07-001
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/P07-prompt.txt    |  20 ++++
+ ai-log/execution/chat-b/checkpoint-P07.md |  84 ++++++++++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl  |   1 +
+ ai-log/execution/chat-b/prompt_log.md     | 155 ++++++++++++++++++++++++++++++
+ 4 files changed, 260 insertions(+)
+commit c4b5a3f58764736a0c17f8b1a919a21882e317f0
+Author: datkrb
+Date:   2026-12-01T13:25:20+07:00
+
+    review(cpt): AI findings on the first draft and student checklist
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ review/cpt-ai-findings.md | 28 ++++++++++++++++++++++
+ review/t3-human-review.md | 59 +++++++++++++++++++++++++++++++++++++++++++++++
+ submission-manifest.md    |  2 +-
+ working-context.md        |  1 +
+ 4 files changed, 89 insertions(+), 1 deletion(-)
+commit 69d95f98026805d931b487dc4afb4f42b9b46f75
+Author: datkrb
+Date:   2026-12-01T13:24:36+07:00
+
+    design(cpt): continuous performance testing model grounded in demo (gating, p95 gate, trade-offs)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ design/continuous-perf-testing.md | 215 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 215 insertions(+)
+commit 29d55a0274fbecf7f7e4f04ebcf4e0fa681de8d5
+Author: datkrb
+Date:   2026-12-01T13:22:34+07:00
+
+    feat(cpt): simulate pipeline on real commits and jtl
+    
+    Gating on 2 local commits + 14 public PRs of eshop-sut (read-only), p95 gate on real
+    jtl windows with 3 threshold sets; flow chart rendered to PNG via existing Playwright.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ design/cpt-flow.png                       |  Bin 0 -> 94715 bytes
+ design/cpt-flow.svg                       |    1 +
+ evidence/cpt-demo/RESULTS.md              |   61 +
+ evidence/cpt-demo/gates/D1-A.json         |   70 +
+ evidence/cpt-demo/gates/D1-B.json         |   66 +
+ evidence/cpt-demo/gates/D1-C.json         |   64 +
+ evidence/cpt-demo/gates/D2-A.json         |   71 +
+ evidence/cpt-demo/gates/D2-B.json         |   70 +
+ evidence/cpt-demo/gates/D2-C.json         |   70 +
+ evidence/cpt-demo/gates/N1-A.json         |   71 +
+ evidence/cpt-demo/gates/N1-B.json         |   64 +
+ evidence/cpt-demo/gates/N1-C.json         |   64 +
+ evidence/cpt-demo/gates/N2-A.json         |   64 +
+ evidence/cpt-demo/gates/N2-B.json         |   64 +
+ evidence/cpt-demo/gates/N2-C.json         |   64 +
+ evidence/cpt-demo/gates/N3-A.json         |   71 +
+ evidence/cpt-demo/gates/N3-B.json         |   64 +
+ evidence/cpt-demo/gates/N3-C.json         |   64 +
+ evidence/cpt-demo/gates/N4-A.json         |   71 +
+ evidence/cpt-demo/gates/N4-B.json         |   64 +
+ evidence/cpt-demo/gates/N4-C.json         |   64 +
+ evidence/cpt-demo/gates/R1-A.json         |   71 +
+ evidence/cpt-demo/gates/R1-B.json         |   71 +
+ evidence/cpt-demo/gates/R1-C.json         |   71 +
+ evidence/cpt-demo/gates/R2-A.json         |   66 +
+ evidence/cpt-demo/gates/R2-B.json         |   66 +
+ evidence/cpt-demo/gates/R2-C.json         |   66 +
+ evidence/cpt-demo/results.json            | 1320 +++++++++++
+ evidence/cpt-demo/scripts/cpt_flow_svg.py |  101 +
+ evidence/cpt-demo/scripts/cpt_simulate.py |  265 +++
+ evidence/cpt-demo/upstream-prs.json       | 3452 +++++++++++++++++++++++++++++
+ 31 files changed, 6811 insertions(+)
+commit 10b4c6b150d80914649bade440ae407754c21c53
+Author: datkrb
+Date:   2026-12-01T13:17:18+07:00
+
+    design(cpt): AI first draft of continuous performance testing model (P07-1, verbatim)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-draft/cpt/P07-1-proposal.md | 97 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 97 insertions(+)
+commit 400a90a83178a34bdc13151357aec62ba004cfb7
+Author: datkrb
+Date:   2026-12-01T13:13:44+07:00
+
+    docs(p06): review checklist, manifest, AI log
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/P06-prompt.txt    |  16 ++
+ ai-log/execution/chat-b/checkpoint-P06.md |  68 ++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl  |   3 +
+ ai-log/execution/chat-b/prompt_log.md     | 250 ++++++++++++++++++++++++++++++
+ review/t2-human-review.md                 |  73 +++++++++
+ submission-manifest.md                    |   6 +-
+ working-context.md                        |   1 +
+ 7 files changed, 414 insertions(+), 3 deletions(-)
+commit 4dd80f671a7c59106a4c595e06929e78f100cabe
+Author: datkrb
+Date:   2026-12-01T13:11:46+07:00
+
+    analysis(review): feasible vs hallucinated optimizations
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ analysis/T2-optimizations.md | 53 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+commit 92b9a73271ad1c53a06b48c8763681590f0e82fc
+Author: datkrb
+Date:   2026-12-01T13:10:32+07:00
+
+    analysis(review): misinterpretation table with correct jtl values
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ analysis/T2-misinterpretations.md                  |  100 +
+ analysis/t2-verify/jtl_stats-Load_20261130.md      |   58 +
+ .../t2-verify/jtl_stats-Soak_20261201-100vu.md     |  106 +
+ analysis/t2-verify/jtl_stats-Soak_20261201.md      |  106 +
+ analysis/t2-verify/jtl_stats-Spike_20261130.md     |   46 +
+ analysis/t2-verify/jtl_stats-Stress_20261130.md    |   58 +
+ analysis/t2-verify/p06_verify.py                   |  168 ++
+ analysis/t2-verify/verify.json                     | 3085 ++++++++++++++++++++
+ 8 files changed, 3727 insertions(+)
+commit 55d27918bef38211881fb3ec070f987fe30829d7
+Author: datkrb
+Date:   2026-12-01T13:05:53+07:00
+
+    analysis(ai): raw AI optimization proposals T2-2
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ analysis/ai-raw/T2-2-output.md | 252 +++++++++++++++++++++++++++++++++++++++++
+ analysis/ai-raw/T2-2-prompt.md |  11 ++
+ 2 files changed, 263 insertions(+)
+commit 344cb9fe472a87c43b39ae7fb3857c6d2ebc1428
+Author: datkrb
+Date:   2026-12-01T13:02:54+07:00
+
+    analysis(ai): raw AI analysis T2-1 (subagent, fresh context)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ analysis/ai-raw/T2-1-artifacts/analyze.py          | 232 ++++++++++
+ analysis/ai-raw/T2-1-artifacts/analyze_orders.py   |  55 +++
+ analysis/ai-raw/T2-1-artifacts/out/orders_Load.csv |  15 +
+ .../ai-raw/T2-1-artifacts/out/orders_Soak100.csv   |  17 +
+ .../ai-raw/T2-1-artifacts/out/orders_Soak150.csv   |  17 +
+ .../ai-raw/T2-1-artifacts/out/orders_Spike.csv     |  31 ++
+ .../ai-raw/T2-1-artifacts/out/orders_Stress.csv    |  44 ++
+ analysis/ai-raw/T2-1-artifacts/out/stats_all.csv   | 229 ++++++++++
+ analysis/ai-raw/T2-1-artifacts/out/summary.txt     | 471 +++++++++++++++++++++
+ analysis/ai-raw/T2-1-artifacts/out/trend_Load.csv  |  44 ++
+ .../ai-raw/T2-1-artifacts/out/trend_Soak100.csv    |  17 +
+ .../ai-raw/T2-1-artifacts/out/trend_Soak150.csv    |  17 +
+ analysis/ai-raw/T2-1-artifacts/out/trend_Spike.csv |  62 +++
+ .../ai-raw/T2-1-artifacts/out/trend_Stress.csv     |  44 ++
+ analysis/ai-raw/T2-1-artifacts/out_console.txt     | 471 +++++++++++++++++++++
+ analysis/ai-raw/T2-1-artifacts/out_orders.txt      | 134 ++++++
+ analysis/ai-raw/T2-1-output.md                     | 332 +++++++++++++++
+ analysis/ai-raw/T2-1-prompt.md                     |  20 +
+ analysis/ai-raw/T2-input-SHA256SUMS.txt            |  18 +
+ analysis/ai-raw/T2-input-context.md                |  47 ++
+ 20 files changed, 2317 insertions(+)
+commit 70d69c5e07066562a17be81750d83e57a2715f9f
+Author: datkrb
+Date:   2026-12-01T10:05:02+07:00
+
+    docs(issues): record #44 body fix (autolinks) and add pre-publish check
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/P05e-prompt.txt            | 11 +++
+ ai-log/execution/chat-b/checkpoint-P05e.md         | 30 ++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl           |  1 +
+ ai-log/execution/chat-b/prompt_log.md              | 89 ++++++++++++++++++++++
+ docs/github-issues.md                              | 12 +--
+ evidence/issues/check-refs-p05e.txt                | 26 +++++++
+ evidence/issues/timeline-1-3-after-fix.json        | 74 ++++++++++++++++++
+ review/stress-spike-ai-findings.md                 |  2 +-
+ skills/api-performance-testing-jmeter/SKILL.md     |  2 +-
+ .../references/analysis-and-regression.md          |  6 ++
+ .../references/scoping-and-state.md                |  2 +-
+ submission-manifest.md                             |  2 +-
+ working-context.md                                 |  1 +
+ 13 files changed, 249 insertions(+), 9 deletions(-)
+commit b0f669e5af9b3413505298f1daa9e6bcbbebaa82
+Author: datkrb
+Date:   2026-12-01T10:00:51+07:00
+
+    docs(ai-log): EXEC-P05d-002 fix of issue #44 body (user request)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/checkpoint-P05d-fix44.md | 11 +++++
+ ai-log/execution/chat-b/prompt_log.jsonl         |  1 +
+ ai-log/execution/chat-b/prompt_log.md            | 59 ++++++++++++++++++++++++
+ 3 files changed, 71 insertions(+)
+commit 6111856caf744c1abcd88ee4d2816f1586769474
+Author: datkrb
+Date:   2026-12-01T10:00:35+07:00
+
+    docs(issues): body of #44 fixed (no '#n' autolinks); after-fix public screenshot and receipts
+    
+    Fix applied 02:58:45Z by another session; chat B's PATCH ~10 s later had identical content (no-op).
+    Cross-reference events on #1-#3 remain.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ docs/github-issues.md                   |  13 ++++++++++---
+ evidence/issues/edit-44.json            |  10 ++++++++++
+ evidence/issues/fix-44-receipt.json     |   8 ++++++++
+ evidence/issues/issue-44-after-fix.json |  27 +++++++++++++++++++++++++++
+ evidence/issues/issue-44-after-fix.png  | Bin 0 -> 370288 bytes
+ results/bug-candidates.md               |   2 +-
+ review/stress-spike-ai-findings.md      |   2 +-
+ submission-manifest.md                  |   2 +-
+ working-context.md                      |   4 ++--
+ 9 files changed, 60 insertions(+), 8 deletions(-)
+commit a40bfb0e10afe350d8c4b594cbaae30e21f7dafb
+Author: datkrb
+Date:   2026-12-01T09:53:59+07:00
+
+    docs(ai-log): chat B P05d prompt, checkpoint and EXEC-P05d-001
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/P05d-prompt.txt    |  14 ++++
+ ai-log/execution/chat-b/checkpoint-P05d.md |  43 ++++++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl   |   1 +
+ ai-log/execution/chat-b/prompt_log.md      | 107 +++++++++++++++++++++++++++++
+ 4 files changed, 165 insertions(+)
+commit 5c6ae3f40ee505e7b45dbf774f1c7f244f892afe
+Author: datkrb
+Date:   2026-12-01T09:53:37+07:00
+
+    docs(issues): record published issues #44-#46 and public screenshots
+    
+    Published by chat A (not chat B). Public pages captured headless, 5/5 body images render.
+    Found: body of #44 auto-linked '#1/#2/#3' to old issues (AI wording); fix proposal saved, not applied.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ docs/github-issues.md                      |  24 +++++++++--
+ docs/issue-bodies/BC-P04-1.fix-autolink.md |  39 ++++++++++++++++++
+ evidence/issues/issue-44.png               | Bin 0 -> 375760 bytes
+ evidence/issues/issue-45.png               | Bin 0 -> 366372 bytes
+ evidence/issues/issue-46.png               | Bin 0 -> 393266 bytes
+ evidence/issues/issues-screenshots.json    |  63 +++++++++++++++++++++++++++++
+ results/bug-candidates.md                  |  10 +++++
+ review/stress-spike-ai-findings.md         |   6 +++
+ submission-manifest.md                     |   2 +-
+ working-context.md                         |   6 ++-
+ 10 files changed, 143 insertions(+), 7 deletions(-)
+commit 30a7feef21e0a69b915961fa3cad02f616936840
+Author: datkrb
+Date:   2026-12-01T09:50:08+07:00
+
+    docs(ai-log): chat B P05c prompt, checkpoint and EXEC-P05c-001
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/P05c-prompt.txt    |  16 ++++
+ ai-log/execution/chat-b/checkpoint-P05c.md |  78 +++++++++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl   |   1 +
+ ai-log/execution/chat-b/prompt_log.md      | 148 +++++++++++++++++++++++++++++
+ 4 files changed, 243 insertions(+)
+commit 4bc781f05d623859262e520e9d79c1e380a2d14c
+Author: datkrb
+Date:   2026-12-01T09:49:30+07:00
+
+    docs(issues): prepare 3 GitHub issues for BC-P04-1..3 (bodies, data-rendered evidence, publish script dry-run) — not published
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ docs/github-issues.md                              |  30 ++++
+ docs/issue-bodies/BC-P04-1.md                      |  39 +++++
+ docs/issue-bodies/BC-P04-2.md                      |  37 ++++
+ docs/issue-bodies/BC-P04-3.md                      |  39 +++++
+ docs/issue-bodies/dry-run-output.txt               | 186 +++++++++++++++++++++
+ docs/issue-bodies/publication-batch.json           |  43 +++++
+ evidence/issues/HW05-BC1-1-jtl-lockout.png         | Bin 0 -> 30385 bytes
+ evidence/issues/HW05-BC1-2-lock-duration.png       | Bin 0 -> 26393 bytes
+ evidence/issues/HW05-BC2-1-myorders-bytes-p95.png  | Bin 0 -> 65090 bytes
+ evidence/issues/HW05-BC3-1-stress-steps.png        | Bin 0 -> 49677 bytes
+ ...2-stress-dashboard-response-times-over-time.png | Bin 0 -> 71493 bytes
+ results/bug-candidates.md                          |   6 +
+ submission-manifest.md                             |   2 +-
+ working-context.md                                 |   7 +-
+ 14 files changed, 386 insertions(+), 3 deletions(-)
+commit 51d1dcd84d14bee02a6e9a707b26161ca9b2bcfb
+Author: datkrb
+Date:   2026-12-01T09:44:49+07:00
+
+    docs(soak): 100 VU soak results and 100 vs 150 VU threshold analysis (P05c)
+    
+    Run started by the student with the AI-prepared script (AI command was blocked). Includes the student's
+    own tool+monitor screenshot. Neither level stable per K4; ceilings and alternative reading for K7.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ...vu-tool-and-monitor-student-20261201-092654.png |   Bin 0 -> 196747 bytes
+ .../html-report/content/css/dashboard.css          |    48 +
+ .../html-report/content/css/jquery-ui.min.css      |     7 +
+ .../content/css/jquery-ui.structure.min.css        |     5 +
+ .../content/css/jquery-ui.theme.min.css            |     5 +
+ .../html-report/content/css/legends.css            |    61 +
+ .../html-report/content/css/theme.blue.css         |   233 +
+ .../html-report/content/js/curvedLines.js          |   483 +
+ .../html-report/content/js/customGraph.js          |    50 +
+ .../html-report/content/js/dashboard-commons.js    |   462 +
+ .../html-report/content/js/dashboard.js            |   235 +
+ .../html-report/content/js/graph.js                |  1416 +++
+ .../html-report/content/js/hashtable.js            |   402 +
+ .../html-report/content/js/jquery-ui.min.js        |    13 +
+ .../html-report/content/js/jquery.cookie.js        |   117 +
+ .../html-report/content/js/jquery.flot.stack.js    |    83 +
+ .../content/js/jquery.numberformatter-1.2.3.min.js |     1 +
+ .../content/js/jquery.tablesorter.min.js           |     2 +
+ .../html-report/content/pages/CustomsGraphs.html   |   180 +
+ .../html-report/content/pages/OverTime.html        |   516 +
+ .../html-report/content/pages/ResponseTimes.html   |   377 +
+ .../html-report/content/pages/Throughput.html      |   467 +
+ .../html-report/content/pages/icon-apache.png      |   Bin 0 -> 4944 bytes
+ .../html-report/index.html                         |   207 +
+ .../html-report/sbadmin2-1.0.7/README.md           |    27 +
+ .../html-report/sbadmin2-1.0.7/bower.json          |    39 +
+ .../bower_components/bootstrap/.bower.json         |    48 +
+ .../bower_components/bootstrap/README.md           |   134 +
+ .../bootstrap/dist/css/bootstrap.min.css           |     6 +
+ .../dist/fonts/glyphicons-halflings-regular.eot    |   Bin 0 -> 20127 bytes
+ .../dist/fonts/glyphicons-halflings-regular.svg    |   288 +
+ .../dist/fonts/glyphicons-halflings-regular.ttf    |   Bin 0 -> 45404 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff   |   Bin 0 -> 23424 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff2  |   Bin 0 -> 18028 bytes
+ .../bootstrap/dist/js/bootstrap.min.js             |     7 +
+ .../bower_components/flot-axislabels/.bower.json   |    14 +
+ .../bower_components/flot-axislabels/README.md     |   101 +
+ .../flot-axislabels/jquery.flot.axislabels.js      |   466 +
+ .../bower_components/flot.tooltip/.bower.json      |    24 +
+ .../bower_components/flot.tooltip/bower.json       |    13 +
+ .../flot.tooltip/js/excanvas.min.js                |     1 +
+ .../flot.tooltip/js/jquery.flot.js                 |  3168 ++++++
+ .../flot.tooltip/js/jquery.flot.tooltip.js         |   490 +
+ .../flot.tooltip/js/jquery.flot.tooltip.min.js     |    12 +
+ .../flot.tooltip/js/jquery.flot.tooltip.source.js  |   479 +
+ .../bower_components/flot/.bower.json              |    19 +
+ .../bower_components/flot/.travis.yml              |     3 +
+ .../sbadmin2-1.0.7/bower_components/flot/API.md    |  1498 +++
+ .../bower_components/flot/CONTRIBUTING.md          |    98 +
+ .../sbadmin2-1.0.7/bower_components/flot/FAQ.md    |    75 +
+ .../sbadmin2-1.0.7/bower_components/flot/Makefile  |    12 +
+ .../sbadmin2-1.0.7/bower_components/flot/NEWS.md   |  1026 ++
+ .../bower_components/flot/PLUGINS.md               |   143 +
+ .../sbadmin2-1.0.7/bower_components/flot/README.md |   110 +
+ .../bower_components/flot/component.json           |     8 +
+ .../bower_components/flot/excanvas.js              |  1428 +++
+ .../bower_components/flot/excanvas.min.js          |     1 +
+ .../bower_components/flot/flot.jquery.json         |    27 +
+ .../bower_components/flot/jquery.colorhelpers.js   |   180 +
+ .../bower_components/flot/jquery.flot.canvas.js    |   345 +
+ .../flot/jquery.flot.categories.js                 |   190 +
+ .../bower_components/flot/jquery.flot.crosshair.js |   176 +
+ .../bower_components/flot/jquery.flot.errorbars.js |   353 +
+ .../flot/jquery.flot.fillbetween.js                |   226 +
+ .../bower_components/flot/jquery.flot.image.js     |   241 +
+ .../bower_components/flot/jquery.flot.js           |  3168 ++++++
+ .../bower_components/flot/jquery.flot.navigate.js  |   346 +
+ .../bower_components/flot/jquery.flot.pie.js       |   820 ++
+ .../bower_components/flot/jquery.flot.resize.js    |    59 +
+ .../bower_components/flot/jquery.flot.selection.js |   360 +
+ .../bower_components/flot/jquery.flot.stack.js     |   188 +
+ .../bower_components/flot/jquery.flot.symbol.js    |    71 +
+ .../bower_components/flot/jquery.flot.threshold.js |   142 +
+ .../bower_components/flot/jquery.flot.time.js      |   432 +
+ .../bower_components/flot/package.json             |    11 +
+ .../bower_components/font-awesome/.bower.json      |    36 +
+ .../bower_components/font-awesome/.npmignore       |    42 +
+ .../bower_components/font-awesome/bower.json       |    23 +
+ .../font-awesome/css/font-awesome.css              |  1672 +++
+ .../font-awesome/css/font-awesome.min.css          |     4 +
+ .../font-awesome/fonts/FontAwesome.otf             |   Bin 0 -> 85908 bytes
+ .../font-awesome/fonts/fontawesome-webfont.eot     |   Bin 0 -> 56006 bytes
+ .../font-awesome/fonts/fontawesome-webfont.svg     |   520 +
+ .../font-awesome/fonts/fontawesome-webfont.ttf     |   Bin 0 -> 112160 bytes
+ .../font-awesome/fonts/fontawesome-webfont.woff    |   Bin 0 -> 65452 bytes
+ .../font-awesome/less/bordered-pulled.less         |    16 +
+ .../bower_components/font-awesome/less/core.less   |    11 +
+ .../bower_components/font-awesome/less/extras.less |     2 +
+ .../font-awesome/less/fixed-width.less             |     6 +
+ .../font-awesome/less/font-awesome.less            |    17 +
+ .../bower_components/font-awesome/less/icons.less  |   552 +
+ .../bower_components/font-awesome/less/larger.less |    13 +
+ .../bower_components/font-awesome/less/list.less   |    19 +
+ .../bower_components/font-awesome/less/mixins.less |    25 +
+ .../bower_components/font-awesome/less/path.less   |    14 +
+ .../font-awesome/less/rotated-flipped.less         |    20 +
+ .../font-awesome/less/spinning.less                |    29 +
+ .../font-awesome/less/stacked.less                 |    20 +
+ .../font-awesome/less/variables.less               |   561 +
+ .../font-awesome/scss/_bordered-pulled.scss        |    16 +
+ .../bower_components/font-awesome/scss/_core.scss  |    11 +
+ .../font-awesome/scss/_extras.scss                 |    44 +
+ .../font-awesome/scss/_fixed-width.scss            |     6 +
+ .../bower_components/font-awesome/scss/_icons.scss |   552 +
+ .../font-awesome/scss/_larger.scss                 |    13 +
+ .../bower_components/font-awesome/scss/_list.scss  |    19 +
+ .../font-awesome/scss/_mixins.scss                 |    25 +
+ .../bower_components/font-awesome/scss/_path.scss  |    14 +
+ .../font-awesome/scss/_rotated-flipped.scss        |    20 +
+ .../font-awesome/scss/_spinning.scss               |    29 +
+ .../font-awesome/scss/_stacked.scss                |    20 +
+ .../font-awesome/scss/_variables.scss              |   561 +
+ .../font-awesome/scss/font-awesome.scss            |    17 +
+ .../bower_components/jquery/.bower.json            |    37 +
+ .../bower_components/jquery/bower.json             |    27 +
+ .../bower_components/jquery/dist/jquery.js         | 10364 +++++++++++++++++++
+ .../bower_components/jquery/dist/jquery.min.js     |     2 +
+ .../bower_components/jquery/dist/jquery.min.map    |     1 +
+ .../bower_components/metisMenu/.bower.json         |    45 +
+ .../bower_components/metisMenu/README.md           |   113 +
+ .../metisMenu/dist/metisMenu.min.css               |    10 +
+ .../metisMenu/dist/metisMenu.min.js                |     9 +
+ .../sbadmin2-1.0.7/dist/css/sb-admin-2.css         |   431 +
+ .../sbadmin2-1.0.7/dist/js/sb-admin-2.js           |    36 +
+ .../html-report/sbadmin2-1.0.7/less/mixins.less    |     1 +
+ .../sbadmin2-1.0.7/less/sb-admin-2.less            |   366 +
+ .../html-report/sbadmin2-1.0.7/less/variables.less |    14 +
+ .../html-report/statistics.json                    |   114 +
+ .../jmeter-console.txt                             |    75 +
+ results/23120229_Soak_20261201-100vu/jmeter.log    |   346 +
+ .../monitor-backend.csv                            |   915 ++
+ .../monitor-backend.err.txt                        |     2 +
+ .../monitor-jmeter-jvm.csv                         |   891 ++
+ .../monitor-jmeter-jvm.err.txt                     |     3 +
+ .../monitor-machine.csv                            |   931 ++
+ .../report-generator-console.txt                   |     8 +
+ .../report-generator.log                           |    92 +
+ .../23120229_Soak_20261201-100vu/reset-after.txt   |     4 +
+ .../23120229_Soak_20261201-100vu/reset-before.txt  |     4 +
+ results/23120229_Soak_20261201-100vu/run-info.md   |    17 +
+ results/23120229_Soak_20261201-100vu/s6-watch.log  |     2 +
+ .../23120229_Soak_20261201-100vu/soak-trend.json   |   241 +
+ results/23120229_Soak_20261201-100vu/soak-trend.md |    24 +
+ results/23120229_Soak_20261201-100vu/summary.md    |    42 +
+ results/soak-threshold.md                          |    48 +
+ review/soak-human-review.md                        |     4 +-
+ 146 files changed, 42609 insertions(+), 2 deletions(-)
+commit f80fd6d61b857f6d9856adf16fc95d3061422a54
+Author: datkrb
+Date:   2026-12-01T09:44:47+07:00
+
+    test(soak): add raw jtl of 100 VU soak via Git LFS (run started by the student)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ results/23120229_Soak_20261201-100vu/23120229_Soak_20261201-100vu.jtl | 3 +++
+ 1 file changed, 3 insertions(+)
+commit a4d705dfdb2bbc022c5044e1b208875c9df99a9d
+Author: datkrb
+Date:   2026-12-01T09:43:26+07:00
+
+    docs(hw05): coordinator prompt P05c (chat A)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ docs/prompt-plan.md                           |  3 ++-
+ docs/prompts/P05c-SOAK100-ANALYSIS-BUGPREP.md | 16 ++++++++++++++++
+ 2 files changed, 18 insertions(+), 1 deletion(-)
+commit 4c10e648b6789300d846882a328324471b6f5387
+Author: datkrb
+Date:   2026-12-01T09:07:00+07:00
+
+    docs(ai-log): chat B P05b prompt, checkpoint and EXEC-P05b-001
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/P05b-prompt.txt    |  15 ++++
+ ai-log/execution/chat-b/checkpoint-P05b.md |  45 ++++++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl   |   1 +
+ ai-log/execution/chat-b/prompt_log.md      | 110 +++++++++++++++++++++++++++++
+ 4 files changed, 171 insertions(+)
+commit 4205bd138161fa5e388d1dc681b6dc4c01f29883
+Author: datkrb
+Date:   2026-12-01T09:06:34+07:00
+
+    docs(soak): K5 100 VU run blocked by permission classifier — script and instructions for student; LFS notes
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ results/_blocked/P05b-soak-100vu-blocked.md | 23 +++++++++++++++++++++++
+ submission-manifest.md                      |  4 ++--
+ working-context.md                          |  5 ++++-
+ 3 files changed, 29 insertions(+), 3 deletions(-)
+commit 1d30eb7f3be22aa6ab3a481998873e0ec496f4a5
+Author: datkrb
+Date:   2026-12-01T09:05:48+07:00
+
+    test(soak): add raw jtl of 150 VU soak via Git LFS
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ results/23120229_Soak_20261201/23120229_Soak_20261201.jtl | 3 +++
+ 1 file changed, 3 insertions(+)
+commit 319a22f636c20f38b13e51fd559d5f0f04108186
+Author: datkrb
+Date:   2026-12-01T09:05:47+07:00
+
+    chore(lfs): track soak .jtl with Git LFS (student decision K6); record K5/K6 decisions
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .gitattributes              | 3 +++
+ review/soak-human-review.md | 4 ++--
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+commit 5acf4dc2880b20a6e96735650362e3bd8d899f77
+Author: datkrb
+Date:   2026-12-01T09:05:22+07:00
+
+    docs(hw05): coordinator prompt P05b (chat A)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ docs/prompt-plan.md                 |  6 +++++-
+ docs/prompts/P05b-SOAK-100VU-LFS.md | 15 +++++++++++++++
+ 2 files changed, 20 insertions(+), 1 deletion(-)
+commit 7f980c0135011c8a345ddcbf77ddc203d812be89
+Author: datkrb
+Date:   2026-12-01T08:58:20+07:00
+
+    docs(ai-log): chat B P05 prompt, checkpoint and EXEC-P05-001
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/P05-prompt.txt    |  14 +++
+ ai-log/execution/chat-b/checkpoint-P05.md |  72 +++++++++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl  |   1 +
+ ai-log/execution/chat-b/prompt_log.md     | 141 ++++++++++++++++++++++++++++++
+ 4 files changed, 228 insertions(+)
+commit c6d686eaa16d70d3fac3375b3ad210a27d5ab16b
+Author: datkrb
+Date:   2026-12-01T08:57:45+07:00
+
+    docs(soak): threshold analysis checklist, AI findings, manifest/working-context (P05)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ review/README.md            |  1 +
+ review/soak-ai-findings.md  |  9 +++++++++
+ review/soak-human-review.md | 31 +++++++++++++++++++++++++++++++
+ submission-manifest.md      |  3 ++-
+ working-context.md          |  7 +++++--
+ 5 files changed, 48 insertions(+), 3 deletions(-)
+commit 8bb1dcedff48f247d911e597faeb2bafaf9a9809
+Author: datkrb
+Date:   2026-12-01T08:57:00+07:00
+
+    test(soak): official soak run 23120229_Soak_20261201 (150 VU, 15 min) — monitors, HTML report, trend analysis
+    
+    Raw .jtl (57.7 MB) kept on disk but NOT committed yet: above the ~50 MB limit, awaiting decision.
+    0 errors; not stable at ~400 req/s (p95 +17.2 ms/min, throughput -7.6%); backend Private max 119.45 MB.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ design/soak.md                                     |    62 +
+ .../html-report/content/css/dashboard.css          |    48 +
+ .../html-report/content/css/jquery-ui.min.css      |     7 +
+ .../content/css/jquery-ui.structure.min.css        |     5 +
+ .../content/css/jquery-ui.theme.min.css            |     5 +
+ .../html-report/content/css/legends.css            |    61 +
+ .../html-report/content/css/theme.blue.css         |   233 +
+ .../html-report/content/js/curvedLines.js          |   483 +
+ .../html-report/content/js/customGraph.js          |    50 +
+ .../html-report/content/js/dashboard-commons.js    |   462 +
+ .../html-report/content/js/dashboard.js            |   235 +
+ .../html-report/content/js/graph.js                |  1416 +++
+ .../html-report/content/js/hashtable.js            |   402 +
+ .../html-report/content/js/jquery-ui.min.js        |    13 +
+ .../html-report/content/js/jquery.cookie.js        |   117 +
+ .../html-report/content/js/jquery.flot.stack.js    |    83 +
+ .../content/js/jquery.numberformatter-1.2.3.min.js |     1 +
+ .../content/js/jquery.tablesorter.min.js           |     2 +
+ .../html-report/content/pages/CustomsGraphs.html   |   180 +
+ .../html-report/content/pages/OverTime.html        |   516 +
+ .../html-report/content/pages/ResponseTimes.html   |   377 +
+ .../html-report/content/pages/Throughput.html      |   467 +
+ .../html-report/content/pages/icon-apache.png      |   Bin 0 -> 4944 bytes
+ .../23120229_Soak_20261201/html-report/index.html  |   207 +
+ .../html-report/sbadmin2-1.0.7/README.md           |    27 +
+ .../html-report/sbadmin2-1.0.7/bower.json          |    39 +
+ .../bower_components/bootstrap/.bower.json         |    48 +
+ .../bower_components/bootstrap/README.md           |   134 +
+ .../bootstrap/dist/css/bootstrap.min.css           |     6 +
+ .../dist/fonts/glyphicons-halflings-regular.eot    |   Bin 0 -> 20127 bytes
+ .../dist/fonts/glyphicons-halflings-regular.svg    |   288 +
+ .../dist/fonts/glyphicons-halflings-regular.ttf    |   Bin 0 -> 45404 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff   |   Bin 0 -> 23424 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff2  |   Bin 0 -> 18028 bytes
+ .../bootstrap/dist/js/bootstrap.min.js             |     7 +
+ .../bower_components/flot-axislabels/.bower.json   |    14 +
+ .../bower_components/flot-axislabels/README.md     |   101 +
+ .../flot-axislabels/jquery.flot.axislabels.js      |   466 +
+ .../bower_components/flot.tooltip/.bower.json      |    24 +
+ .../bower_components/flot.tooltip/bower.json       |    13 +
+ .../flot.tooltip/js/excanvas.min.js                |     1 +
+ .../flot.tooltip/js/jquery.flot.js                 |  3168 ++++++
+ .../flot.tooltip/js/jquery.flot.tooltip.js         |   490 +
+ .../flot.tooltip/js/jquery.flot.tooltip.min.js     |    12 +
+ .../flot.tooltip/js/jquery.flot.tooltip.source.js  |   479 +
+ .../bower_components/flot/.bower.json              |    19 +
+ .../bower_components/flot/.travis.yml              |     3 +
+ .../sbadmin2-1.0.7/bower_components/flot/API.md    |  1498 +++
+ .../bower_components/flot/CONTRIBUTING.md          |    98 +
+ .../sbadmin2-1.0.7/bower_components/flot/FAQ.md    |    75 +
+ .../sbadmin2-1.0.7/bower_components/flot/Makefile  |    12 +
+ .../sbadmin2-1.0.7/bower_components/flot/NEWS.md   |  1026 ++
+ .../bower_components/flot/PLUGINS.md               |   143 +
+ .../sbadmin2-1.0.7/bower_components/flot/README.md |   110 +
+ .../bower_components/flot/component.json           |     8 +
+ .../bower_components/flot/excanvas.js              |  1428 +++
+ .../bower_components/flot/excanvas.min.js          |     1 +
+ .../bower_components/flot/flot.jquery.json         |    27 +
+ .../bower_components/flot/jquery.colorhelpers.js   |   180 +
+ .../bower_components/flot/jquery.flot.canvas.js    |   345 +
+ .../flot/jquery.flot.categories.js                 |   190 +
+ .../bower_components/flot/jquery.flot.crosshair.js |   176 +
+ .../bower_components/flot/jquery.flot.errorbars.js |   353 +
+ .../flot/jquery.flot.fillbetween.js                |   226 +
+ .../bower_components/flot/jquery.flot.image.js     |   241 +
+ .../bower_components/flot/jquery.flot.js           |  3168 ++++++
+ .../bower_components/flot/jquery.flot.navigate.js  |   346 +
+ .../bower_components/flot/jquery.flot.pie.js       |   820 ++
+ .../bower_components/flot/jquery.flot.resize.js    |    59 +
+ .../bower_components/flot/jquery.flot.selection.js |   360 +
+ .../bower_components/flot/jquery.flot.stack.js     |   188 +
+ .../bower_components/flot/jquery.flot.symbol.js    |    71 +
+ .../bower_components/flot/jquery.flot.threshold.js |   142 +
+ .../bower_components/flot/jquery.flot.time.js      |   432 +
+ .../bower_components/flot/package.json             |    11 +
+ .../bower_components/font-awesome/.bower.json      |    36 +
+ .../bower_components/font-awesome/.npmignore       |    42 +
+ .../bower_components/font-awesome/bower.json       |    23 +
+ .../font-awesome/css/font-awesome.css              |  1672 +++
+ .../font-awesome/css/font-awesome.min.css          |     4 +
+ .../font-awesome/fonts/FontAwesome.otf             |   Bin 0 -> 85908 bytes
+ .../font-awesome/fonts/fontawesome-webfont.eot     |   Bin 0 -> 56006 bytes
+ .../font-awesome/fonts/fontawesome-webfont.svg     |   520 +
+ .../font-awesome/fonts/fontawesome-webfont.ttf     |   Bin 0 -> 112160 bytes
+ .../font-awesome/fonts/fontawesome-webfont.woff    |   Bin 0 -> 65452 bytes
+ .../font-awesome/less/bordered-pulled.less         |    16 +
+ .../bower_components/font-awesome/less/core.less   |    11 +
+ .../bower_components/font-awesome/less/extras.less |     2 +
+ .../font-awesome/less/fixed-width.less             |     6 +
+ .../font-awesome/less/font-awesome.less            |    17 +
+ .../bower_components/font-awesome/less/icons.less  |   552 +
+ .../bower_components/font-awesome/less/larger.less |    13 +
+ .../bower_components/font-awesome/less/list.less   |    19 +
+ .../bower_components/font-awesome/less/mixins.less |    25 +
+ .../bower_components/font-awesome/less/path.less   |    14 +
+ .../font-awesome/less/rotated-flipped.less         |    20 +
+ .../font-awesome/less/spinning.less                |    29 +
+ .../font-awesome/less/stacked.less                 |    20 +
+ .../font-awesome/less/variables.less               |   561 +
+ .../font-awesome/scss/_bordered-pulled.scss        |    16 +
+ .../bower_components/font-awesome/scss/_core.scss  |    11 +
+ .../font-awesome/scss/_extras.scss                 |    44 +
+ .../font-awesome/scss/_fixed-width.scss            |     6 +
+ .../bower_components/font-awesome/scss/_icons.scss |   552 +
+ .../font-awesome/scss/_larger.scss                 |    13 +
+ .../bower_components/font-awesome/scss/_list.scss  |    19 +
+ .../font-awesome/scss/_mixins.scss                 |    25 +
+ .../bower_components/font-awesome/scss/_path.scss  |    14 +
+ .../font-awesome/scss/_rotated-flipped.scss        |    20 +
+ .../font-awesome/scss/_spinning.scss               |    29 +
+ .../font-awesome/scss/_stacked.scss                |    20 +
+ .../font-awesome/scss/_variables.scss              |   561 +
+ .../font-awesome/scss/font-awesome.scss            |    17 +
+ .../bower_components/jquery/.bower.json            |    37 +
+ .../bower_components/jquery/bower.json             |    27 +
+ .../bower_components/jquery/dist/jquery.js         | 10364 +++++++++++++++++++
+ .../bower_components/jquery/dist/jquery.min.js     |     2 +
+ .../bower_components/jquery/dist/jquery.min.map    |     1 +
+ .../bower_components/metisMenu/.bower.json         |    45 +
+ .../bower_components/metisMenu/README.md           |   113 +
+ .../metisMenu/dist/metisMenu.min.css               |    10 +
+ .../metisMenu/dist/metisMenu.min.js                |     9 +
+ .../sbadmin2-1.0.7/dist/css/sb-admin-2.css         |   431 +
+ .../sbadmin2-1.0.7/dist/js/sb-admin-2.js           |    36 +
+ .../html-report/sbadmin2-1.0.7/less/mixins.less    |     1 +
+ .../sbadmin2-1.0.7/less/sb-admin-2.less            |   366 +
+ .../html-report/sbadmin2-1.0.7/less/variables.less |    14 +
+ .../html-report/statistics.json                    |   114 +
+ results/23120229_Soak_20261201/jmeter-console.txt  |    75 +
+ results/23120229_Soak_20261201/jmeter.log          |   501 +
+ results/23120229_Soak_20261201/monitor-backend.csv |   913 ++
+ .../23120229_Soak_20261201/monitor-backend.err.txt |     2 +
+ .../23120229_Soak_20261201/monitor-jmeter-jvm.csv  |   890 ++
+ .../monitor-jmeter-jvm.err.txt                     |     3 +
+ results/23120229_Soak_20261201/monitor-machine.csv |   931 ++
+ .../report-generator-console.txt                   |     8 +
+ .../23120229_Soak_20261201/report-generator.log    |    92 +
+ results/23120229_Soak_20261201/reset-after.txt     |     4 +
+ results/23120229_Soak_20261201/reset-before.txt    |     4 +
+ results/23120229_Soak_20261201/run-info.md         |    15 +
+ results/23120229_Soak_20261201/s6-watch.log        |     2 +
+ results/23120229_Soak_20261201/soak-trend.json     |   241 +
+ results/23120229_Soak_20261201/soak-trend.md       |    24 +
+ results/23120229_Soak_20261201/summary.md          |    47 +
+ 144 files changed, 42776 insertions(+)
+commit c4a47f302028c0c1f89187b77ee151b38c04006e
+Author: datkrb
+Date:   2026-12-01T08:35:33+07:00
+
+    test(soak): assemble 23120229_Soak_20261201 (AI draft P05)
+    
+    150 VU, ramp 60 s, 900 s, think 200-500 ms; same workflow; no listener. Load/Stress/Spike regenerated byte-identical.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-draft/soak/23120229_Soak_20261201.ai-draft.jmx | 14 ++++++++++++++
+ plans/23120229_Soak_20261201.jmx                  | 14 ++++++++++++++
+ 2 files changed, 28 insertions(+)
+commit 35ea433731605def1a012f0a492f240a00818c4e
+Author: datkrb
+Date:   2026-12-01T08:35:10+07:00
+
+    feat(skill): add soak_trend.py (p95/throughput trend, memory slope, max stable RPS)
+    
+    Checked on official Load (stable, 49.5 req/s) and Stress (not stable) runs; negatives exit 2.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ skills/api-performance-testing-jmeter/SKILL.md     |   1 +
+ .../references/analysis-and-regression.md          |   8 +
+ .../scripts/soak_trend.py                          | 171 +++++++++++++++++++++
+ 3 files changed, 180 insertions(+)
+commit 82cd93ba17aa0e86d40dead02e30509afc1ba1d8
+Author: datkrb
+Date:   2026-12-01T08:34:09+07:00
+
+    design(soak): load model and threshold definitions (AI draft P05-1)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-draft/soak/P05-1-model.md | 50 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+commit aef3556fc799d035b87fe0c9c8d0e3438d8ae6a8
+Author: datkrb
+Date:   2026-12-01T08:33:33+07:00
+
+    docs(ai-log): EXEC-P04-002 addendum on the P04 usage-limit interruption
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../execution/chat-b/P04-addendum-interruption.md  | 23 ++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl           |  1 +
+ ai-log/execution/chat-b/prompt_log.md              | 64 ++++++++++++++++++++++
+ 3 files changed, 88 insertions(+)
+commit 8899f2a00667598abf4eeb6b0e3c82824056afde
+Author: datkrb
+Date:   2026-12-01T08:33:14+07:00
+
+    docs(hw05): coordinator prompt P05 (chat A)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ docs/prompt-plan.md      |  4 ++--
+ docs/prompts/P05-SOAK.md | 14 ++++++++++++++
+ 2 files changed, 16 insertions(+), 2 deletions(-)
+commit 9c6286b2a12178e4d42586e6dd2d145dd725560b
+Author: datkrb
+Date:   2026-12-01T08:08:09+07:00
+
+    docs(ai-log): chat B P04 prompt, checkpoint and EXEC-P04-001
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/P04-prompt.txt    |  22 ++++
+ ai-log/execution/chat-b/checkpoint-P04.md |  90 ++++++++++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl  |   1 +
+ ai-log/execution/chat-b/prompt_log.md     | 172 ++++++++++++++++++++++++++++++
+ 4 files changed, 285 insertions(+)
+commit 0d367f5aaef220286ac5557d6b31d919dfa71a4f
+Author: datkrb
+Date:   2026-12-01T08:07:14+07:00
+
+    docs(p04): bug candidates, screenshot checklist for student, manifest/working-context; skill jtl_stats phase filter and error split
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ evidence/runs/README.md                            | 19 ++++++++++
+ results/bug-candidates.md                          | 13 +++++++
+ skills/api-performance-testing-jmeter/SKILL.md     |  2 +-
+ .../scripts/jtl_stats.py                           | 43 +++++++++++++++++-----
+ submission-manifest.md                             | 14 ++++---
+ working-context.md                                 |  9 ++++-
+ 6 files changed, 83 insertions(+), 17 deletions(-)
+commit 50ca81b708bfa646fe80c0baeebb7addaf4a1ef7
+Author: datkrb
+Date:   2026-12-01T08:05:51+07:00
+
+    test(spike): official Spike run 23120229_Spike_20261130 with raw jtl and HTML report
+    
+    64 870 samples, 0 errors; peak ~883 req/s p95 377 ms; recovered within the first 10 s window; S6 watcher active.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../23120229_Spike_20261130.jtl                    | 64871 +++++++++++++++++++
+ .../html-report/content/css/dashboard.css          |    48 +
+ .../html-report/content/css/jquery-ui.min.css      |     7 +
+ .../content/css/jquery-ui.structure.min.css        |     5 +
+ .../content/css/jquery-ui.theme.min.css            |     5 +
+ .../html-report/content/css/legends.css            |    61 +
+ .../html-report/content/css/theme.blue.css         |   233 +
+ .../html-report/content/js/curvedLines.js          |   483 +
+ .../html-report/content/js/customGraph.js          |    50 +
+ .../html-report/content/js/dashboard-commons.js    |   462 +
+ .../html-report/content/js/dashboard.js            |   235 +
+ .../html-report/content/js/graph.js                |  1416 +
+ .../html-report/content/js/hashtable.js            |   402 +
+ .../html-report/content/js/jquery-ui.min.js        |    13 +
+ .../html-report/content/js/jquery.cookie.js        |   117 +
+ .../html-report/content/js/jquery.flot.stack.js    |    83 +
+ .../content/js/jquery.numberformatter-1.2.3.min.js |     1 +
+ .../content/js/jquery.tablesorter.min.js           |     2 +
+ .../html-report/content/pages/CustomsGraphs.html   |   180 +
+ .../html-report/content/pages/OverTime.html        |   516 +
+ .../html-report/content/pages/ResponseTimes.html   |   377 +
+ .../html-report/content/pages/Throughput.html      |   467 +
+ .../html-report/content/pages/icon-apache.png      |   Bin 0 -> 4944 bytes
+ .../23120229_Spike_20261130/html-report/index.html |   207 +
+ .../html-report/sbadmin2-1.0.7/README.md           |    27 +
+ .../html-report/sbadmin2-1.0.7/bower.json          |    39 +
+ .../bower_components/bootstrap/.bower.json         |    48 +
+ .../bower_components/bootstrap/README.md           |   134 +
+ .../bootstrap/dist/css/bootstrap.min.css           |     6 +
+ .../dist/fonts/glyphicons-halflings-regular.eot    |   Bin 0 -> 20127 bytes
+ .../dist/fonts/glyphicons-halflings-regular.svg    |   288 +
+ .../dist/fonts/glyphicons-halflings-regular.ttf    |   Bin 0 -> 45404 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff   |   Bin 0 -> 23424 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff2  |   Bin 0 -> 18028 bytes
+ .../bootstrap/dist/js/bootstrap.min.js             |     7 +
+ .../bower_components/flot-axislabels/.bower.json   |    14 +
+ .../bower_components/flot-axislabels/README.md     |   101 +
+ .../flot-axislabels/jquery.flot.axislabels.js      |   466 +
+ .../bower_components/flot.tooltip/.bower.json      |    24 +
+ .../bower_components/flot.tooltip/bower.json       |    13 +
+ .../flot.tooltip/js/excanvas.min.js                |     1 +
+ .../flot.tooltip/js/jquery.flot.js                 |  3168 +
+ .../flot.tooltip/js/jquery.flot.tooltip.js         |   490 +
+ .../flot.tooltip/js/jquery.flot.tooltip.min.js     |    12 +
+ .../flot.tooltip/js/jquery.flot.tooltip.source.js  |   479 +
+ .../bower_components/flot/.bower.json              |    19 +
+ .../bower_components/flot/.travis.yml              |     3 +
+ .../sbadmin2-1.0.7/bower_components/flot/API.md    |  1498 +
+ .../bower_components/flot/CONTRIBUTING.md          |    98 +
+ .../sbadmin2-1.0.7/bower_components/flot/FAQ.md    |    75 +
+ .../sbadmin2-1.0.7/bower_components/flot/Makefile  |    12 +
+ .../sbadmin2-1.0.7/bower_components/flot/NEWS.md   |  1026 +
+ .../bower_components/flot/PLUGINS.md               |   143 +
+ .../sbadmin2-1.0.7/bower_components/flot/README.md |   110 +
+ .../bower_components/flot/component.json           |     8 +
+ .../bower_components/flot/excanvas.js              |  1428 +
+ .../bower_components/flot/excanvas.min.js          |     1 +
+ .../bower_components/flot/flot.jquery.json         |    27 +
+ .../bower_components/flot/jquery.colorhelpers.js   |   180 +
+ .../bower_components/flot/jquery.flot.canvas.js    |   345 +
+ .../flot/jquery.flot.categories.js                 |   190 +
+ .../bower_components/flot/jquery.flot.crosshair.js |   176 +
+ .../bower_components/flot/jquery.flot.errorbars.js |   353 +
+ .../flot/jquery.flot.fillbetween.js                |   226 +
+ .../bower_components/flot/jquery.flot.image.js     |   241 +
+ .../bower_components/flot/jquery.flot.js           |  3168 +
+ .../bower_components/flot/jquery.flot.navigate.js  |   346 +
+ .../bower_components/flot/jquery.flot.pie.js       |   820 +
+ .../bower_components/flot/jquery.flot.resize.js    |    59 +
+ .../bower_components/flot/jquery.flot.selection.js |   360 +
+ .../bower_components/flot/jquery.flot.stack.js     |   188 +
+ .../bower_components/flot/jquery.flot.symbol.js    |    71 +
+ .../bower_components/flot/jquery.flot.threshold.js |   142 +
+ .../bower_components/flot/jquery.flot.time.js      |   432 +
+ .../bower_components/flot/package.json             |    11 +
+ .../bower_components/font-awesome/.bower.json      |    36 +
+ .../bower_components/font-awesome/.npmignore       |    42 +
+ .../bower_components/font-awesome/bower.json       |    23 +
+ .../font-awesome/css/font-awesome.css              |  1672 +
+ .../font-awesome/css/font-awesome.min.css          |     4 +
+ .../font-awesome/fonts/FontAwesome.otf             |   Bin 0 -> 85908 bytes
+ .../font-awesome/fonts/fontawesome-webfont.eot     |   Bin 0 -> 56006 bytes
+ .../font-awesome/fonts/fontawesome-webfont.svg     |   520 +
+ .../font-awesome/fonts/fontawesome-webfont.ttf     |   Bin 0 -> 112160 bytes
+ .../font-awesome/fonts/fontawesome-webfont.woff    |   Bin 0 -> 65452 bytes
+ .../font-awesome/less/bordered-pulled.less         |    16 +
+ .../bower_components/font-awesome/less/core.less   |    11 +
+ .../bower_components/font-awesome/less/extras.less |     2 +
+ .../font-awesome/less/fixed-width.less             |     6 +
+ .../font-awesome/less/font-awesome.less            |    17 +
+ .../bower_components/font-awesome/less/icons.less  |   552 +
+ .../bower_components/font-awesome/less/larger.less |    13 +
+ .../bower_components/font-awesome/less/list.less   |    19 +
+ .../bower_components/font-awesome/less/mixins.less |    25 +
+ .../bower_components/font-awesome/less/path.less   |    14 +
+ .../font-awesome/less/rotated-flipped.less         |    20 +
+ .../font-awesome/less/spinning.less                |    29 +
+ .../font-awesome/less/stacked.less                 |    20 +
+ .../font-awesome/less/variables.less               |   561 +
+ .../font-awesome/scss/_bordered-pulled.scss        |    16 +
+ .../bower_components/font-awesome/scss/_core.scss  |    11 +
+ .../font-awesome/scss/_extras.scss                 |    44 +
+ .../font-awesome/scss/_fixed-width.scss            |     6 +
+ .../bower_components/font-awesome/scss/_icons.scss |   552 +
+ .../font-awesome/scss/_larger.scss                 |    13 +
+ .../bower_components/font-awesome/scss/_list.scss  |    19 +
+ .../font-awesome/scss/_mixins.scss                 |    25 +
+ .../bower_components/font-awesome/scss/_path.scss  |    14 +
+ .../font-awesome/scss/_rotated-flipped.scss        |    20 +
+ .../font-awesome/scss/_spinning.scss               |    29 +
+ .../font-awesome/scss/_stacked.scss                |    20 +
+ .../font-awesome/scss/_variables.scss              |   561 +
+ .../font-awesome/scss/font-awesome.scss            |    17 +
+ .../bower_components/jquery/.bower.json            |    37 +
+ .../bower_components/jquery/bower.json             |    27 +
+ .../bower_components/jquery/dist/jquery.js         | 10364 +++
+ .../bower_components/jquery/dist/jquery.min.js     |     2 +
+ .../bower_components/jquery/dist/jquery.min.map    |     1 +
+ .../bower_components/metisMenu/.bower.json         |    45 +
+ .../bower_components/metisMenu/README.md           |   113 +
+ .../metisMenu/dist/metisMenu.min.css               |    10 +
+ .../metisMenu/dist/metisMenu.min.js                |     9 +
+ .../sbadmin2-1.0.7/dist/css/sb-admin-2.css         |   431 +
+ .../sbadmin2-1.0.7/dist/js/sb-admin-2.js           |    36 +
+ .../html-report/sbadmin2-1.0.7/less/mixins.less    |     1 +
+ .../sbadmin2-1.0.7/less/sb-admin-2.less            |   366 +
+ .../html-report/sbadmin2-1.0.7/less/variables.less |    14 +
+ .../html-report/statistics.json                    |   114 +
+ results/23120229_Spike_20261130/jmeter-console.txt |    35 +
+ results/23120229_Spike_20261130/jmeter.log         |  1338 +
+ .../23120229_Spike_20261130/monitor-backend.csv    |   326 +
+ .../monitor-backend.err.txt                        |     2 +
+ .../23120229_Spike_20261130/monitor-jmeter-jvm.csv |   308 +
+ .../monitor-jmeter-jvm.err.txt                     |     3 +
+ .../23120229_Spike_20261130/monitor-machine.csv    |   331 +
+ results/23120229_Spike_20261130/recovery.json      |   207 +
+ results/23120229_Spike_20261130/recovery.md        |    39 +
+ .../report-generator-console.txt                   |     8 +
+ .../23120229_Spike_20261130/report-generator.log   |    92 +
+ results/23120229_Spike_20261130/reset-after.txt    |     4 +
+ results/23120229_Spike_20261130/reset-before.txt   |     4 +
+ results/23120229_Spike_20261130/run-info.md        |    15 +
+ results/23120229_Spike_20261130/s6-watch.log       |     2 +
+ results/23120229_Spike_20261130/summary-data.json  |   626 +
+ results/23120229_Spike_20261130/summary.md         |   129 +
+ 145 files changed, 107302 insertions(+)
+commit 525c4196e9451f8b7e0d69de60d82eab8a439079
+Author: datkrb
+Date:   2026-12-01T07:58:57+07:00
+
+    test(stress): official Stress run 23120229_Stress_20261130 with raw jtl and HTML report
+    
+    164 363 samples, 0 errors; throughput peaks 681.9 req/s at 300 VU, p95 806 ms at 400 VU (break per S5);
+    recovery OK; neg-login lockout evidence (lock after 2 wrong) and reset steps (after machine reboot).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../23120229_Stress_20261130.jtl                   | 164364 ++++++++++++++++++
+ .../html-report/content/css/dashboard.css          |     48 +
+ .../html-report/content/css/jquery-ui.min.css      |      7 +
+ .../content/css/jquery-ui.structure.min.css        |      5 +
+ .../content/css/jquery-ui.theme.min.css            |      5 +
+ .../html-report/content/css/legends.css            |     61 +
+ .../html-report/content/css/theme.blue.css         |    233 +
+ .../html-report/content/js/curvedLines.js          |    483 +
+ .../html-report/content/js/customGraph.js          |     50 +
+ .../html-report/content/js/dashboard-commons.js    |    462 +
+ .../html-report/content/js/dashboard.js            |    235 +
+ .../html-report/content/js/graph.js                |   1416 +
+ .../html-report/content/js/hashtable.js            |    402 +
+ .../html-report/content/js/jquery-ui.min.js        |     13 +
+ .../html-report/content/js/jquery.cookie.js        |    117 +
+ .../html-report/content/js/jquery.flot.stack.js    |     83 +
+ .../content/js/jquery.numberformatter-1.2.3.min.js |      1 +
+ .../content/js/jquery.tablesorter.min.js           |      2 +
+ .../html-report/content/pages/CustomsGraphs.html   |    180 +
+ .../html-report/content/pages/OverTime.html        |    516 +
+ .../html-report/content/pages/ResponseTimes.html   |    377 +
+ .../html-report/content/pages/Throughput.html      |    467 +
+ .../html-report/content/pages/icon-apache.png      |    Bin 0 -> 4944 bytes
+ .../html-report/index.html                         |    207 +
+ .../html-report/sbadmin2-1.0.7/README.md           |     27 +
+ .../html-report/sbadmin2-1.0.7/bower.json          |     39 +
+ .../bower_components/bootstrap/.bower.json         |     48 +
+ .../bower_components/bootstrap/README.md           |    134 +
+ .../bootstrap/dist/css/bootstrap.min.css           |      6 +
+ .../dist/fonts/glyphicons-halflings-regular.eot    |    Bin 0 -> 20127 bytes
+ .../dist/fonts/glyphicons-halflings-regular.svg    |    288 +
+ .../dist/fonts/glyphicons-halflings-regular.ttf    |    Bin 0 -> 45404 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff   |    Bin 0 -> 23424 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff2  |    Bin 0 -> 18028 bytes
+ .../bootstrap/dist/js/bootstrap.min.js             |      7 +
+ .../bower_components/flot-axislabels/.bower.json   |     14 +
+ .../bower_components/flot-axislabels/README.md     |    101 +
+ .../flot-axislabels/jquery.flot.axislabels.js      |    466 +
+ .../bower_components/flot.tooltip/.bower.json      |     24 +
+ .../bower_components/flot.tooltip/bower.json       |     13 +
+ .../flot.tooltip/js/excanvas.min.js                |      1 +
+ .../flot.tooltip/js/jquery.flot.js                 |   3168 +
+ .../flot.tooltip/js/jquery.flot.tooltip.js         |    490 +
+ .../flot.tooltip/js/jquery.flot.tooltip.min.js     |     12 +
+ .../flot.tooltip/js/jquery.flot.tooltip.source.js  |    479 +
+ .../bower_components/flot/.bower.json              |     19 +
+ .../bower_components/flot/.travis.yml              |      3 +
+ .../sbadmin2-1.0.7/bower_components/flot/API.md    |   1498 +
+ .../bower_components/flot/CONTRIBUTING.md          |     98 +
+ .../sbadmin2-1.0.7/bower_components/flot/FAQ.md    |     75 +
+ .../sbadmin2-1.0.7/bower_components/flot/Makefile  |     12 +
+ .../sbadmin2-1.0.7/bower_components/flot/NEWS.md   |   1026 +
+ .../bower_components/flot/PLUGINS.md               |    143 +
+ .../sbadmin2-1.0.7/bower_components/flot/README.md |    110 +
+ .../bower_components/flot/component.json           |      8 +
+ .../bower_components/flot/excanvas.js              |   1428 +
+ .../bower_components/flot/excanvas.min.js          |      1 +
+ .../bower_components/flot/flot.jquery.json         |     27 +
+ .../bower_components/flot/jquery.colorhelpers.js   |    180 +
+ .../bower_components/flot/jquery.flot.canvas.js    |    345 +
+ .../flot/jquery.flot.categories.js                 |    190 +
+ .../bower_components/flot/jquery.flot.crosshair.js |    176 +
+ .../bower_components/flot/jquery.flot.errorbars.js |    353 +
+ .../flot/jquery.flot.fillbetween.js                |    226 +
+ .../bower_components/flot/jquery.flot.image.js     |    241 +
+ .../bower_components/flot/jquery.flot.js           |   3168 +
+ .../bower_components/flot/jquery.flot.navigate.js  |    346 +
+ .../bower_components/flot/jquery.flot.pie.js       |    820 +
+ .../bower_components/flot/jquery.flot.resize.js    |     59 +
+ .../bower_components/flot/jquery.flot.selection.js |    360 +
+ .../bower_components/flot/jquery.flot.stack.js     |    188 +
+ .../bower_components/flot/jquery.flot.symbol.js    |     71 +
+ .../bower_components/flot/jquery.flot.threshold.js |    142 +
+ .../bower_components/flot/jquery.flot.time.js      |    432 +
+ .../bower_components/flot/package.json             |     11 +
+ .../bower_components/font-awesome/.bower.json      |     36 +
+ .../bower_components/font-awesome/.npmignore       |     42 +
+ .../bower_components/font-awesome/bower.json       |     23 +
+ .../font-awesome/css/font-awesome.css              |   1672 +
+ .../font-awesome/css/font-awesome.min.css          |      4 +
+ .../font-awesome/fonts/FontAwesome.otf             |    Bin 0 -> 85908 bytes
+ .../font-awesome/fonts/fontawesome-webfont.eot     |    Bin 0 -> 56006 bytes
+ .../font-awesome/fonts/fontawesome-webfont.svg     |    520 +
+ .../font-awesome/fonts/fontawesome-webfont.ttf     |    Bin 0 -> 112160 bytes
+ .../font-awesome/fonts/fontawesome-webfont.woff    |    Bin 0 -> 65452 bytes
+ .../font-awesome/less/bordered-pulled.less         |     16 +
+ .../bower_components/font-awesome/less/core.less   |     11 +
+ .../bower_components/font-awesome/less/extras.less |      2 +
+ .../font-awesome/less/fixed-width.less             |      6 +
+ .../font-awesome/less/font-awesome.less            |     17 +
+ .../bower_components/font-awesome/less/icons.less  |    552 +
+ .../bower_components/font-awesome/less/larger.less |     13 +
+ .../bower_components/font-awesome/less/list.less   |     19 +
+ .../bower_components/font-awesome/less/mixins.less |     25 +
+ .../bower_components/font-awesome/less/path.less   |     14 +
+ .../font-awesome/less/rotated-flipped.less         |     20 +
+ .../font-awesome/less/spinning.less                |     29 +
+ .../font-awesome/less/stacked.less                 |     20 +
+ .../font-awesome/less/variables.less               |    561 +
+ .../font-awesome/scss/_bordered-pulled.scss        |     16 +
+ .../bower_components/font-awesome/scss/_core.scss  |     11 +
+ .../font-awesome/scss/_extras.scss                 |     44 +
+ .../font-awesome/scss/_fixed-width.scss            |      6 +
+ .../bower_components/font-awesome/scss/_icons.scss |    552 +
+ .../font-awesome/scss/_larger.scss                 |     13 +
+ .../bower_components/font-awesome/scss/_list.scss  |     19 +
+ .../font-awesome/scss/_mixins.scss                 |     25 +
+ .../bower_components/font-awesome/scss/_path.scss  |     14 +
+ .../font-awesome/scss/_rotated-flipped.scss        |     20 +
+ .../font-awesome/scss/_spinning.scss               |     29 +
+ .../font-awesome/scss/_stacked.scss                |     20 +
+ .../font-awesome/scss/_variables.scss              |    561 +
+ .../font-awesome/scss/font-awesome.scss            |     17 +
+ .../bower_components/jquery/.bower.json            |     37 +
+ .../bower_components/jquery/bower.json             |     27 +
+ .../bower_components/jquery/dist/jquery.js         |  10364 ++
+ .../bower_components/jquery/dist/jquery.min.js     |      2 +
+ .../bower_components/jquery/dist/jquery.min.map    |      1 +
+ .../bower_components/metisMenu/.bower.json         |     45 +
+ .../bower_components/metisMenu/README.md           |    113 +
+ .../metisMenu/dist/metisMenu.min.css               |     10 +
+ .../metisMenu/dist/metisMenu.min.js                |      9 +
+ .../sbadmin2-1.0.7/dist/css/sb-admin-2.css         |    431 +
+ .../sbadmin2-1.0.7/dist/js/sb-admin-2.js           |     36 +
+ .../html-report/sbadmin2-1.0.7/less/mixins.less    |      1 +
+ .../sbadmin2-1.0.7/less/sb-admin-2.less            |    366 +
+ .../html-report/sbadmin2-1.0.7/less/variables.less |     14 +
+ .../html-report/statistics.json                    |    114 +
+ .../23120229_Stress_20261130/jmeter-console.txt    |     43 +
+ results/23120229_Stress_20261130/jmeter.log        |   1205 +
+ .../23120229_Stress_20261130/monitor-backend.csv   |    446 +
+ .../monitor-backend.err.txt                        |      2 +
+ .../monitor-jmeter-jvm.csv                         |    423 +
+ .../monitor-jmeter-jvm.err.txt                     |      3 +
+ .../23120229_Stress_20261130/monitor-machine.csv   |    451 +
+ .../report-generator-console.txt                   |      8 +
+ .../23120229_Stress_20261130/report-generator.log  |     92 +
+ results/23120229_Stress_20261130/reset-after.txt   |      9 +
+ results/23120229_Stress_20261130/reset-before.txt  |      4 +
+ results/23120229_Stress_20261130/run-info.md       |     15 +
+ results/23120229_Stress_20261130/summary-data.json |    822 +
+ results/23120229_Stress_20261130/summary.md        |    159 +
+ 142 files changed, 207008 insertions(+)
+commit 5ff5335345dbd1df4cb5c9d75dfdc5512b2edaa6
+Author: datkrb
+Date:   2026-11-30T21:21:41+07:00
+
+    chore(results): keep raw jtl/monitor/log/report files byte-exact (.gitattributes -text)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .gitattributes                                     |     5 +
+ .../23120229_Load_20261130.jtl                     | 37052 +++++++++----------
+ .../html-report/content/css/dashboard.css          |    96 +-
+ .../html-report/content/css/jquery-ui.min.css      |    12 +-
+ .../content/css/jquery-ui.structure.min.css        |     8 +-
+ .../content/css/jquery-ui.theme.min.css            |     8 +-
+ .../html-report/content/css/legends.css            |   122 +-
+ .../html-report/content/css/theme.blue.css         |   466 +-
+ .../html-report/content/js/curvedLines.js          |   966 +-
+ .../html-report/content/js/customGraph.js          |    98 +-
+ .../html-report/content/js/dashboard-commons.js    |   922 +-
+ .../html-report/content/js/dashboard.js            |   470 +-
+ .../html-report/content/js/graph.js                |  2832 +-
+ .../html-report/content/js/hashtable.js            |   802 +-
+ .../html-report/content/js/jquery-ui.min.js        |    24 +-
+ .../html-report/content/js/jquery.cookie.js        |   234 +-
+ .../html-report/content/js/jquery.flot.stack.js    |   166 +-
+ .../content/js/jquery.tablesorter.min.js           |     2 +-
+ .../html-report/content/pages/CustomsGraphs.html   |   360 +-
+ .../html-report/content/pages/OverTime.html        |  1032 +-
+ .../html-report/content/pages/ResponseTimes.html   |   754 +-
+ .../html-report/content/pages/Throughput.html      |   934 +-
+ .../23120229_Load_20261130/html-report/index.html  |   414 +-
+ .../html-report/sbadmin2-1.0.7/README.md           |    54 +-
+ .../html-report/sbadmin2-1.0.7/bower.json          |    78 +-
+ .../bower_components/bootstrap/.bower.json         |    94 +-
+ .../bower_components/bootstrap/README.md           |   268 +-
+ .../bootstrap/dist/css/bootstrap.min.css           |    10 +-
+ .../dist/fonts/glyphicons-halflings-regular.svg    |   574 +-
+ .../bootstrap/dist/js/bootstrap.min.js             |    12 +-
+ .../bower_components/flot-axislabels/.bower.json   |    26 +-
+ .../bower_components/flot-axislabels/README.md     |   202 +-
+ .../flot-axislabels/jquery.flot.axislabels.js      |   932 +-
+ .../bower_components/flot.tooltip/.bower.json      |    46 +-
+ .../bower_components/flot.tooltip/bower.json       |    24 +-
+ .../flot.tooltip/js/jquery.flot.js                 |  6336 ++--
+ .../flot.tooltip/js/jquery.flot.tooltip.js         |   980 +-
+ .../flot.tooltip/js/jquery.flot.tooltip.min.js     |    22 +-
+ .../flot.tooltip/js/jquery.flot.tooltip.source.js  |   958 +-
+ .../bower_components/flot/.bower.json              |    36 +-
+ .../bower_components/flot/.travis.yml              |     6 +-
+ .../sbadmin2-1.0.7/bower_components/flot/API.md    |  2996 +-
+ .../bower_components/flot/CONTRIBUTING.md          |   196 +-
+ .../sbadmin2-1.0.7/bower_components/flot/FAQ.md    |   150 +-
+ .../sbadmin2-1.0.7/bower_components/flot/Makefile  |    24 +-
+ .../sbadmin2-1.0.7/bower_components/flot/NEWS.md   |  2052 +-
+ .../bower_components/flot/PLUGINS.md               |   286 +-
+ .../sbadmin2-1.0.7/bower_components/flot/README.md |   220 +-
+ .../bower_components/flot/component.json           |    16 +-
+ .../bower_components/flot/excanvas.js              |  2856 +-
+ .../bower_components/flot/flot.jquery.json         |    54 +-
+ .../bower_components/flot/jquery.colorhelpers.js   |   360 +-
+ .../bower_components/flot/jquery.flot.canvas.js    |   690 +-
+ .../flot/jquery.flot.categories.js                 |   380 +-
+ .../bower_components/flot/jquery.flot.crosshair.js |   352 +-
+ .../bower_components/flot/jquery.flot.errorbars.js |   706 +-
+ .../flot/jquery.flot.fillbetween.js                |   452 +-
+ .../bower_components/flot/jquery.flot.image.js     |   482 +-
+ .../bower_components/flot/jquery.flot.js           |  6336 ++--
+ .../bower_components/flot/jquery.flot.navigate.js  |   692 +-
+ .../bower_components/flot/jquery.flot.pie.js       |  1640 +-
+ .../bower_components/flot/jquery.flot.resize.js    |   118 +-
+ .../bower_components/flot/jquery.flot.selection.js |   720 +-
+ .../bower_components/flot/jquery.flot.stack.js     |   376 +-
+ .../bower_components/flot/jquery.flot.symbol.js    |   142 +-
+ .../bower_components/flot/jquery.flot.threshold.js |   284 +-
+ .../bower_components/flot/jquery.flot.time.js      |   864 +-
+ .../bower_components/flot/package.json             |    22 +-
+ .../bower_components/font-awesome/.bower.json      |    70 +-
+ .../bower_components/font-awesome/.npmignore       |    84 +-
+ .../bower_components/font-awesome/bower.json       |    46 +-
+ .../font-awesome/css/font-awesome.css              |  3344 +-
+ .../font-awesome/css/font-awesome.min.css          |     6 +-
+ .../font-awesome/fonts/fontawesome-webfont.svg     |  1038 +-
+ .../font-awesome/less/bordered-pulled.less         |    32 +-
+ .../bower_components/font-awesome/less/core.less   |    22 +-
+ .../bower_components/font-awesome/less/extras.less |     4 +-
+ .../font-awesome/less/fixed-width.less             |    12 +-
+ .../font-awesome/less/font-awesome.less            |    34 +-
+ .../bower_components/font-awesome/less/icons.less  |  1104 +-
+ .../bower_components/font-awesome/less/larger.less |    26 +-
+ .../bower_components/font-awesome/less/list.less   |    38 +-
+ .../bower_components/font-awesome/less/mixins.less |    50 +-
+ .../bower_components/font-awesome/less/path.less   |    28 +-
+ .../font-awesome/less/rotated-flipped.less         |    40 +-
+ .../font-awesome/less/spinning.less                |    58 +-
+ .../font-awesome/less/stacked.less                 |    40 +-
+ .../font-awesome/less/variables.less               |  1122 +-
+ .../font-awesome/scss/_bordered-pulled.scss        |    32 +-
+ .../bower_components/font-awesome/scss/_core.scss  |    22 +-
+ .../font-awesome/scss/_extras.scss                 |    88 +-
+ .../font-awesome/scss/_fixed-width.scss            |    12 +-
+ .../bower_components/font-awesome/scss/_icons.scss |  1104 +-
+ .../font-awesome/scss/_larger.scss                 |    26 +-
+ .../bower_components/font-awesome/scss/_list.scss  |    38 +-
+ .../font-awesome/scss/_mixins.scss                 |    50 +-
+ .../bower_components/font-awesome/scss/_path.scss  |    28 +-
+ .../font-awesome/scss/_rotated-flipped.scss        |    40 +-
+ .../font-awesome/scss/_spinning.scss               |    58 +-
+ .../font-awesome/scss/_stacked.scss                |    40 +-
+ .../font-awesome/scss/_variables.scss              |  1122 +-
+ .../font-awesome/scss/font-awesome.scss            |    34 +-
+ .../bower_components/jquery/.bower.json            |    72 +-
+ .../bower_components/jquery/bower.json             |    54 +-
+ .../bower_components/jquery/dist/jquery.js         | 20728 +++++------
+ .../bower_components/jquery/dist/jquery.min.js     |     4 +-
+ .../bower_components/metisMenu/.bower.json         |    88 +-
+ .../bower_components/metisMenu/README.md           |   226 +-
+ .../metisMenu/dist/metisMenu.min.css               |    18 +-
+ .../metisMenu/dist/metisMenu.min.js                |    16 +-
+ .../sbadmin2-1.0.7/dist/css/sb-admin-2.css         |   862 +-
+ .../sbadmin2-1.0.7/dist/js/sb-admin-2.js           |    72 +-
+ .../html-report/sbadmin2-1.0.7/less/mixins.less    |     2 +-
+ .../sbadmin2-1.0.7/less/sb-admin-2.less            |   732 +-
+ .../html-report/sbadmin2-1.0.7/less/variables.less |    28 +-
+ .../html-report/statistics.json                    |   226 +-
+ results/23120229_Load_20261130/jmeter.log          |   624 +-
+ results/23120229_Load_20261130/monitor-backend.csv |   894 +-
+ .../23120229_Load_20261130/monitor-jmeter-jvm.csv  |   846 +-
+ results/23120229_Load_20261130/monitor-machine.csv |   902 +-
+ .../23120229_Load_20261130/report-generator.log    |   184 +-
+ .../monitor-backend.csv                            |   350 +-
+ .../monitor-machine.csv                            |   354 +-
+ 123 files changed, 59541 insertions(+), 59536 deletions(-)
+commit d192f53a8638c9884edd10841d48fea3d68b2a2f
+Author: datkrb
+Date:   2026-11-30T21:21:25+07:00
+
+    test(load): official Load run 23120229_Load_20261130 with raw jtl and HTML report
+    
+    18 525 samples (600 S0 + workflow), 0 errors; hold 49.84 req/s, p95 5 ms; all approved criteria met.
+    Includes reset logs, backend/JVM/machine monitors, preliminary summary. First attempt aborted
+    (cmd quoting error in run script) kept in results/_aborted with reason.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../23120229_Load_20261130.jtl                     | 18526 +++++++++++++++++++
+ .../html-report/content/css/dashboard.css          |    48 +
+ .../html-report/content/css/jquery-ui.min.css      |     7 +
+ .../content/css/jquery-ui.structure.min.css        |     5 +
+ .../content/css/jquery-ui.theme.min.css            |     5 +
+ .../html-report/content/css/legends.css            |    61 +
+ .../html-report/content/css/theme.blue.css         |   233 +
+ .../html-report/content/js/curvedLines.js          |   483 +
+ .../html-report/content/js/customGraph.js          |    50 +
+ .../html-report/content/js/dashboard-commons.js    |   462 +
+ .../html-report/content/js/dashboard.js            |   235 +
+ .../html-report/content/js/graph.js                |  1416 ++
+ .../html-report/content/js/hashtable.js            |   402 +
+ .../html-report/content/js/jquery-ui.min.js        |    13 +
+ .../html-report/content/js/jquery.cookie.js        |   117 +
+ .../html-report/content/js/jquery.flot.stack.js    |    83 +
+ .../content/js/jquery.numberformatter-1.2.3.min.js |     1 +
+ .../content/js/jquery.tablesorter.min.js           |     2 +
+ .../html-report/content/pages/CustomsGraphs.html   |   180 +
+ .../html-report/content/pages/OverTime.html        |   516 +
+ .../html-report/content/pages/ResponseTimes.html   |   377 +
+ .../html-report/content/pages/Throughput.html      |   467 +
+ .../html-report/content/pages/icon-apache.png      |   Bin 0 -> 4944 bytes
+ .../23120229_Load_20261130/html-report/index.html  |   207 +
+ .../html-report/sbadmin2-1.0.7/README.md           |    27 +
+ .../html-report/sbadmin2-1.0.7/bower.json          |    39 +
+ .../bower_components/bootstrap/.bower.json         |    48 +
+ .../bower_components/bootstrap/README.md           |   134 +
+ .../bootstrap/dist/css/bootstrap.min.css           |     6 +
+ .../dist/fonts/glyphicons-halflings-regular.eot    |   Bin 0 -> 20127 bytes
+ .../dist/fonts/glyphicons-halflings-regular.svg    |   288 +
+ .../dist/fonts/glyphicons-halflings-regular.ttf    |   Bin 0 -> 45404 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff   |   Bin 0 -> 23424 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff2  |   Bin 0 -> 18028 bytes
+ .../bootstrap/dist/js/bootstrap.min.js             |     7 +
+ .../bower_components/flot-axislabels/.bower.json   |    14 +
+ .../bower_components/flot-axislabels/README.md     |   101 +
+ .../flot-axislabels/jquery.flot.axislabels.js      |   466 +
+ .../bower_components/flot.tooltip/.bower.json      |    24 +
+ .../bower_components/flot.tooltip/bower.json       |    13 +
+ .../flot.tooltip/js/excanvas.min.js                |     1 +
+ .../flot.tooltip/js/jquery.flot.js                 |  3168 ++++
+ .../flot.tooltip/js/jquery.flot.tooltip.js         |   490 +
+ .../flot.tooltip/js/jquery.flot.tooltip.min.js     |    12 +
+ .../flot.tooltip/js/jquery.flot.tooltip.source.js  |   479 +
+ .../bower_components/flot/.bower.json              |    19 +
+ .../bower_components/flot/.travis.yml              |     3 +
+ .../sbadmin2-1.0.7/bower_components/flot/API.md    |  1498 ++
+ .../bower_components/flot/CONTRIBUTING.md          |    98 +
+ .../sbadmin2-1.0.7/bower_components/flot/FAQ.md    |    75 +
+ .../sbadmin2-1.0.7/bower_components/flot/Makefile  |    12 +
+ .../sbadmin2-1.0.7/bower_components/flot/NEWS.md   |  1026 +
+ .../bower_components/flot/PLUGINS.md               |   143 +
+ .../sbadmin2-1.0.7/bower_components/flot/README.md |   110 +
+ .../bower_components/flot/component.json           |     8 +
+ .../bower_components/flot/excanvas.js              |  1428 ++
+ .../bower_components/flot/excanvas.min.js          |     1 +
+ .../bower_components/flot/flot.jquery.json         |    27 +
+ .../bower_components/flot/jquery.colorhelpers.js   |   180 +
+ .../bower_components/flot/jquery.flot.canvas.js    |   345 +
+ .../flot/jquery.flot.categories.js                 |   190 +
+ .../bower_components/flot/jquery.flot.crosshair.js |   176 +
+ .../bower_components/flot/jquery.flot.errorbars.js |   353 +
+ .../flot/jquery.flot.fillbetween.js                |   226 +
+ .../bower_components/flot/jquery.flot.image.js     |   241 +
+ .../bower_components/flot/jquery.flot.js           |  3168 ++++
+ .../bower_components/flot/jquery.flot.navigate.js  |   346 +
+ .../bower_components/flot/jquery.flot.pie.js       |   820 +
+ .../bower_components/flot/jquery.flot.resize.js    |    59 +
+ .../bower_components/flot/jquery.flot.selection.js |   360 +
+ .../bower_components/flot/jquery.flot.stack.js     |   188 +
+ .../bower_components/flot/jquery.flot.symbol.js    |    71 +
+ .../bower_components/flot/jquery.flot.threshold.js |   142 +
+ .../bower_components/flot/jquery.flot.time.js      |   432 +
+ .../bower_components/flot/package.json             |    11 +
+ .../bower_components/font-awesome/.bower.json      |    36 +
+ .../bower_components/font-awesome/.npmignore       |    42 +
+ .../bower_components/font-awesome/bower.json       |    23 +
+ .../font-awesome/css/font-awesome.css              |  1672 ++
+ .../font-awesome/css/font-awesome.min.css          |     4 +
+ .../font-awesome/fonts/FontAwesome.otf             |   Bin 0 -> 85908 bytes
+ .../font-awesome/fonts/fontawesome-webfont.eot     |   Bin 0 -> 56006 bytes
+ .../font-awesome/fonts/fontawesome-webfont.svg     |   520 +
+ .../font-awesome/fonts/fontawesome-webfont.ttf     |   Bin 0 -> 112160 bytes
+ .../font-awesome/fonts/fontawesome-webfont.woff    |   Bin 0 -> 65452 bytes
+ .../font-awesome/less/bordered-pulled.less         |    16 +
+ .../bower_components/font-awesome/less/core.less   |    11 +
+ .../bower_components/font-awesome/less/extras.less |     2 +
+ .../font-awesome/less/fixed-width.less             |     6 +
+ .../font-awesome/less/font-awesome.less            |    17 +
+ .../bower_components/font-awesome/less/icons.less  |   552 +
+ .../bower_components/font-awesome/less/larger.less |    13 +
+ .../bower_components/font-awesome/less/list.less   |    19 +
+ .../bower_components/font-awesome/less/mixins.less |    25 +
+ .../bower_components/font-awesome/less/path.less   |    14 +
+ .../font-awesome/less/rotated-flipped.less         |    20 +
+ .../font-awesome/less/spinning.less                |    29 +
+ .../font-awesome/less/stacked.less                 |    20 +
+ .../font-awesome/less/variables.less               |   561 +
+ .../font-awesome/scss/_bordered-pulled.scss        |    16 +
+ .../bower_components/font-awesome/scss/_core.scss  |    11 +
+ .../font-awesome/scss/_extras.scss                 |    44 +
+ .../font-awesome/scss/_fixed-width.scss            |     6 +
+ .../bower_components/font-awesome/scss/_icons.scss |   552 +
+ .../font-awesome/scss/_larger.scss                 |    13 +
+ .../bower_components/font-awesome/scss/_list.scss  |    19 +
+ .../font-awesome/scss/_mixins.scss                 |    25 +
+ .../bower_components/font-awesome/scss/_path.scss  |    14 +
+ .../font-awesome/scss/_rotated-flipped.scss        |    20 +
+ .../font-awesome/scss/_spinning.scss               |    29 +
+ .../font-awesome/scss/_stacked.scss                |    20 +
+ .../font-awesome/scss/_variables.scss              |   561 +
+ .../font-awesome/scss/font-awesome.scss            |    17 +
+ .../bower_components/jquery/.bower.json            |    37 +
+ .../bower_components/jquery/bower.json             |    27 +
+ .../bower_components/jquery/dist/jquery.js         | 10364 +++++++++++
+ .../bower_components/jquery/dist/jquery.min.js     |     2 +
+ .../bower_components/jquery/dist/jquery.min.map    |     1 +
+ .../bower_components/metisMenu/.bower.json         |    45 +
+ .../bower_components/metisMenu/README.md           |   113 +
+ .../metisMenu/dist/metisMenu.min.css               |    10 +
+ .../metisMenu/dist/metisMenu.min.js                |     9 +
+ .../sbadmin2-1.0.7/dist/css/sb-admin-2.css         |   431 +
+ .../sbadmin2-1.0.7/dist/js/sb-admin-2.js           |    36 +
+ .../html-report/sbadmin2-1.0.7/less/mixins.less    |     1 +
+ .../sbadmin2-1.0.7/less/sb-admin-2.less            |   366 +
+ .../html-report/sbadmin2-1.0.7/less/variables.less |    14 +
+ .../html-report/statistics.json                    |   114 +
+ results/23120229_Load_20261130/jmeter-console.txt  |    43 +
+ results/23120229_Load_20261130/jmeter.log          |   312 +
+ results/23120229_Load_20261130/monitor-backend.csv |   447 +
+ .../23120229_Load_20261130/monitor-backend.err.txt |     2 +
+ .../23120229_Load_20261130/monitor-jmeter-jvm.csv  |   423 +
+ .../monitor-jmeter-jvm.err.txt                     |     3 +
+ results/23120229_Load_20261130/monitor-machine.csv |   451 +
+ .../report-generator-console.txt                   |     8 +
+ .../23120229_Load_20261130/report-generator.log    |    92 +
+ results/23120229_Load_20261130/reset-after.txt     |     4 +
+ results/23120229_Load_20261130/reset-before.txt    |     4 +
+ results/23120229_Load_20261130/run-info.md         |    16 +
+ results/23120229_Load_20261130/summary-data.json   |   403 +
+ results/23120229_Load_20261130/summary.md          |   100 +
+ .../ABORTED.md                                     |     5 +
+ .../monitor-backend.csv                            |   175 +
+ .../monitor-backend.err.txt                        |     1 +
+ .../monitor-jmeter-jvm.err.txt                     |     1 +
+ .../monitor-machine.csv                            |   177 +
+ .../reset-before.txt                               |     4 +
+ 148 files changed, 60159 insertions(+)
+commit e03f499247a78f97e48f87c2728fff454334a466
+Author: datkrb
+Date:   2026-11-30T21:08:01+07:00
+
+    fix(skill): monitor_process.ps1 finds the JMeter JVM by command line (F3); apply student decision Load #8
+    
+    - -CommandLineMatch picks the leaf process: Oracle javapath java.exe launcher spawns the real JVM as a child.
+    - design/load-parameters.md: relative p95 threshold max(3x calibration p95, 50 ms) per student decision.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ design/load-parameters.md                          |  2 ++
+ review/load-ai-findings.md                         |  2 ++
+ skills/api-performance-testing-jmeter/SKILL.md     |  2 +-
+ .../references/execution.md                        |  1 +
+ .../scripts/monitor_process.ps1                    | 35 ++++++++++++++++++++--
+ 5 files changed, 38 insertions(+), 4 deletions(-)
+commit 18f13da440d4d5682abb6a3c62a1f0e9d2ea3655
+Author: datkrb
+Date:   2026-11-30T21:02:18+07:00
+
+    docs(hw05): coordinator prompts P02a-P04 (chat A)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ docs/assignment-analysis.md             |  2 +-
+ docs/prompt-plan.md                     | 12 ++++++++----
+ docs/prompts/P02a-LOAD-WORKFLOW-DATA.md | 17 +++++++++++++++++
+ docs/prompts/P02b-LOAD-PARAMETERS.md    | 13 +++++++++++++
+ docs/prompts/P02c-LOAD-JMX.md           | 14 ++++++++++++++
+ docs/prompts/P02d-LOAD-REVIEW.md        | 14 ++++++++++++++
+ docs/prompts/P03a-STRESS-DESIGN.md      | 15 +++++++++++++++
+ docs/prompts/P03b-SPIKE-DESIGN.md       | 15 +++++++++++++++
+ docs/prompts/P04-EXECUTE.md             | 22 ++++++++++++++++++++++
+ 9 files changed, 119 insertions(+), 5 deletions(-)
+commit 3c5aa0510361a74261e6ee7d073a5096827ec737
+Author: datkrb
+Date:   2026-11-30T21:02:17+07:00
+
+    review: student human-review decisions for Load/Stress/Spike
+    
+    Decisions and notes in the 'Quyết định SV' / 'Ghi chú SV' columns and section C were filled
+    in by the student (Nguyễn Hà Đạt, 2026-11-30); not AI output. Committed by chat B unchanged.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ review/load-human-review.md   | 46 +++++++++++++++++++++----------------------
+ review/spike-human-review.md  | 28 +++++++++++++-------------
+ review/stress-human-review.md | 32 +++++++++++++++---------------
+ 3 files changed, 53 insertions(+), 53 deletions(-)
+commit e09364913be1a61e903d3c75584896c9f42e1550
+Author: datkrb
+Date:   2026-11-30T19:34:23+07:00
+
+    docs(ai-log): chat B P03b prompt, checkpoint and EXEC-P03b-001
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/P03b-prompt.txt    |  15 +++
+ ai-log/execution/chat-b/checkpoint-P03b.md |  72 ++++++++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl   |   1 +
+ ai-log/execution/chat-b/prompt_log.md      | 145 +++++++++++++++++++++++++++++
+ 4 files changed, 233 insertions(+)
+commit 108f2be2399b320023b450a00649a3ff93d5bf09
+Author: datkrb
+Date:   2026-11-30T19:33:47+07:00
+
+    review(spike): AI review, findings G1-G3, human-review checklist and review/README index (P03b-4)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ review/README.md                   | 39 +++++++++++++++++++++++++++++++++++
+ review/spike-ai-review.md          | 30 +++++++++++++++++++++++++++
+ review/spike-human-review.md       | 42 ++++++++++++++++++++++++++++++++++++++
+ review/stress-spike-ai-findings.md | 17 ++++++++-------
+ working-context.md                 |  8 ++++++--
+ 5 files changed, 125 insertions(+), 11 deletions(-)
+commit 00be143ebccc967ee4e911f75c745f23ab102bd7
+Author: datkrb
+Date:   2026-11-30T19:32:30+07:00
+
+    fix(spike): peak window from data and lockout-check timing in reset procedure (P03b dry-run)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ design/spike.md                         | 101 ++++++++++++++++++++++++++++++++
+ design/stress.md                        |   1 +
+ evidence/dryrun/p03b-check-steps.txt    |  60 +++++++++++++++++++
+ evidence/dryrun/p03b-check-vrt.txt      |   3 +
+ evidence/dryrun/p03b-dryrun.md          |  16 +++++
+ evidence/dryrun/p03b-grep-listeners.txt |   3 +
+ evidence/dryrun/p03b-recovery.md        |  21 +++++++
+ evidence/dryrun/p03b-reset-after.txt    |  10 ++++
+ evidence/dryrun/p03b-reset-before.txt   |   4 ++
+ 9 files changed, 219 insertions(+)
+commit fdc7e4bfd6fb12e91b5894c39772eece0bbd8dcc
+Author: datkrb
+Date:   2026-11-30T19:30:13+07:00
+
+    fix(skill): recovery_time.py derives peak window from data (--peak-thread-prefix), rounds result
+    
+    P03b dry-run showed the .jtl time axis (first workflow sample) is offset from Thread Group delay
+    by about one think-time (peak started at 38.4 s, configured 40 s).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../references/analysis-and-regression.md          |  3 ++-
+ .../scripts/recovery_time.py                       | 27 +++++++++++++++++-----
+ 2 files changed, 23 insertions(+), 7 deletions(-)
+commit 920a62da0aae9db934b7c3df2a64351bb5573c1b
+Author: datkrb
+Date:   2026-11-30T19:26:55+07:00
+
+    test(spike): assemble 23120229_Spike_20261130 (AI draft P03b-3)
+    
+    Base load (Load think) + instant peak TG (+400 VU, 5 s ramp, faster think) held 60 s, 120 s recovery;
+    View Results Tree errors-only listener; optional neg-login probe. Load/Stress regenerated byte-identical.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../spike/23120229_Spike_20261130.ai-draft.jmx     | 25 ++++++++++++++++++++++
+ plans/23120229_Spike_20261130.jmx                  | 25 ++++++++++++++++++++++
+ 2 files changed, 50 insertions(+)
+commit 341fad1ae36486f93b7f182bef81eea063a56e62
+Author: datkrb
+Date:   2026-11-30T19:26:16+07:00
+
+    feat(skill): add recovery_time.py for spike recovery measurement
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ skills/api-performance-testing-jmeter/SKILL.md     |   1 +
+ .../references/analysis-and-regression.md          |  10 ++
+ .../scripts/recovery_time.py                       | 118 +++++++++++++++++++++
+ 3 files changed, 129 insertions(+)
+commit 42381bdc5e3d2a57130f85472b4228212076ab28
+Author: datkrb
+Date:   2026-11-30T19:25:29+07:00
+
+    design(spike): lockout handling and reset (AI draft P03b-2)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-draft/spike/P03b-2-lockout.md | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+commit 0809a0402ff40102960fee5610664162b99c6a62
+Author: datkrb
+Date:   2026-11-30T19:25:29+07:00
+
+    design(spike): load model and recovery definition (AI draft P03b-1)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-draft/spike/P03b-1-model.md | 68 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
+commit 520db6c92a09b46d9b07d8a0e7c5b41553088105
+Author: datkrb
+Date:   2026-11-30T19:22:38+07:00
+
+    docs(ai-log): chat B P03a prompt, checkpoint and EXEC-P03a-001
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/P03a-prompt.txt    |  15 +++
+ ai-log/execution/chat-b/checkpoint-P03a.md |  74 +++++++++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl   |   1 +
+ ai-log/execution/chat-b/prompt_log.md      | 146 +++++++++++++++++++++++++++++
+ 4 files changed, 236 insertions(+)
+commit 15fe6805e4a68c256afe98183179229958e06260
+Author: datkrb
+Date:   2026-11-30T19:22:02+07:00
+
+    review(stress): dry-run evidence, AI review and human-review checklist (P03a-4)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ design/stress.md                             | 153 +++++++++++++++++++++++++++
+ evidence/dryrun/p03a-check-steps.txt         |  66 ++++++++++++
+ evidence/dryrun/p03a-dryrun.md               |  15 +++
+ evidence/dryrun/p03a-reset-after-lockout.txt |  10 ++
+ review/stress-ai-review.md                   |  30 ++++++
+ review/stress-human-review.md                |  44 ++++++++
+ review/stress-spike-ai-findings.md           |  20 ++++
+ working-context.md                           |   6 +-
+ 8 files changed, 342 insertions(+), 2 deletions(-)
+commit 6c5c7f65c2b13dfcc5aa6b8aa9cd6aea8c7b9034
+Author: datkrb
+Date:   2026-11-30T19:13:36+07:00
+
+    test(stress): assemble 23120229_Stress_20261130 (AI draft P03a-3)
+    
+    Same workflow/CSV/assertions as Load; 6 stepped Thread Groups + recovery, Summary Report,
+    optional wrong-login lockout probe (-Jneg_login=1) with separate data/neg_users.csv.
+    Load plan regenerated byte-identical (sha256 a960d31e...).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../stress/23120229_Stress_20261130.ai-draft.jmx   | 69 ++++++++++++++++++++++
+ data/neg_users.csv                                 | 11 ++++
+ plans/23120229_Stress_20261130.jmx                 | 69 ++++++++++++++++++++++
+ 3 files changed, 149 insertions(+)
+commit 79c1072fb884c58ed6482fe8c37cd8bdff2c1529
+Author: datkrb
+Date:   2026-11-30T19:12:28+07:00
+
+    design(stress): lockout handling (AI draft P03a-2)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-draft/stress/P03a-2-lockout.md | 54 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+commit 022c07a9f4cc8c43e9637eff3f57a431cc9f75bc
+Author: datkrb
+Date:   2026-11-30T19:11:47+07:00
+
+    design(stress): load model (AI draft P03a-1)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-draft/stress/P03a-1-model.md | 75 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
+commit 14811ecd3897bf52a7d454698f64310eb248e838
+Author: datkrb
+Date:   2026-11-30T18:29:37+07:00
+
+    docs(ai-log): chat B P02d prompt, checkpoint and EXEC-P02d-001
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/P02d-prompt.txt    |  14 ++++
+ ai-log/execution/chat-b/checkpoint-P02d.md |  59 ++++++++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl   |   1 +
+ ai-log/execution/chat-b/prompt_log.md      | 126 +++++++++++++++++++++++++++++
+ 4 files changed, 200 insertions(+)
+commit 38294e4c768fbc21f0212060406a8322dbf60f93
+Author: datkrb
+Date:   2026-11-30T18:29:07+07:00
+
+    review(load): AI review findings and human-review checklist (P02d)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ evidence/dryrun/p02d-dryrun.md     | 11 ++++++++
+ review/load-ai-findings.md         | 34 +++++++++++++++++++++++++
+ review/load-ai-review-checklist.md | 30 ++++++++++++++++++++++
+ review/load-human-review.md        | 51 ++++++++++++++++++++++++++++++++++++++
+ working-context.md                 |  4 ++-
+ 5 files changed, 129 insertions(+), 1 deletion(-)
+commit fa47735d9cec61801d2c663c44db9c6e21b082cf
+Author: datkrb
+Date:   2026-11-30T18:27:05+07:00
+
+    fix(load): assertion order so failureMessage is kept, add price guard before total (P02d)
+    
+    A passing JSON Assertion yields an empty (non-null) failure message which JMeter's CSV
+    writer takes as the first message, hiding later failures. JSON Assertions now run last.
+    Adds 'A price is integer' on product detail so total cannot silently become 0.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ design/assertions-listeners.md             |  2 +
+ evidence/dryrun/p02d-diff-p02c-to-plan.txt | 61 ++++++++++++++++++++++++++++++
+ plans/23120229_Load_20261130.jmx           |  4 +-
+ 3 files changed, 65 insertions(+), 2 deletions(-)
+commit e3253e589b112cd12aede089ae3cfcfdddfcabcd
+Author: datkrb
+Date:   2026-11-30T18:22:19+07:00
+
+    docs(ai-log): chat B P02c prompt, checkpoint and EXEC-P02c-001
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/P02c-prompt.txt    |  14 +++
+ ai-log/execution/chat-b/checkpoint-P02c.md |  70 +++++++++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl   |   1 +
+ ai-log/execution/chat-b/prompt_log.md      | 137 +++++++++++++++++++++++++++++
+ 4 files changed, 222 insertions(+)
+commit b1dc65e726f91c813513e9d3cc2e40718997ea57
+Author: datkrb
+Date:   2026-11-30T18:21:43+07:00
+
+    docs(load): P02c dry-run evidence and working context
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ evidence/dryrun/p02c-diff-aidraft-to-plan.txt | 41 +++++++++++++++++++++++++++
+ evidence/dryrun/p02c-dryrun.md                | 15 ++++++++++
+ working-context.md                            |  6 +++-
+ 3 files changed, 61 insertions(+), 1 deletion(-)
+commit c425919634a675a9236aba79524e973e200b59a2
+Author: datkrb
+Date:   2026-11-30T18:21:20+07:00
+
+    fix(load): avoid Groovy class resolution failing on Java 24 in Load plan (P02c dry-run)
+    
+    JSR223 assertion no longer uses JsonSlurper; total post-processor no longer uses
+    try/catch(Exception). Both failed with 'Unsupported class file major version 68'
+    (Groovy bundled with JMeter 5.6.3 on Java 24); the post-processor failure killed threads.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ design/assertions-listeners.md   |  3 +++
+ plans/23120229_Load_20261130.jmx | 21 +++++++++++----------
+ 2 files changed, 14 insertions(+), 10 deletions(-)
+commit 0e4dce7146c9b59a3eccf716267963933352f8cb
+Author: datkrb
+Date:   2026-11-30T18:11:16+07:00
+
+    test(load): assemble Load test plan 23120229_Load_20261130 (AI draft P02c)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-draft/load/23120229_Load_20261130.ai-draft.jmx | 13 ++++
+ ai-draft/load/P02c-assertions-listeners.md        | 77 ++++++++++++++++++++
+ design/assertions-listeners.md                    | 85 +++++++++++++++++++++++
+ plans/23120229_Load_20261130.jmx                  | 13 ++++
+ 4 files changed, 188 insertions(+)
+commit 9db3f58d314d74d730865d91d127c77ec438ebc8
+Author: datkrb
+Date:   2026-11-30T18:07:24+07:00
+
+    docs(ai-log): chat B P02b prompt, checkpoint and EXEC-P02b-001
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/P02b-prompt.txt    |  13 +++
+ ai-log/execution/chat-b/checkpoint-P02b.md |  73 ++++++++++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl   |   1 +
+ ai-log/execution/chat-b/prompt_log.md      | 136 +++++++++++++++++++++++++++++
+ 4 files changed, 223 insertions(+)
+commit 689bef0b599bdb32c2295fb369f49c66468bafd4
+Author: datkrb
+Date:   2026-11-30T18:06:48+07:00
+
+    design(load): load parameters from calibration (AI draft P02b)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-draft/load/P02b-parameters.md       |  88 ++++++++++
+ data/users.csv                         | 300 +++++++++++++++++++++++++++++++++
+ design/load-parameters.md              |  96 +++++++++++
+ design/workflow.md                     |   8 +-
+ evidence/calibration/README.md         |   9 +
+ evidence/calibration/reset-log.txt     |   5 +
+ evidence/calibration/stats-window30.md |  26 +++
+ evidence/calibration/steps.md          |   9 +
+ working-context.md                     |   4 +-
+ 9 files changed, 541 insertions(+), 4 deletions(-)
+commit 626bc24376bc884669006d2a65a5c2ea85632403
+Author: datkrb
+Date:   2026-11-30T17:53:13+07:00
+
+    docs(ai-log): chat B P02a prompt, checkpoint and EXEC-P02a-001
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/P02a-prompt.txt    |  17 ++++
+ ai-log/execution/chat-b/checkpoint-P02a.md |  64 ++++++++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl   |   1 +
+ ai-log/execution/chat-b/prompt_log.md      | 135 +++++++++++++++++++++++++++++
+ 4 files changed, 217 insertions(+)
+commit 151cf0c582c487e33405081033a437edaa01201d
+Author: datkrb
+Date:   2026-11-30T17:52:41+07:00
+
+    design(load): workflow and CSV data (AI draft P02a)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-draft/load/P02a-workflow-data.md | 115 ++++++++++++++
+ data/orders.csv                     |  41 +++++
+ data/search_keywords.csv            |  19 +++
+ data/users.csv                      | 301 ++++++++++++++++++++++++++++++++++++
+ design/workflow.md                  | 123 +++++++++++++++
+ working-context.md                  |   6 +-
+ 6 files changed, 603 insertions(+), 2 deletions(-)
+commit dd1db855144b32efd16025e9b9e78a528267b7e5
+Author: datkrb
+Date:   2026-11-30T17:21:01+07:00
+
+    docs(ai-log): chat B P01 prompt, checkpoint and EXEC-P01-001
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/P01-prompt.txt    |  27 ++++++
+ ai-log/execution/chat-b/checkpoint-P01.md |  52 ++++++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl  |   1 +
+ ai-log/execution/chat-b/prompt_log.md     | 131 ++++++++++++++++++++++++++++++
+ 4 files changed, 211 insertions(+)
+commit c2e62cf2764e1b5f8f531bc579de1c9b31a2a0ff
+Author: datkrb
+Date:   2026-11-30T17:20:22+07:00
+
+    feat(skill): add api-performance-testing-jmeter skill
+    
+    Reusable JMeter perf-testing skill: scoping/state, step-by-step AI prompts,
+    review checklist, execution, verified .jtl analysis, p95 regression.
+    Scripts: jtl_stats.py, p95_regression.py, monitor_process.ps1, capture_window.ps1;
+    assets/workflow-template.jmx. Checked on P00 smoke (see _tools/HW05/work/p01-skill-check).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ evidence/hardware/spec.md                          |   2 +-
+ evidence/setup/p00-jmeter-smoke.md                 |   2 +-
+ skills/api-performance-testing-jmeter/SKILL.md     |  98 ++++++++++++
+ .../assets/workflow-template.jmx                   | 171 +++++++++++++++++++++
+ .../references/analysis-and-regression.md          |  64 ++++++++
+ .../references/execution.md                        |  45 ++++++
+ .../references/prompt-templates.md                 |  81 ++++++++++
+ .../references/review-checklist.md                 |  42 +++++
+ .../references/scoping-and-state.md                |  64 ++++++++
+ .../scripts/capture_window.ps1                     |  24 +++
+ .../scripts/jtl_stats.py                           | 129 ++++++++++++++++
+ .../scripts/monitor_process.ps1                    |  68 ++++++++
+ .../scripts/p95_regression.py                      | 101 ++++++++++++
+ submission-manifest.md                             |   5 +-
+ working-context.md                                 |  18 ++-
+ 15 files changed, 906 insertions(+), 8 deletions(-)
+commit 3c639599be5cac9c28de711b7be2675818e65c42
+Author: datkrb
+Date:   2026-11-30T17:11:38+07:00
+
+    docs(hw05): add assignment PDF and coordinator docs (chat A)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ 2026.HW05.Performance Testing_En (1).pdf | Bin 0 -> 492695 bytes
+ docs/assignment-analysis.md              |  79 +++++++++++++++++++++++++++++++
+ docs/prompt-plan.md                      |  18 +++++++
+ docs/prompts/P00-INTAKE-SETUP.md         |  34 +++++++++++++
+ docs/prompts/P01-SKILL.md                |  27 +++++++++++
+ 5 files changed, 158 insertions(+)
+commit f47f641316dd2f0b059440dc6bd485bd1b3f35b6
+Author: datkrb
+Date:   2026-11-30T17:09:58+07:00
+
+    docs(ai-log): chat B P00 prompt, checkpoint and EXEC-P00-001
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-log/execution/chat-b/P00-prompt.txt    |  40 +++++++
+ ai-log/execution/chat-b/checkpoint-P00.md |  59 +++++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl  |   1 +
+ ai-log/execution/chat-b/prompt_log.md     | 170 ++++++++++++++++++++++++++++++
+ 4 files changed, 270 insertions(+)
+commit 8d59146366fa33679b82f6d10262f7edd93cd959
+Author: datkrb
+Date:   2026-11-30T17:09:21+07:00
+
+    test(smoke): jmeter infra smoke 1 VU baseline, lockout findings, working context
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ evidence/setup/p00-jmeter-smoke.md | 43 +++++++++++++++++++++++
+ submission-manifest.md             | 15 ++++++--
+ working-context.md                 | 70 ++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 126 insertions(+), 2 deletions(-)
+commit b2981c85e85f5a8c274f9bdd754956d69796d9af
+Author: datkrb
+Date:   2026-11-30T17:09:20+07:00
+
+    chore(hw05): record JMeter 5.6.3 install in hardware spec
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ evidence/hardware/spec.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+commit 5512a5eb9087a52bc5ef4c43d9110a361313b0c0
+Author: datkrb
+Date:   2026-11-30T16:23:15+07:00
+
+    chore(hw05): hardware report (spec table, dxdiag text + screenshot)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ evidence/hardware/dxdiag-system.png |  Bin 0 -> 48244 bytes
+ evidence/hardware/dxdiag.txt        | 1418 +++++++++++++++++++++++++++++++++++
+ evidence/hardware/spec.md           |   29 +
+ 3 files changed, 1447 insertions(+)
+commit d95ca80fcdda55d93b2df3cd797f0b33bcd9c7bd
+Author: datkrb
+Date:   2026-11-30T16:21:28+07:00
+
+    chore(hw05): init repo, submission manifest and slide notes
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .gitignore             | 29 +++++++++++++++++++
+ docs/slide-notes.md    | 78 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ submission-manifest.md | 70 ++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 177 insertions(+)
