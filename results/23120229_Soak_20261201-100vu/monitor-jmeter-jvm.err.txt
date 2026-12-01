@@ -1,0 +1,3 @@
+note: 2 matches (7140, 4820); chose leaf child PID 4820 (parent 7140)
+monitoring pid 4820 (java) every 1 s -> D:\KI7\testing\HW05\results\23120229_Soak_20261201-100vu\monitor-jmeter-jvm.csv
+stopped: process exited; samples=890
