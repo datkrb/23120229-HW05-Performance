@@ -65,7 +65,6 @@ Lý do dẫn slide theo số trang vật lý (`docs/slide-notes.md`) và mã l�
 Mẫu AI-02 yêu cầu dán nguyên văn prompt và output. Vì độ dài, nguyên văn nằm trong tệp được dẫn (và trong JSONL), không chép lại vào bảng.
 
 <!-- audit-table-start -->
-<!-- chưa có verdict: EXEC-P09-001 -->
 | ID (EXEC-…) | Artifact | Công cụ | Giờ (2026, +07:00) | (1) Prompt nguyên văn + sha | (2) Output + sha | (3) Verdict | (4) Lý do (nguồn) | (5) Bản sửa |
 |---|---|---|---|---|---|---|---|---|
 | P00-001 | Cài JMeter, probe contract, đo lockout, smoke 1 VU, hardware report | chat B | 11-30 16:14 | `P00-prompt.txt` `dd25a6b1b9e8` | `checkpoint-P00.md` `0affdc7e9619` | **INCOMPLETE** | Probe và đo lockout đúng (khóa sau 2 lần, ~180 s), xác nhận lại ở Stress. Nhưng lần chụp màn hình đầu dùng chụp toàn màn hình và dính nội dung riêng tư → đã xóa (vi phạm nguyên tắc riêng tư, mẫu AI-05 §2) | Chụp theo cửa sổ (`capture_window.ps1`, PrintWindow); ảnh lỗi đã xóa |
@@ -89,18 +88,22 @@ Mẫu AI-02 yêu cầu dán nguyên văn prompt và output. Vì độ dài, nguy
 | P06-003 | Đối chiếu Task 2 + checklist SV | chat B | 12-01 12:47 | `P06-prompt.txt` `aca51e3558ce` | `checkpoint-P06.md` `d01630867014` | **INCOMPLETE** | Giá trị đúng tái lập được (`analysis/t2-verify/`). Ghi K4 là tiêu chí "đã duyệt" (K-F4) | Đính chính ở P08 |
 | P07-001 | Mô hình CPT + demo + flow chart | chat B | 12-01 13:13 | `P07-prompt.txt` `c4ddd3455e61` | `checkpoint-P07.md` `bde01361127f` | **INCOMPLETE** | Bản AI đầu sai H1–H7 (gating 15/16 RUN, sàn 5 ms bằng nhiễu…), bản cuối sửa theo demo trên dữ liệu thật (AIF tr.23–24). Mermaid chưa kiểm bằng renderer | `design/continuous-perf-testing.md` |
 | P08-001 | Tài liệu nộp (report, audit, critique nháp, README, bug report, kịch bản video, handoff) | chat B | 12-01 13:40 | `P08-prompt.txt` `aef8460c51ad` | `checkpoint-P08.md` `f5e6a1ae5017` | **INCOMPLETE** | Số liệu lấy nguyên từ summary; tự phát hiện và đính chính K-F4 (K4 "đã duyệt") và summary soak cũ; phát hiện H8 (tên SV khác trong evidence). Còn mục chờ sinh viên điền; critique chỉ là bản nháp (đề §10 yêu cầu SV viết) | Đính chính ở các tệp nguồn; H8 xử lý ở P09 (viết lại lịch sử) |
+| P09-001 | Viết lại lịch sử (H8), PDF, ZIP xem trước | chat B | 12-01 14:36 | `P09-prompt.txt` `20b67ed9520b` | `checkpoint-P09.md` `2741f0f2bb37` | **VALID** | Kiểm (a)–(e) đạt: 0 blob còn tên, 88/88 commit giữ metadata, LFS fsck OK; PDF 0 tràn lề; ZIP ≤ 20 MB, QA sạch. Lỗi heredoc/regex nhỏ được bắt trước khi commit | — |
+| P10-001 | Điền link repo public, chụp trang repo | chat B | 12-01 15:05 | `P10-prompt.txt` `0aedf45d3b61` | `checkpoint-P10.md` `533a60666706` | **VALID** | HTTP 200, nhãn Public; 2 `.jtl` soak "Stored with Git LFS" | — |
+| P11-001 | Không video (SV quyết định), critique AI soạn, đề xuất review | chat B | 12-01 15:30 | `P11-prompt.txt` `dd3930f9a1e2` | `checkpoint-P11.md` `6733fa50269e` | **INCOMPLETE** | Phiên bị gián đoạn do hết hạn mức ở cuối P11 (checkpoint viết bù); danh sách markdown trong PDF bị dồn dòng (sửa `blank_before_lists`) | Hoàn tất ở đầu P12 (commit 24810db) |
+| P12-001 | Áp xác nhận của SV, bản nộp cuối | chat B | 12-02 08:15 | `P12-prompt.txt` `ef0d7c00abd4` | `checkpoint-P12.md` `2e181a26c053` | **VALID** | Nhãn chờ 13 → 0; điền theo nguyên văn xác nhận của SV (không chữ ký giả); script lần 1 dừng giữa chừng do định dạng bảng, chạy tiếp phần còn lại | — |
 <!-- audit-table-end -->
 
-Bảng tái tạo ở P09, đã có hàng EXEC-P08. Hàng EXEC-P09 (viết lại lịch sử, PDF, ZIP) được thêm khi tái tạo bảng lần sau (bản nộp cuối).
+Bảng tái tạo ở P12 (bản nộp cuối): đủ 25 tương tác EXEC-P00 → EXEC-P12.
 
 ## Tổng kết độ chính xác AI (mẫu AI-02 §4)
 
 | Chỉ số | Số lượng | Tỉ lệ |
 |---|---|---|
-| Tổng tương tác AI đã audit (chat B + subagent) | 21 | 100% |
-| VALID (đúng, dùng nguyên) | 5 | 24% |
+| Tổng tương tác AI đã audit (chat B + subagent) | 25 | 100% |
+| VALID (đúng, dùng nguyên) | 8 | 32% |
 | INVALID (sai, loại bỏ) | 0 | 0% |
-| INCOMPLETE (chấp nhận sau khi sửa) | 16 | 76% |
+| INCOMPLETE (chấp nhận sau khi sửa) | 17 | 68% |
 
 - Không tương tác nào bị loại hẳn. Phần lớn là INCOMPLETE vì bản AI đầu phải sửa sau khi chạy thật hoặc sau khi kiểm bằng dữ liệu.
 - Danh sách lỗi cụ thể: `report.md` §4.

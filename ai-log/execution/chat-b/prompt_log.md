@@ -2917,3 +2917,135 @@ Checkpoint: số từ critique, số `[CHỜ SV]` trước/sau + danh sách còn
 
 ```
 
+
+## EXEC-P12-001
+
+```text
+{
+  "id": "EXEC-P12-001",
+  "chat_alias": "chat-b",
+  "thread_id": "same session as EXEC-P00-001 (id not exposed to B)",
+  "redactions": [],
+  "tool": "Claude Code desktop app (Code tab), execution chat B",
+  "model": "claude-opus-5-5 (Opus 5.5, per system environment)",
+  "occurred_at": "2026-12-02T08:15:00+07:00",
+  "timestamp_source": "observed",
+  "chat_role": "execution B (P12)",
+  "prompt_origin": "Composed by the coordinator AI (chat A, session local_187df611-...) and sent via SendMessage.",
+  "source": "Prompt: P12-prompt.txt (verbatim). Output: checkpoint-P12.md (verbatim checkpoint).",
+  "capture_status": "partial",
+  "missing": [
+    "Student confirmation is relayed by chat A (verbatim quote kept in the prompt); chat B did not receive it directly.",
+    "occurred_at approximated from the first tool calls of the turn.",
+    "Full tool call/result transcript not exported."
+  ],
+  "artifact_paths": [
+    "HW05/report.md",
+    "HW05/README.md",
+    "HW05/ai-audit.md",
+    "HW05/ai-critique.md",
+    "HW05/review/soak-human-review.md",
+    "HW05/review/t2-human-review.md",
+    "HW05/review/t3-human-review.md",
+    "HW05/docs/pending-student.md",
+    "HW05-submission/ (outside repo)"
+  ],
+  "recorded_at": "2026-12-02T08:25:05+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Vai trò: Chat thực hiện. Tiếp tục HW05 (P12). Phiên của bạn đã chạm giới hạn sử dụng ở cuối P11. Trạng thái A thấy: commit `167ebec` (P11: không video, critique AI soạn 281 từ, đề xuất review, `docs/pending-student.md` 13 mục) **chưa push**; còn thay đổi chưa commit: `README.md`, `ai-audit.md`, `pdf/*.pdf`, `ai-log/execution/chat-b/P11-prompt.txt` (untracked), và `docs/prompt-plan.md`, `docs/prompts/P11…` của A. Trước khi làm: kiểm các thay đổi dở đó, hoàn tất phần P11 còn thiếu (AI log `EXEC-P11-…` — ghi rõ gián đoạn do hết hạn mức, phần nào đã làm/chưa), commit.
+
+**Sinh viên xác nhận (chat A, 2026-12-02), nguyên văn:** "ok tôi đọc qua hết rồi ổn đó xóa chữ chờ SV đi". Trả lời thêm qua câu hỏi của A:
+- Điểm tự đánh giá tổng **090**, chia: Load **27**, Stress **18**, Spike **18**, Task 2 **10**, Task 3 **10**, Agent Skill **7**.
+- K7: dùng **ngưỡng tuyệt đối 50 ms** — "~273 req/s (100 VU) giữ p95 ≤ 32 ms suốt 15 phút, 0 lỗi"; nói rõ theo tiêu chí tương đối 1,5× (K4) thì chưa đạt.
+- Ảnh tool + Task Manager cùng khung cho Load/Stress/Spike: **không chụp** (chỉ có ảnh soak 100 VU do SV chụp; Load/Stress/Spike có CSV monitor).
+- Họ tên/lớp: "ghi như các HW trước" — HW04 chỉ ghi **MSSV 23120229** (không họ tên, không lớp). Làm giống vậy.
+
+Bước này (P12):
+1. Thay mọi `[CHỜ SV…]` và `[AI đề xuất — chờ SV xác nhận]` trong tài liệu nộp theo xác nhận trên, theo cách HW04 đã làm (`HW04/ai-audit.md` dòng 71: ghi "sinh viên 23120229 xác nhận qua chat ngày … (nguyên văn …)"):
+   - Checklist `review/soak-human-review.md` K1–K4, K7; `review/t2-human-review.md`; `review/t3-human-review.md`: cột Quyết định SV = "Chấp nhận" (K7 = "Chọn ngưỡng tuyệt đối 50 ms"), ghi chú "SV xác nhận qua chat A 2026-12-02: «ok tôi đọc qua hết rồi ổn đó…»". Mục E (lỗi SV tự phát hiện thêm): "Không có".
+   - Nội dung gắn nhãn AI đề xuất: bỏ nhãn chờ, thêm (một lần ở đầu mỗi tài liệu hoặc ở mục khai báo) câu "Nội dung do AI soạn; sinh viên 23120229 đã đọc và xác nhận qua chat ngày 2026-12-02" — không xóa thông tin rằng AI soạn.
+   - Report §8 kết luận endurance threshold theo K7 đã chọn; §ảnh: ghi "không chụp ảnh cùng khung cho Load/Stress/Spike — SV quyết định; thay bằng CSV monitor + ảnh soak".
+   - `README.md` self-assessment: điền cột Self-Assessed 27/18/18/10/10/7, tổng 90 (ghi "do sinh viên chọn 2026-12-02"); giữ bảng gợi ý AI (79) để minh bạch.
+   - `ai-audit.md`: thông tin SV = "MSSV 23120229" như HW04; xác nhận báo cáo/cam đoan: ghi xác nhận qua chat ngày 2026-12-02 (nguyên văn), **không** tạo chữ ký giả — ô Chữ ký ghi "Xác nhận qua chat 2026-12-02 (không có chữ ký tay)"; ngày ký AI-03 = 2026-12-02; checklist AI-05: chỉ tick mục có căn cứ trong bằng chứng, các mục "(SV tự tick)" ghi "SV xác nhận chung qua chat 2026-12-02" thay vì tự tick từng ô nếu không có căn cứ riêng.
+   - `ai-critique.md`: bỏ nhãn chờ; dòng đầu ghi "Soạn bởi AI theo yêu cầu sinh viên; sinh viên 23120229 đã đọc và xác nhận qua chat 2026-12-02".
+   - `submission-manifest.md`, `user-handoff.md`, `working-context.md`, `docs/pending-student.md` (chạy lại `list_pending.py` → kỳ vọng 0), `review/soak-ai-findings.md`, `docs/commit-hash-map.md`: cập nhật/khử nhãn chờ cho khớp; trong tệp lịch sử (prompt-plan, AI log nguyên văn, ai-draft, docs/prompts) **không sửa**.
+2. Quét lại: `grep "CHỜ SV"` trong tài liệu nộp = 0 (ngoài tệp lịch sử/nguyên văn).
+3. Render lại PDF + QA; tái tạo `git-log.txt`; tạo **bản nộp thật**: `python _tools/HW05/package_submission.py --grade 090 --final` → `HW05-submission/` (hoặc đúng thư mục script quy định theo HW04); kiểm QA gói (số tệp, ≤ 20 MB/tệp, `.jtl` nội dung thật, quét bí mật/tên người khác), SHA256.
+4. Commit theo lượt; **không push** — báo commit để chat A push.
+AI log: ID `EXEC-P12-…`; prompt do AI điều phối (chat A) soạn và gửi bằng SendMessage; ghi nguyên văn xác nhận của SV như trên (nguồn: chat A).
+Checkpoint: số `[CHỜ SV]` trước/sau, tệp sửa, đường dẫn ZIP nộp + kích thước + SHA256, QA gói, commit cần push. Dừng sau P12.
+
+```
+
+
+### AI output (verbatim)
+
+```text
+## Checkpoint P12 — áp xác nhận của sinh viên, bản nộp cuối
+
+### Hoàn tất P11 sau gián đoạn
+
+Commit `24810db`:
+- `checkpoint-P11.md` và EXEC-P11-001 ghi rõ phiên chạm giới hạn sử dụng ở cuối P11, cùng phần đã làm và chưa làm.
+- Commit các thay đổi dở: `README.md`, `ai-audit.md`, 5 PDF render lại sau khi sửa lỗi danh sách gạch đầu dòng.
+
+### Xác nhận của sinh viên
+
+Nguồn: chat A, 2026-12-02. Nguyên văn: «ok tôi đọc qua hết rồi ổn đó xóa chữ chờ SV đi».
+
+| Hạng mục | Lựa chọn của sinh viên |
+|---|---|
+| Điểm tự đánh giá | 27 / 18 / 18 / 10 / 10 / 7, tổng **090** |
+| K7 | Ngưỡng tuyệt đối 50 ms |
+| Ảnh cùng khung Load/Stress/Spike | Không chụp |
+| Họ tên / lớp | Chỉ ghi MSSV 23120229, như HW04 |
+
+### Nhãn chờ: 13 `[CHỜ SV]` (+ 9 nhãn `[AI đề xuất — chờ SV xác nhận]`) → **0**
+
+Quét bằng `_tools/HW05/list_pending.py`; `docs/pending-student.md` ghi "Tổng: 0 mục". Các chỗ còn khớp chữ "chờ SV" đều nằm trong câu trích nguyên văn của sinh viên, hoặc trong tệp lịch sử/nguyên văn (AI log, `ai-draft/`, `docs/prompts/`, `docs/prompt-plan.md`, message commit trong `docs/commit-hash-map.md`). Các tệp đó không sửa.
+
+### Tệp sửa
+
+Script `_tools/HW05/work/p12_confirm.py` dừng giữa chừng ở checklist t2 vì bộ điền bảng đổi khoảng trắng; phần còn lại chạy bằng `p12_confirm_cont.py`. Commit `e124e13`.
+
+- `report.md`:
+  - Bảng đầu: MSSV, trạng thái review "đã duyệt toàn bộ" kèm nguyên văn xác nhận.
+  - §3: dòng P05/P06/P07.
+  - §8: kết luận endurance theo K7 — **≈ 273 req/s (100 VU) giữ p95 ≤ 32 ms suốt 15 phút, 0 lỗi**; theo K4 1.5× chưa đạt.
+  - §9: tiêu chí soak đã chọn.
+  - §11: không chụp ảnh cùng khung, thay bằng CSV monitor + ảnh soak.
+  - §12, §13, §15: kết luận soak, critique đã xác nhận, Mandatory Disclosure.
+- `README.md`: cột Self-Assessed 27/18/18/10/10/7, tổng **90**, ghi "do sinh viên chọn ngày 2026-12-02"; giữ bảng gợi ý AI (79); endurance theo K7.
+- `ai-audit.md`:
+  - Thông tin SV: "MSSV 23120229" (như HW trước); Human review **confirmed** kèm nguyên văn.
+  - Mandatory Disclosure: xác nhận qua chat, không có chữ ký tay.
+  - AI-03: ngày 2026-12-02.
+  - AI-05: các mục "SV xác nhận chung qua chat 2026-12-02", **không** tick thay.
+  - Bảng Chữ ký: "Xác nhận qua chat 2026-12-02 (không có chữ ký tay)".
+  - Bảng audit tái tạo, có thêm EXEC-P09…P12.
+- `ai-critique.md`: dòng đầu ghi "Soạn bởi AI theo yêu cầu sinh viên; sinh viên 23120229 đã đọc và xác nhận qua chat 2026-12-02".
+- Checklist `review/soak-human-review.md`:
+  - K1–K4: Chấp nhận; K7: "Chọn ngưỡng tuyệt đối 50 ms".
+  - Mục ký: MSSV / 2026-12-02 (xác nhận qua chat).
+- Checklist `review/t2-human-review.md`: mọi hàng "Có (chấp nhận)"; mục E "Không có"; mục F: chọn ngưỡng tuyệt đối, O1 là đề xuất chính.
+- Checklist `review/t3-human-review.md`: mọi hàng chấp nhận; mục D "Không có bổ sung"; mục E: không cài mermaid-cli, không chạy thêm L1 (chấp nhận hiện trạng).
+- `review/soak-ai-findings.md`, `user-handoff.md` (đã xong toàn bộ), `submission-manifest.md` (R09, R13, R16–R19, R21–R23, R25, R27–R30), `docs/pending-student.md`.
+
+### PDF, git-log, gói nộp
+
+- Render lại 5 PDF, QA không tràn lề.
+- `git-log.txt` tái tạo.
+- **Bản nộp:** `python _tools/HW05/package_submission.py --grade 90 --final` → `D:/KI7/testing/HW05-submission/23120229_HW05_AI_Performance_090.zip`.
+  - Kích thước, SHA256 và QA ghi trong `HW05-submission/package-qa.json` và `SHA256SUMS.txt`, và được báo lại trong tin nhắn cuối P12.
+  - Chạy thử trước ở chế độ xem trước (điểm 090): 18.27 MB, 980 tệp, 1 tệp upload; 0 link hỏng, 0 bí mật, 0 email cá nhân, 0 tên sinh viên khác, 0 con trỏ LFS, 0 nhãn chờ.
+
+**Log:** EXEC-P12-001. Không push.
+
+```
+
