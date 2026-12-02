@@ -23,7 +23,7 @@
 - soạn body issue và đăng issue (lệnh đăng do chat A chạy sau khi sinh viên đồng ý);
 - phân tích `.jtl` và đề xuất ngưỡng/tối ưu (Task 2, subagent);
 - đề xuất mô hình continuous performance testing (Task 3);
-- soạn báo cáo, README, bug report, kịch bản video và bản nháp AI Critique.
+- soạn báo cáo, README, bug report, kịch bản video (lưu trữ, không dùng) và AI Critique (theo yêu cầu "AI soạn, em duyệt" của sinh viên).
 
 | Công cụ | Vai trò | Model |
 |---|---|---|

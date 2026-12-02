@@ -1,6 +1,6 @@
 # HW05 — Performance Testing (AI-first) — 23120229
 
-Báo cáo chính: `report.md` (PDF ở bước sau). AI Audit: `ai-audit.md`. AI Critique: `ai-critique.md` — **bản nháp AI, sinh viên phải viết lại**. Bug report: `bug-report.md`. Git log: `git-log.txt`. Danh mục yêu cầu nộp: `submission-manifest.md`.
+Báo cáo chính: `report.md` (PDF: `pdf/`). AI Audit: `ai-audit.md`. AI Critique: `ai-critique.md` — **AI soạn theo yêu cầu sinh viên ("AI soạn, em duyệt"), chờ SV xác nhận**. Việc còn chờ sinh viên: `docs/pending-student.md`. Bug report: `bug-report.md`. Git log: `git-log.txt`. Danh mục yêu cầu nộp: `submission-manifest.md`.
 
 ## Self-assessment (đề §15)
 

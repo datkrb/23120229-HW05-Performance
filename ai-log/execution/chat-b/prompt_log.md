@@ -2827,3 +2827,93 @@ Checkpoint: tệp sửa, số `[CHỜ SV]` còn lại, ảnh repo, commit cần 
 
 ```
 
+
+## EXEC-P11-001
+
+```text
+{
+  "id": "EXEC-P11-001",
+  "chat_alias": "chat-b",
+  "thread_id": "same session as EXEC-P00-001 (id not exposed to B)",
+  "redactions": [],
+  "tool": "Claude Code desktop app (Code tab), execution chat B",
+  "model": "claude-opus-5-5 (Opus 5.5, per system environment)",
+  "occurred_at": "2026-12-01T15:30:00+07:00",
+  "timestamp_source": "observed",
+  "chat_role": "execution B (P11)",
+  "prompt_origin": "Composed by the coordinator AI (chat A, session local_187df611-...) and sent via SendMessage.",
+  "source": "Prompt: P11-prompt.txt (verbatim). Output: checkpoint-P11.md (verbatim checkpoint).",
+  "capture_status": "partial",
+  "missing": [
+    "Session hit the usage limit at the end of P11; checkpoint and this record were written at the start of P12 (2026-12-02).",
+    "occurred_at approximated from the first tool calls of the turn.",
+    "Full tool call/result transcript not exported."
+  ],
+  "artifact_paths": [
+    "HW05/ai-critique.md",
+    "HW05/report.md",
+    "HW05/README.md",
+    "HW05/ai-audit.md",
+    "HW05/docs/pending-student.md",
+    "HW05/demo/",
+    "_tools/HW05/list_pending.py",
+    "_tools/HW05/render_pdfs.py"
+  ],
+  "recorded_at": "2026-12-02T08:20:10+07:00"
+}
+```
+
+
+### Prompt (verbatim)
+
+```text
+Vai trò: Chat thực hiện. Tiếp tục HW05 (P11). A đã đối soát P10: **chấp nhận**; A đã push tới `fea4b2a` (repo public https://github.com/datkrb/23120229-HW05-Performance).
+
+**Quyết định của sinh viên (chat A, 2026-12-01):**
+- **Không làm video** (cả video demo kịch bản §6 T1/§11 và video demo skill §7). Chat A đã nói rõ với SV: dùng lại video/link HW04 là không được (bằng chứng giả), và thiếu video có rủi ro "thiếu tài liệu bắt buộc" (§17) + mất điểm skill demo. SV vẫn chọn không làm.
+- **Critique và các mục `[CHỜ SV]`: "AI soạn, em duyệt"** — AI hoàn thiện nội dung và điền **đề xuất**, SV xác nhận sau. AI **không** ký thay, **không** tự quyết điểm tự đánh giá, **không** điền thay cột quyết định review của SV.
+
+Bước này:
+1. **Video**: ở `README.md`, `report.md`, `submission-manifest.md`, `user-handoff.md`, `ai-audit.md`: ghi trung thực "Không nộp video — sinh viên quyết định 2026-12-01", nêu hệ quả (yêu cầu §6 T1 video/§11 chưa đáp ứng; skill demo video §7 chưa có) — không ghi link giả, không xóa yêu cầu khỏi manifest (trạng thái "không nộp — SV quyết định"). Bỏ/đánh dấu lưu trữ kịch bản video trong `demo/` (giữ tệp, ghi chú "không dùng").
+2. **Critique** `ai-critique.md`: hoàn thiện 200–300 từ dựa trên lỗi AI **có thật** (findings P02–P10, gồm autolink #44, Groovy/Java 24, gating 15/16, misinterpretation T2, H8 tên trong evidence), trả lời đủ 3 câu §10; đếm từ bằng script. Ghi đầu tệp: "Soạn bởi AI (Claude Code, chat thực hiện) theo yêu cầu sinh viên; sinh viên duyệt và chịu trách nhiệm — [CHỜ SV xác nhận]". Khai báo tương ứng trong ai-audit/disclosure.
+3. **Các `[CHỜ SV]` còn lại**: với mỗi mục, phân loại và xử lý:
+   - Nội dung AI có thể soạn (mô tả, tóm tắt, kết luận dựa trên dữ liệu): điền nội dung, kèm nhãn `[AI đề xuất — chờ SV xác nhận]`.
+   - Quyết định review (K1–K4, K7, t2, t3): **không** điền cột "Quyết định SV"; thêm cột/ghi chú "Đề xuất AI" nếu chưa có, để SV chỉ cần ghi Chấp nhận/Sửa. Báo cáo dùng cách diễn đạt trung tính cho tới khi SV chọn (vd K7 trình bày cả hai cách đọc).
+   - Chữ ký, ngày ký, cam đoan, điểm tự đánh giá: để trống, giữ `[CHỜ SV]`. Với self-assessment, thêm một bảng **gợi ý** của AI theo rubric §15 với lý do (tính đến việc không có video và ảnh "cùng khung" mới chỉ có ở soak), ghi rõ là gợi ý, cột Self-Assessed vẫn trống.
+   - Tạo `docs/pending-student.md` liệt kê mọi `[CHỜ SV]` còn lại (tệp:dòng, việc cần làm) — mục tiêu ≤ 15 mục, đều là việc thật sự của SV.
+4. Render lại PDF, QA bố cục; tái tạo `git-log.txt`; chạy ZIP xem trước `--grade 000` vào `_tools/HW05/work/p09-preview/` (không tạo bản nộp).
+5. Commit; **không push** — báo để chat A push.
+AI log: ID `EXEC-P11-…`; prompt do AI điều phối (chat A) soạn và gửi bằng SendMessage.
+Checkpoint: số từ critique, số `[CHỜ SV]` trước/sau + danh sách còn lại, bảng gợi ý điểm, tệp sửa, ZIP xem trước (kích thước), commit cần push. Dừng sau P11.
+
+```
+
+
+### AI output (verbatim)
+
+```text
+## Checkpoint P11 — không video, critique do AI soạn, đề xuất review (viết bù ở đầu P12)
+
+**Gián đoạn:** phiên chat B chạm giới hạn sử dụng ở cuối P11 (2026-12-01). Tại thời điểm đó:
+
+**Đã làm và đã commit** (`167ebec`):
+- Ghi "Không nộp video — sinh viên quyết định 2026-12-01" kèm hệ quả §6 T1/§11/§7/§17 vào `report.md` §11, `README.md`, `submission-manifest.md` (R14, R20), `user-handoff.md`, `ai-audit.md`.
+- `demo/*.md` gắn nhãn lưu trữ, không dùng.
+- `ai-critique.md`: 281 từ (đếm bằng `_tools/HW04/count_words.py`), trả lời 3 câu §10 bằng lỗi có thật: Groovy/Java 24, chốt số trước khi đo, gating 15/16, misinterpretation Task 2, K4 "đã duyệt", autolink #44, H8. Phần thân được chép vào `report.md` §13.
+- `report.md` §15 thêm Mandatory Disclosure (đề xuất AI).
+- Các mục AI soạn được: điền, gắn nhãn `[AI đề xuất — chờ SV xác nhận]`.
+- Checklist `soak/t2/t3-human-review.md`: thêm ghi chú "cột đề xuất là của AI"; **không** điền cột quyết định.
+- `README.md`: bảng gợi ý điểm của AI (79/100, có lý do); cột Self-Assessed để trống.
+- `docs/pending-student.md` (`_tools/HW05/list_pending.py`): **13** mục (trước: 43).
+
+**Đã làm nhưng chưa commit** (commit ở đầu P12):
+- `render_pdfs.py` thêm `blank_before_lists`. `python-markdown` cần dòng trống trước danh sách, nên danh sách trong critique và README bị dồn thành một đoạn.
+- Sửa dòng đầu `README.md` và một dòng khai báo trong `ai-audit.md`.
+- Render lại 5 PDF: report 13 trang, audit 7, critique 1, bug-report 7, README 3; 0 tràn lề, 0 link hỏng.
+
+**Chưa làm** (gộp vào P12, vì P12 thay toàn bộ trạng thái chờ): tái tạo `git-log.txt`, ZIP xem trước, AI log EXEC-P11.
+
+**Log:** EXEC-P11-001 (ghi ở đầu P12).
+
+```
+
