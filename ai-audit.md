@@ -2,14 +2,12 @@
 
 | Mục | Giá trị |
 |---|---|
-| Họ tên sinh viên (in hoa) | [CHỜ SV: họ tên] |
-| MSSV | 23120229 |
-| Lớp / Khoá | [CHỜ SV: lớp] |
+| Sinh viên | MSSV 23120229 (ghi như các HW trước) |
 | Mã bài tập | HW05 — Performance Testing |
 | Ngày làm bài | 2026-11-30 → 2026-12-01 (Asia/Saigon, +07:00) |
 | Công cụ AI đã dùng | [x] Có  [ ] Không — Claude Code (desktop app, model `claude-opus-5-5`) |
-| Người lập bản này | AI (Claude Code, chat B), bước P08. Sinh viên rà soát, sửa và ký |
-| Human review của sinh viên | Đã duyệt checklist Load/Stress/Spike và soak K5/K6. Chưa duyệt: soak K1–K4, K7, Task 2, Task 3 (đề xuất AI có sẵn trong checklist). Sinh viên chọn "AI soạn, em duyệt" cho critique và các mục còn trống, và quyết định không làm video (2026-12-01). [CHỜ SV: duyệt các mục còn lại và xác nhận báo cáo này] |
+| Người lập bản này | AI (Claude Code, chat B), bước P08–P12. Sinh viên rà soát và xác nhận qua chat 2026-12-02 |
+| Human review của sinh viên | **confirmed** — đã duyệt checklist Load/Stress/Spike (commit `3c5aa05`), soak K5/K6 (2026-12-01); soak K1–K4, K7, Task 2, Task 3, critique và toàn bộ tài liệu: sinh viên 23120229 đã đọc và xác nhận qua chat ngày 2026-12-02 (nguồn: chat A; nguyên văn: «ok tôi đọc qua hết rồi ổn đó xóa chữ chờ SV đi»). Sinh viên chọn "AI soạn, em duyệt" và không nộp video (2026-12-01) |
 
 ## Khai báo
 
@@ -109,17 +107,17 @@ Bảng tái tạo ở P09, đã có hàng EXEC-P08. Hàng EXEC-P09 (viết lại
 
 ## Kết luận — khi nào nên / không nên dùng AI (mẫu AI-02 §5, bản nháp 80–150 chữ)
 
-> [AI đề xuất — chờ SV xác nhận] Sinh viên chọn "AI soạn, em duyệt".
+> Nội dung do AI soạn theo yêu cầu "AI soạn, em duyệt"; sinh viên 23120229 đã đọc và xác nhận qua chat ngày 2026-12-02 (nguồn: chat A; nguyên văn: «ok tôi đọc qua hết rồi ổn đó xóa chữ chờ SV đi»).
 
 AI làm tốt phần việc lặp lại và có thể kiểm bằng máy: dựng plan JMeter, viết script tính percentile từ raw `.jtl`, đối chiếu số liệu, mô phỏng pipeline. AI sai ở những chỗ cần trải nghiệm thật với môi trường: Groovy trên Java 24, pipe làm treo PowerShell, GitHub autolink `#n`. AI cũng hay chốt con số trước khi đo (pool user, mức soak, ngưỡng CPT) và đôi khi diễn giải chỉ số vượt dữ liệu (hàng đợi "không giới hạn" trong closed model). Khuyến nghị: dùng AI để soạn và tính, nhưng mọi con số phải được tái lập từ dữ liệu thô, mọi plan phải chạy thử, và mọi thứ đăng công khai phải qua kiểm tự động.
 
 ## Mandatory Disclosure (mẫu AI-02 §6 — điền nguyên văn)
 
-[AI đề xuất — chờ SV xác nhận]
+Nội dung do AI soạn; sinh viên 23120229 đã đọc và xác nhận qua chat ngày 2026-12-02 (nguồn: chat A; nguyên văn: «ok tôi đọc qua hết rồi ổn đó xóa chữ chờ SV đi»).
 
-> "Test plan JMeter, dữ liệu CSV, script phân tích, báo cáo, AI Audit và AI Critique này được sinh phiên bản đầu bởi Claude Code (claude-opus-5-5); tôi đã rà soát và quyết định các mục trong checklist human review (Load, Stress, Spike, soak K5–K6), quyết định đăng 3 issue, viết lại lịch sử git và không nộp video; tôi tự khởi chạy run soak 100 VU. AI Audit Report chi tiết đính kèm ở Phụ lục A. Tôi cam đoan không dùng AI để sinh bất kỳ artifact nào thuộc danh mục bị cấm."
+> "Test plan JMeter, dữ liệu CSV, script phân tích, báo cáo, AI Audit và AI Critique này được sinh phiên bản đầu bởi Claude Code (claude-opus-5-5); tôi đã rà soát và quyết định các mục trong checklist human review (Load, Stress, Spike, soak K1–K7, Task 2, Task 3), quyết định đăng 3 issue, viết lại lịch sử git và không nộp video; tôi tự khởi chạy run soak 100 VU. AI Audit Report chi tiết đính kèm ở Phụ lục A. Tôi cam đoan không dùng AI để sinh bất kỳ artifact nào thuộc danh mục bị cấm."
 
-[CHỜ SV: xác nhận hoặc sửa đoạn cam đoan trên, rồi ký ở mục Chữ ký]
+Xác nhận: qua chat A ngày 2026-12-02 (không có chữ ký tay).
 
 Danh mục cần sinh viên tự cân nhắc theo đề §11 (không được AI sinh hay bịa):
 - tên tệp plan (đã theo quy ước `23120229_<Scenario>_<YYYYMMDD>`);
@@ -133,24 +131,24 @@ Danh mục cần sinh viên tự cân nhắc theo đề §11 (không được AI
 |---|---|
 | Môn học | CS423 / CSC13003 – Kiểm chứng Phần mềm |
 | Mã / tên bài | HW05 — Performance Testing |
-| Cấp độ AI (1–5) | [AI đề xuất — chờ SV xác nhận] Cấp 4 — AI soạn gần như toàn bộ artifact theo hướng AI-first; sinh viên định hướng, ra quyết định review và chịu trách nhiệm |
-| Ngày | [CHỜ SV: ngày ký] |
+| Cấp độ AI (1–5) | Cấp 4 — AI soạn gần như toàn bộ artifact theo hướng AI-first; sinh viên định hướng, ra quyết định review và chịu trách nhiệm |
+| Ngày | 2026-12-02 (xác nhận qua chat) |
 | 1. Công cụ AI đã dùng | Claude Code (desktop app): chat A điều phối, chat B thực hiện, subagent Task 2; model `claude-opus-5-5` |
 | 2. Giai đoạn có dùng AI | [x] brainstorm  [x] outline  [x] viết nháp  [x] phản hồi  [x] sửa chữa  [x] code  [x] phân tích dữ liệu  [x] thiết kế đồ hoạ (flow chart, ảnh issue render từ dữ liệu)  [ ] khác |
 | 3. Prompt chính (nguyên văn, xem tệp) | `ai-log/execution/chat-b/P02c-prompt.txt` (plan Load), `analysis/ai-raw/T2-1-prompt.md` (AI phân tích `.jtl`), `ai-log/execution/chat-b/P07-prompt.txt` (mô hình CPT); đầy đủ ở `prompt_log.md` |
-| 4. Phần AI đóng góp | AI soạn bản đầu và bản cuối của: `design/`, `plans/*.jmx`, `data/*.csv` (sinh bằng script), `skills/`, `analysis/`, `results/*/summary.md`, `report.md`, `README.md`, `bug-report.md`, `ai-audit.md`, `ai-critique.md` (soạn theo yêu cầu SV), `demo/*.md` (lưu trữ, không dùng). [AI đề xuất — chờ SV xác nhận] Sinh viên không tự viết nội dung; sinh viên ra quyết định (review Load/Stress/Spike, K5, K6, đăng issue, viết lại lịch sử, tạo repo, không làm video, "AI soạn, em duyệt") và duyệt. |
-| 5. Cách rà soát / xác minh | Chạy thật mọi plan (dry-run + run chính thức); số liệu tính lại từ raw `.jtl` bằng script có lệnh tái lập; output AI Task 2 đối chiếu bằng `p06_verify.py`; đề xuất tối ưu kiểm theo mã SUT (trích dòng); mô hình CPT kiểm bằng demo trên commit/PR và `.jtl` thật; issue đọc lại qua API và chụp trang công khai. [AI đề xuất — chờ SV xác nhận] Sinh viên duyệt checklist human review và tự khởi chạy run soak 100 VU. |
+| 4. Phần AI đóng góp | AI soạn bản đầu và bản cuối của: `design/`, `plans/*.jmx`, `data/*.csv` (sinh bằng script), `skills/`, `analysis/`, `results/*/summary.md`, `report.md`, `README.md`, `bug-report.md`, `ai-audit.md`, `ai-critique.md` (soạn theo yêu cầu SV), `demo/*.md` (lưu trữ, không dùng). Sinh viên không tự viết nội dung; sinh viên ra quyết định (review Load/Stress/Spike, K5, K6, đăng issue, viết lại lịch sử, tạo repo, không làm video, "AI soạn, em duyệt") và duyệt. |
+| 5. Cách rà soát / xác minh | Chạy thật mọi plan (dry-run + run chính thức); số liệu tính lại từ raw `.jtl` bằng script có lệnh tái lập; output AI Task 2 đối chiếu bằng `p06_verify.py`; đề xuất tối ưu kiểm theo mã SUT (trích dòng); mô hình CPT kiểm bằng demo trên commit/PR và `.jtl` thật; issue đọc lại qua API và chụp trang công khai. Sinh viên duyệt checklist human review và tự khởi chạy run soak 100 VU. |
 | 6. Trích dẫn (IEEE) | [1] Anthropic, "Claude Code (claude-opus-5-5)," [Large language model / agentic coding tool], 2026. [2] The Apache Software Foundation, "Apache JMeter 5.6.3 User's Manual." |
 
 ## Privacy & Responsible AI Use Checklist (mẫu AI-05)
 
-Chỉ tick mục có căn cứ trong repo. Mục ghi "(SV tự tick)" là xác nhận cá nhân của sinh viên. [CHỜ SV: tick các mục AI-05 còn trống]
+Chỉ tick mục có căn cứ trong repo. Các mục ghi "SV xác nhận chung" không có căn cứ riêng từng mục: sinh viên 23120229 đã đọc và xác nhận qua chat ngày 2026-12-02 (nguồn: chat A; nguyên văn: «ok tôi đọc qua hết rồi ổn đó xóa chữ chờ SV đi»). Vì vậy các ô đó không được tick thay.
 
 **1. Before I use AI**
-- [ ] I confirmed the AI Use Category assigned to this assignment. — (SV tự tick)
+- [ ] I confirmed the AI Use Category assigned to this assignment. — SV xác nhận chung qua chat 2026-12-02
 - [x] I have declared which AI tool(s) I will use in my prompt log. — mọi record JSONL có trường `tool`, `model`
-- [ ] I have read the AI Use Agreement for this course. — (SV tự tick)
-- [ ] I understand which artifacts MUST NOT be AI-generated. — (SV tự tick; đề §11)
+- [ ] I have read the AI Use Agreement for this course. — SV xác nhận chung qua chat 2026-12-02
+- [ ] I understand which artifacts MUST NOT be AI-generated. — SV xác nhận chung qua chat 2026-12-02 (đề §11)
 
 **2. While I am using AI**
 - [ ] I did not enter personal data of classmates, customers, or patients. — **Chưa tick được:**
@@ -159,17 +157,17 @@ Chỉ tick mục có căn cứ trong repo. Mục ghi "(SV tự tick)" là xác n
   - Email của sinh viên không được gửi ra dịch vụ ngoài nào.
   - Đã xử lý theo quyết định của SV (P09). Mục vẫn để trống vì AI đã đọc các đường dẫn đó trong lúc làm.
 - [x] I did not paste copyrighted reading materials wholesale into the AI. — slide chỉ trích ý và số trang (`docs/slide-notes.md`)
-- [ ] I did not paste proprietary employer or open-source license-restricted code. — (SV tự tick; mã SUT là mã môn học do giảng viên cung cấp)
-- [x] I logged each prompt + AI response into prompt_log.md with timestamp. — `ai-log/execution/chat-b/prompt_log.md` (đủ tới P11)
+- [ ] I did not paste proprietary employer or open-source license-restricted code. — SV xác nhận chung qua chat 2026-12-02 (mã SUT là mã môn học do giảng viên cung cấp)
+- [x] I logged each prompt + AI response into prompt_log.md with timestamp. — `ai-log/execution/chat-b/prompt_log.md` (đủ tới P12)
 
 **3. Before I submit my work**
 - [x] All AI-generated artifacts are tagged in the AI Audit Report. — bảng trên; bản AI đầu ở `ai-draft/`, `analysis/ai-raw/`
-- [ ] All citations from AI have been verified (sources actually exist). — (SV tự tick) Slide AI đã đọc toàn văn; ISTQB/Anthropic lấy nguyên từ danh mục đề §16, AI không mở các nguồn này
+- [ ] All citations from AI have been verified (sources actually exist). — SV xác nhận chung qua chat 2026-12-02. Slide AI đã đọc toàn văn; ISTQB/Anthropic lấy nguyên từ danh mục đề §16, AI không mở các nguồn này
 - [x] All AI-generated code has been executed and tested. — plan chạy dry-run và run chính thức; script skill có kiểm (`_tools/HW05/work/p01-skill-check/`, `p05-skill-check/`); `test_issue_refs.py` 12/12
-- [x] My 200–300-word AI Critique is included in the report. — 281 từ, `ai-critique.md` và `report.md` §13; AI soạn theo yêu cầu SV, chờ SV xác nhận
-- [x] The Mandatory Disclosure paragraph is at the end of my report. — `report.md` §15 (đề xuất AI, chờ SV xác nhận)
-- [x] I attached the AI Use Disclosure Form. — mục AI-03 ở trên (nội dung; phần SV còn trống)
-- [ ] I am ready for a 5–7-min random oral defense the week after submission. — (SV tự tick)
+- [x] My 200–300-word AI Critique is included in the report. — 281 từ, `ai-critique.md` và `report.md` §13; AI soạn theo yêu cầu SV; SV xác nhận qua chat 2026-12-02
+- [x] The Mandatory Disclosure paragraph is at the end of my report. — `report.md` §15 (AI soạn; SV xác nhận qua chat 2026-12-02)
+- [x] I attached the AI Use Disclosure Form. — mục AI-03 ở trên (đã điền)
+- [ ] I am ready for a 5–7-min random oral defense the week after submission. — SV xác nhận chung qua chat 2026-12-02
 
 **4. Final Statement:** Final responsibility for the accuracy, originality, and integrity of this submission rests with me. Any undisclosed AI use is treated as academic misconduct.
 
@@ -177,10 +175,8 @@ Chỉ tick mục có căn cứ trong repo. Mục ghi "(SV tự tick)" là xác n
 
 | | |
 |---|---|
-| Họ tên sinh viên (in hoa) | |
-| MSSV | 23120229 |
-| Lớp / Khoá | |
+| Sinh viên | MSSV 23120229 |
 | Môn học | CS423 / CSC13003 – Kiểm chứng Phần mềm |
 | Giảng viên | |
-| Ngày | |
-| Chữ ký | |
+| Ngày | 2026-12-02 |
+| Chữ ký | Xác nhận qua chat 2026-12-02 (không có chữ ký tay) |

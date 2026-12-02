@@ -1,6 +1,6 @@
 # AI Critique — HW05 (đề §10, 200–300 từ)
 
-> **Soạn bởi AI (Claude Code, chat thực hiện) theo yêu cầu sinh viên; sinh viên duyệt và chịu trách nhiệm — [CHỜ SV xác nhận]**
+> **Soạn bởi AI (Claude Code, chat thực hiện) theo yêu cầu sinh viên; sinh viên 23120229 đã đọc và xác nhận qua chat 2026-12-02 và chịu trách nhiệm.**
 >
 > Sinh viên chọn cách "AI soạn, em duyệt" (chat A ghi nhận ngày 2026-12-01). Nội dung chỉ dựa trên lỗi có thật đã ghi trong `review/*-ai-findings.md` và `analysis/T2-*.md`. Việc dùng AI cho phần này được khai báo trong `ai-audit.md` (EXEC-P11, mẫu AI-03).
 >

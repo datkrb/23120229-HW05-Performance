@@ -1,22 +1,22 @@
 # HW05 — Performance Testing (AI-first) — 23120229
 
-Báo cáo chính: `report.md` (PDF: `pdf/`). AI Audit: `ai-audit.md`. AI Critique: `ai-critique.md` — **AI soạn theo yêu cầu sinh viên ("AI soạn, em duyệt"), chờ SV xác nhận**. Việc còn chờ sinh viên: `docs/pending-student.md`. Bug report: `bug-report.md`. Git log: `git-log.txt`. Danh mục yêu cầu nộp: `submission-manifest.md`.
+Báo cáo chính: `report.md` (PDF: `pdf/`). AI Audit: `ai-audit.md`. AI Critique: `ai-critique.md` — **AI soạn theo yêu cầu sinh viên ("AI soạn, em duyệt"); sinh viên 23120229 đã đọc và xác nhận qua chat ngày 2026-12-02**. Bug report: `bug-report.md`. Git log: `git-log.txt`. Danh mục yêu cầu nộp: `submission-manifest.md`.
 
 ## Self-assessment (đề §15)
 
 | No. | Criteria | Grade | Self-Assessed Grade |
 |---|---|---|---|
-| 1 | Task 1 — Load testing | 30 | |
-| 2 | Task 1 — Stress testing | 20 | |
-| 3 | Task 1 — Spike testing | 20 | |
-| 4 | Task 2 — AI analysis + misinterpretation hunt (with correct values from raw logs) | 10 | |
-| 5 | Task 3 — Continuous Performance Testing proposal (G9.6) | 10 | |
-| 6 | Agent Skills | 10 | |
-| | **Total** | **100** | |
+| 1 | Task 1 — Load testing | 30 | 27 |
+| 2 | Task 1 — Stress testing | 20 | 18 |
+| 3 | Task 1 — Spike testing | 20 | 18 |
+| 4 | Task 2 — AI analysis + misinterpretation hunt (with correct values from raw logs) | 10 | 10 |
+| 5 | Task 3 — Continuous Performance Testing proposal (G9.6) | 10 | 10 |
+| 6 | Agent Skills | 10 | 7 |
+| | **Total** | **100** | **90** |
 
-[CHỜ SV: điền cột Self-Assessed Grade; tổng điểm dùng cho tên ZIP `23120229_HW05_AI_Performance_<grade>.zip`]
+Cột Self-Assessed **do sinh viên chọn ngày 2026-12-02** (qua chat A): tổng **090** → tên ZIP `23120229_HW05_AI_Performance_090.zip`.
 
-### Gợi ý điểm của AI (chỉ để tham khảo — **không** phải điểm tự đánh giá; cột Self-Assessed ở trên vẫn để trống)
+### Gợi ý điểm của AI (chỉ để tham khảo — **không** phải điểm tự đánh giá; cột Self-Assessed ở trên là của sinh viên)
 
 | Tiêu chí | Tối đa | Gợi ý AI | Lý do |
 |---|---|---|---|
@@ -51,13 +51,10 @@ Báo cáo chính: `report.md` (PDF: `pdf/`). AI Audit: `ai-audit.md`. AI Critiqu
 Raw `.jtl` và dashboard HTML ở `results/<plan>/`. Bằng chứng tài nguyên ở `results/<plan>/monitor-*.csv`. Hardware ở `evidence/hardware/`.
 
 **Endurance threshold** (`results/soak-threshold.md`):
-- Max stable RPS 15 phút theo tiêu chí K4 **chưa chứng minh được**. Cận đã đo:
-  - **≈ 274.6 req/s ổn định ~6 phút** (100 VU);
-  - **≈ 408 req/s ổn định ~3 phút** (150 VU);
-  - **49.5 req/s ổn định 5 phút** (Load).
-- Theo ngưỡng tuyệt đối 50 ms, mức 100 VU giữ p95 ≤ 32 ms suốt 15 phút ở 273 req/s.
+- **≈ 273 req/s (100 VU) giữ p95 ≤ 32 ms suốt 15 phút, 0 lỗi** — theo ngưỡng tuyệt đối 50 ms (lựa chọn K7 của sinh viên, 2026-12-02).
+- Theo tiêu chí tương đối K4 (1.5×) thì **chưa đạt** (p95 15.5 → 25.5 ms, 1.65×). Cận theo K4: ≈ 274.6 req/s ổn định ~6 phút (100 VU), ≈ 408 req/s ~3 phút (150 VU), 49.5 req/s 5 phút (Load).
 - **Memory ceiling:** backend `node` **119.45 MB** Private Bytes (+0.84 MB/phút).
-- Cách đọc cuối cùng (K4 tương đối hay ngưỡng tuyệt đối) do sinh viên chọn ở `review/soak-human-review.md` K7; hai cách đọc trình bày trung tính ở `report.md` §8
+- Lựa chọn K7 ghi ở `review/soak-human-review.md`; chi tiết `report.md` §8
 
 **Bug / performance issue:** **3**, đều đăng ở `datkrb/SUT_Issue` (`bug-report.md`):
 - [#44](https://github.com/datkrb/SUT_Issue/issues/44): lockout FR-02 (khóa sau 2 lần sai, 180 s).
