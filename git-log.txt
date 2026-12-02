@@ -1,6 +1,113 @@
-# HW05 git log (git log --stat), 100 commit, HEAD a0aa36846fb8e00b2d4b52ede0b45ec7e8dc8557
-# Xuất lúc 2026-12-01T15:03:10+07:00 bằng _tools/HW05/export_git_log.py
+# HW05 git log (git log --stat), 106 commit, HEAD 8857e2dad36bcbb2e9236128956444e6439b5621
+# Xuất lúc 2026-12-02T08:25:45+07:00 bằng _tools/HW05/export_git_log.py
 
+commit 8857e2dad36bcbb2e9236128956444e6439b5621
+Author: datkrb
+Date:   2026-12-02T08:25:43+07:00
+
+    docs(p12): audit table through EXEC-P12, re-rendered PDFs, P12 prompt/checkpoint/log
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ai-audit.md                               |  13 +--
+ ai-log/execution/chat-b/P12-prompt.txt    |  22 +++++
+ ai-log/execution/chat-b/checkpoint-P12.md |  59 +++++++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl  |   1 +
+ ai-log/execution/chat-b/prompt_log.md     | 132 ++++++++++++++++++++++++++++++
+ pdf/README.pdf                            | Bin 138915 -> 136113 bytes
+ pdf/ai-audit.pdf                          | Bin 181216 -> 181907 bytes
+ pdf/ai-critique.pdf                       | Bin 131327 -> 129059 bytes
+ pdf/bug-report.pdf                        | Bin 1180274 -> 1180274 bytes
+ pdf/report.pdf                            | Bin 374502 -> 373259 bytes
+ working-context.md                        |   2 +
+ 11 files changed, 224 insertions(+), 5 deletions(-)
+commit e124e1308649a3fa279277856d224f1114f24bc0
+Author: datkrb
+Date:   2026-12-02T08:23:51+07:00
+
+    docs(p12): apply student confirmation 2026-12-02 (K1-K7, T2, T3 accepted; K7 absolute 50 ms; grade 090; no same-frame shots); 0 pending marks
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ README.md                   | 29 +++++++++----------
+ ai-audit.md                 | 54 +++++++++++++++++------------------
+ ai-critique.md              |  2 +-
+ docs/pending-student.md     | 25 ++++-------------
+ report.md                   | 39 +++++++++++++-------------
+ review/soak-ai-findings.md  |  2 +-
+ review/soak-human-review.md | 18 ++++++------
+ review/t2-human-review.md   | 68 ++++++++++++++++++++++-----------------------
+ review/t3-human-review.md   | 51 +++++++++++++++++-----------------
+ submission-manifest.md      | 36 ++++++++++++------------
+ user-handoff.md             |  6 ++--
+ 11 files changed, 157 insertions(+), 173 deletions(-)
+commit 24810dbc44bf21bf7e83df4ed35fbd7d729f0abc
+Author: datkrb
+Date:   2026-12-02T08:20:10+07:00
+
+    docs(p11): finish P11 after usage-limit interruption (list rendering fix, PDFs, AI log EXEC-P11-001)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ README.md                                 |   2 +-
+ ai-audit.md                               |   2 +-
+ ai-log/execution/chat-b/P11-prompt.txt    |  18 ++++++
+ ai-log/execution/chat-b/checkpoint-P11.md |  22 ++++++++
+ ai-log/execution/chat-b/prompt_log.jsonl  |   1 +
+ ai-log/execution/chat-b/prompt_log.md     |  90 ++++++++++++++++++++++++++++++
+ pdf/README.pdf                            | Bin 110201 -> 138915 bytes
+ pdf/ai-audit.pdf                          | Bin 167347 -> 181216 bytes
+ pdf/ai-critique.pdf                       | Bin 105680 -> 131327 bytes
+ pdf/bug-report.pdf                        | Bin 1175353 -> 1180274 bytes
+ pdf/report.pdf                            | Bin 317421 -> 374502 bytes
+ 11 files changed, 133 insertions(+), 2 deletions(-)
+commit 167ebec44dc1441b942ab9d76bccbb784324015b
+Author: datkrb
+Date:   2026-12-01T16:05:06+07:00
+
+    docs(p11): no video (student decision), AI-drafted critique and proposals for review, pending list (13 items)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ README.md                   | 19 ++++++++++++++++---
+ ai-audit.md                 | 42 +++++++++++++++++++++++-------------------
+ ai-critique.md              | 22 +++++++++++++++++-----
+ demo/skill-video-script.md  |  6 ++++--
+ demo/video-script.md        |  6 ++++--
+ docs/pending-student.md     | 29 +++++++++++++++++++++++++++++
+ report.md                   | 41 ++++++++++++++++++++++++++++++++---------
+ review/soak-human-review.md |  2 ++
+ review/t2-human-review.md   |  2 ++
+ review/t3-human-review.md   |  2 ++
+ submission-manifest.md      |  6 +++---
+ user-handoff.md             |  8 ++++----
+ 12 files changed, 138 insertions(+), 47 deletions(-)
+commit fea4b2a0b46b51f5635ef9a0c52110cd327cb9e8
+Author: datkrb
+Date:   2026-12-01T15:03:49+07:00
+
+    docs(hw05): plan status after repo creation and P10 (chat A)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ docs/prompt-plan.md | 3 +++
+ 1 file changed, 3 insertions(+)
+commit 9c46943695976d3ba5e1b8cd1491f2bd0077c11d
+Author: datkrb
+Date:   2026-12-01T15:03:10+07:00
+
+    docs(git-log): regenerate (P10)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ git-log.txt | 79 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 77 insertions(+), 2 deletions(-)
 commit a0aa36846fb8e00b2d4b52ede0b45ec7e8dc8557
 Author: datkrb
 Date:   2026-12-01T15:03:09+07:00
