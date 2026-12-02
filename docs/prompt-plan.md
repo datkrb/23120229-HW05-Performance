@@ -32,3 +32,5 @@ Quyết định SV 2026-12-01: **đăng cả 3 bug candidate BC-P04-1..3** lên 
 
 | (A) repo public | — | SV: "Bạn tạo và push". A tạo `datkrb/23120229-HW05-Performance` (public) qua API, `git lfs push --all`, `git push -u origin main` | completed 2026-12-01: main = c3aa4d0, LFS 2 đối tượng 98 MB |
 | P10 | (gửi trực tiếp) | B điền link repo, chụp trang, git-log/PDF/ZIP xem trước; commit để A push | completed (67fa99b…9c46943; A push 2026-12-01) |
+| P11 | `prompts/P11-FINALIZE-NO-VIDEO.md` | SV: không làm video; "AI soạn, em duyệt" critique + [CHỜ SV] (không ký/không chấm điểm/không quyết review thay) | sent 2026-12-01 (SendMessage) |
+| P12 | `prompts/P12-STUDENT-CONFIRM.md` | SV xác nhận 2026-12-02 («ok tôi đọc qua hết rồi ổn đó xóa chữ chờ SV đi»), điểm 090 (27/18/18/10/10/7), K7 ngưỡng 50 ms, không chụp ảnh cùng khung, chỉ MSSV; bản nộp thật | completed (167ebec…b338a0d; ZIP 090 18.27 MB, 0 [CHỜ SV]); A push 2026-12-02 |
